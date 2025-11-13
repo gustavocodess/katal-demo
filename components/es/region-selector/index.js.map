@@ -1,0 +1,1 @@
+{"version":3,"file":"components/region-selector/index.js","names":[],"sources":["components/region-selector/index.ts"],"sourcesContent":["import '../dropdown';\nimport '../dropdown/optgroup';\nimport '../dropdown/option';\n\nexport * from './region-selector';\n"],"mappings":"AAAA,OAAO,aAAa;AACpB,OAAO,sBAAsB;AAC7B,OAAO,oBAAoB;AAE3B,cAAc,mBAAmB"}

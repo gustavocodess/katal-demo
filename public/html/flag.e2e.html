@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      #flag-container {
+        width: 800px;
+        margin: auto;
+      }
+
+      .row {
+        display: inline-block;
+        width: 10%;
+        margin-bottom: 10px;
+      }
+    </style>
+
+    <div id="flag-container"></div>
+
+    <script>
+      function createElement(tagName, attributes) {
+        const ele = document.createElement(tagName);
+        attributes = attributes || {};
+
+        for (var a in attributes) {
+          if (a === '__text') {
+            ele.innerText = attributes[a];
+          } else {
+            ele.setAttribute(a, attributes[a]);
+          }
+        }
+
+        return ele;
+      }
+
+      var sizes = ['large', 'small', 'tiny'];
+      var countries = [
+        'ae',
+        'al',
+        'am',
+        'at',
+        'au',
+        'ba',
+        'be',
+        'bg',
+        'bh',
+        'br',
+        'by',
+        'ca',
+        'ch',
+        'cl',
+        'cn',
+        'co',
+        'cy',
+        'cz',
+        'de',
+        'dk',
+        'do',
+        'eg',
+        'ee',
+        'es',
+        'eu',
+        'fi',
+        'fr',
+        'gb',
+        'ge',
+        'gr',
+        'hk',
+        'hr',
+        'hu',
+        'ie',
+        'il',
+        'in',
+        'is',
+        'it',
+        'jo',
+        'jp',
+        'kp',
+        'kr',
+        'kw',
+        'lb',
+        'li',
+        'lt',
+        'lu',
+        'lv',
+        'ma',
+        'md',
+        'me',
+        'mk',
+        'mx',
+        'my',
+        'mt',
+        'ng',
+        'nl',
+        'no',
+        'nz',
+        'om',
+        'ph',
+        'pl',
+        'pt',
+        'qa',
+        'ro',
+        'rs',
+        'ru',
+        'sa',
+        'se',
+        'sg',
+        'si',
+        'sk',
+        'tr',
+        'ua',
+        'uk',
+        'us',
+        'xk',
+        'za',
+      ];
+
+      var container = document.querySelector('#flag-container');
+
+      countries.forEach(function (country, index) {
+        var divRow = createElement('div', { class: 'row' });
+        var text = createElement('span', {
+          __text: `${index + 1}. ${country}`,
+        });
+        divRow.appendChild(text);
+
+        sizes.forEach(function (size) {
+          var divCell = createElement('div');
+          var katFlag = createElement('kat-flag', {
+            country: country,
+            size: size,
+          });
+          divCell.appendChild(katFlag);
+          divRow.appendChild(divCell);
+        });
+
+        container.appendChild(divRow);
+      });
+    </script>
+  </div></body>
+    </html>

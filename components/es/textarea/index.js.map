@@ -1,0 +1,1 @@
+{"version":3,"file":"components/textarea/index.js","names":[],"sources":["components/textarea/index.ts"],"sourcesContent":["import '../label';\nimport './textarea.flo.theme.scss';\n\nexport * from './textarea';\n"],"mappings":"AAAA,OAAO,UAAU;AAGjB,cAAc,YAAY"}

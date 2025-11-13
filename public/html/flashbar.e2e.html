@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div class="divPadding">
+      <kat-flashbar
+        id="isDismissable"
+        variant="info"
+        header="I am an info flashbar"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        variant="warning"
+        header="I am a warning flashbar"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        variant="danger"
+        header="I am a danger flashbar"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        variant="success"
+        header="I am a success flashbar"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+
+    <hr />
+
+    <div class="divPadding">
+      <kat-flashbar
+        id="infonoheader"
+        variant="info"
+        description="I am an info flashbar description"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        id="warningnoheader"
+        variant="warning"
+        description="I am a warning flashbar description"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        id="dangernoheader"
+        variant="danger"
+        description="I am a danger flashbar description"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        id="successnoheader"
+        variant="success"
+        description="I am a success flashbar description"
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <hr />
+    <div class="divPadding">
+      <kat-flashbar
+        id="infodismissed"
+        variant="info"
+        header="I am an info alert"
+        description="This is my description text - im dismissed"
+        dismissed
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        id="warningdismissed"
+        variant="warning"
+        header="I am an info warning"
+        description="This is my description text - im dismissed"
+        dismissed
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        id="dangerdismissed"
+        variant="danger"
+        header="I am an info danger"
+        description="This is my description text - im dismissed"
+        dismissed
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+    <div class="divPadding">
+      <kat-flashbar
+        id="successdismissed"
+        variant="success"
+        header="I am an info success"
+        description="This is my description text - im dismissed"
+        dismissed
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+
+    <div class="divPadding">
+      <kat-flashbar
+        variant="success"
+        header="I am an info success"
+        description="Long text, long enough to wrap. Lorem ipsum dolor sit amet, consectetur
+adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore
+magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ."
+        link-label="link-as-button"
+      ></kat-flashbar>
+    </div>
+
+    <div class="divPadding">
+      <kat-flashbar
+        variant="info"
+        header="Click to go to amazon.com"
+        link-label="Amazon.com"
+        link-href="https://amazon.com"
+      ></kat-flashbar>
+    </div>
+
+    <div class="divPadding">
+      <kat-flashbar
+        id="kat-flashbar-link-click"
+        variant="info"
+        header="Link click test"
+        link-label="Click Me"
+        link-prevent-default
+      ></kat-flashbar>
+      <div id="kat-flashbar-link-click-messages"></div>
+    </div>
+
+    <script>
+      var alerts = document.querySelectorAll('kat-flashbar');
+
+      for (var index = 0; index < alerts.length; index++) {
+        var element = alerts[index];
+        element.addEventListener('dismissed', function (e) {
+          console.log(e);
+        });
+      }
+
+      const linkClick = document.querySelector('#kat-flashbar-link-click');
+      const linkClickMessages = document.querySelector(
+        '#kat-flashbar-link-click-messages'
+      );
+
+      let count = 0;
+      linkClick.addEventListener('link-click', function (e) {
+        e.preventDefault();
+        linkClickMessages.innerText = 'Link clicked ' + ++count + ' times';
+      });
+    </script>
+  </div></body>
+    </html>

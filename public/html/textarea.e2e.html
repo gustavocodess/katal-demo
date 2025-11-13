@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      #all-events {
+        margin-top: 2rem;
+      }
+
+      div {
+        margin-bottom: 5px;
+      }
+
+      #console-wrapper {
+        height: 300px;
+        overflow-y: scroll;
+        border: 1px solid #ccc;
+        margin-top: 4px;
+      }
+
+      #console-wrapper li {
+        animation: highlight 1s;
+      }
+
+      @keyframes highlight {
+        0% {
+          color: red;
+        }
+
+        20% {
+          color: red;
+        }
+
+        100% {
+          color: inherit;
+        }
+      }
+    </style>
+
+    <button id="focusButton"></button>
+
+    <div id="constructedContainer"></div>
+    <div id="constructedContainerChanges"></div>
+    <div id="textareaEventErrors"></div>
+
+    <div>
+      <kat-textarea id="emptyTextArea" name="emptyTextArea"></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        style="width: 50%; height: 200px"
+        id="placeholderTextArea"
+        placeholder="Place example text here"
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="smallTextArea"
+        size="small"
+        value="This is a small text area"
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea id="nameAttribute" name="withName"></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="requiredAttribute"
+        required
+        value="required"
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="valueTextArea"
+        value="Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Sed posuere consectetur est at lobortis."
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="disabledTextArea"
+        disabled
+        value="Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        value="later label"
+        constraint-label="constraint"
+        constraint-emphasis="Note"
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="everythingTextArea"
+        value="Hello world..."
+        label="With Everything"
+        constraint-label="Maximum 200 characters"
+        constraint-emphasis="Note"
+        state="error"
+        state-emphasis="Error"
+        state-label="Over 200 characters"
+      ></kat-textarea>
+    </div>
+    <div>
+      <button id="setValueButton">Set Value</button>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="textAreaWithMaxCharacterCount"
+        maxlength="10"
+        name="withName"
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="textAreaWithTooltip"
+        label="Label with Tooltip that should wrap!"
+        tooltip-text="Hello world"
+        tooltip-position="right"
+        tooltip-trigger-icon="warning"
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <p>With spacing fixes:</p>
+      <kat-textarea
+        id="textAreaWithSpacingFixes"
+        katal-1-2-spacing-fixes
+      ></kat-textarea>
+    </div>
+
+    <div>
+      <kat-textarea
+        id="all-events"
+        placeholder="Interact to see events"
+      ></kat-textarea>
+      <div id="console-wrapper">
+        <ul id="all-events-console"></ul>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById('setValueButton')
+        .addEventListener('click', function () {
+          document.getElementById('emptyTextArea').value = 'set-value';
+        });
+      document.addEventListener('DOMContentLoaded', function () {
+        var logEventToDiv = function (event) {
+          var div = document.createElement('div');
+          div.innerText = event.detail.value;
+          document
+            .querySelector('#constructedContainerChanges')
+            .appendChild(div);
+        };
+
+        var constructedElement = document.createElement('kat-textarea');
+        constructedElement.id = 'constructed';
+        constructedElement.value = 'constructed with JavaScript';
+        document
+          .querySelector('#constructedContainer')
+          .appendChild(constructedElement);
+
+        document
+          .querySelector('kat-textarea#constructed')
+          .addEventListener('change', logEventToDiv);
+
+        var nativeEventsThatShouldBeSuppressedAndEmittedAgainAsCustomEvents = [
+          'blur',
+          'input',
+          'keydown',
+          'keyup',
+          'mouseup',
+          'click',
+          'change',
+        ];
+
+        var fireEvents = function () {
+          //the inner text area may not yet be present on browsers with pollyfills
+          if (
+            !document.querySelector('#emptyTextArea').shadowRoot ||
+            !document
+              .querySelector('#emptyTextArea')
+              .shadowRoot.querySelector('textarea')
+          ) {
+            setTimeout(fireEvents, 100);
+            return;
+          }
+          nativeEventsThatShouldBeSuppressedAndEmittedAgainAsCustomEvents.forEach(
+            function (name) {
+              var event;
+
+              // IE11 cannot create many events via its constructor so we skip checking those
+              // (ie11 has been dropped)
+              if (name === 'click' || name.startsWith('mouse')) {
+                event = new MouseEvent(name, {
+                  bubbles: true,
+                });
+              } else if (name.startsWith('key')) {
+                try {
+                  event = new KeyboardEvent(name, {
+                    bubbles: true,
+                    key: 'a',
+                    type: name,
+                  });
+                } catch (e) {}
+              } else if (name === 'focus' || name === 'blur') {
+                try {
+                  event = new FocusEvent(name, {
+                    bubbles: true,
+                  });
+                } catch (e) {}
+              } else if (name === 'input') {
+                try {
+                  event = new InputEvent(name, {
+                    bubbles: true,
+                  });
+                } catch (e) {}
+              } else if (name === 'change') {
+                event = new Event('change', {
+                  bubbles: true,
+                });
+              } else {
+                console.error('not doing anything for event ' + name);
+              }
+
+              if (event) {
+                document
+                  .querySelector('#emptyTextArea')
+                  .shadowRoot.querySelector('textarea')
+                  .dispatchEvent(event);
+              }
+            }
+          );
+        };
+
+        fireEvents();
+      });
+
+      var eventInput = document.getElementById('all-events');
+      var eventConsole = document.getElementById('all-events-console');
+      [
+        'blur',
+        'input',
+        'change',
+        'focus',
+        'keydown',
+        'keyup',
+        'click',
+        'mouseup',
+        'mousedown',
+      ].forEach(function (event) {
+        eventInput.addEventListener(event, function (e) {
+          var value = e.target.value;
+          var li = document.createElement('li');
+          var details = {
+            altKey: e.altKey,
+            metaKey: e.metaKey,
+            shiftKey: e.shiftKey,
+            ctrlKey: e.ctrlKey,
+            keyCode: e.keyCode,
+            button: e.button,
+          };
+          li.innerText = event + ': ' + value + ' ' + JSON.stringify(details);
+          eventConsole.insertBefore(li, eventConsole.firstChild);
+        });
+      });
+    </script>
+  </div></body>
+    </html>

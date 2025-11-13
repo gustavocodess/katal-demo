@@ -1,0 +1,10 @@
+export declare const CalendarDayStyle01 = "color-code-01";
+export declare const CalendarDayStyle02 = "color-code-02";
+export declare const CalendarDayStyle03 = "color-code-03";
+export declare const CalendarDayStyle04 = "color-code-04";
+export declare const CalendarDayStyle05 = "color-code-05";
+export declare const CalendarDayStyle06 = "color-code-06";
+export declare const CalendarDayStyle07 = "color-code-07";
+export declare const CalendarDayStyle08 = "color-code-08";
+export declare const CalendarDayStyle09 = "color-code-09";
+export declare const CalendarDayStyle10 = "color-code-10";

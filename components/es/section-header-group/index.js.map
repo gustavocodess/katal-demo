@@ -1,0 +1,1 @@
+{"version":3,"file":"components/section-header-group/index.js","names":[],"sources":["components/section-header-group/index.ts"],"sourcesContent":["import '../grid';\nimport '../section-header';\nimport './section-header-group.flo.theme.scss';\n\nexport * from './section-header-group';\n"],"mappings":"AAAA,OAAO,SAAS;AAChB,OAAO,mBAAmB;AAG1B,cAAc,wBAAwB"}

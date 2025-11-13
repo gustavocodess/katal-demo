@@ -1,0 +1,1 @@
+{"version":3,"file":"components/modal/index.js","names":[],"sources":["components/modal/index.ts"],"sourcesContent":["import '../icon';\nimport '../button';\nimport './modal.flo.theme.scss';\n\nexport * from './modal';\n"],"mappings":"AAAA,OAAO,SAAS;AAChB,OAAO,WAAW;AAGlB,cAAc,SAAS"}

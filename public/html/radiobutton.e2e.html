@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <button id="reset">Reset</button>
+    </div>
+    <div>
+      <kat-label text="Group 1"></kat-label>
+      <kat-radiobutton
+        id="test-radio-1"
+        label="Radio Value 1"
+        constraint-label="This is a constraint 1"
+        value="value1"
+        name="group1"
+      ></kat-radiobutton>
+      <kat-radiobutton
+        id="test-radio-2"
+        label="Radio Value 2"
+        constraint-label="This is a constraint 2"
+        value="value2"
+        name="group1"
+      ></kat-radiobutton>
+      <kat-radiobutton
+        id="test-radio-3"
+        label="Radio Value 3"
+        constraint-label="This is a constraint 3"
+        value="value3"
+        name="group1"
+      ></kat-radiobutton>
+      <kat-radiobutton
+        id="test-radio-4"
+        label="Radio Value 4"
+        constraint-label="This is a constraint 4"
+        value="value4"
+        name="group1"
+        disabled
+      ></kat-radiobutton>
+      <kat-radiobutton
+        id="test-radio-5"
+        label="Radio Value 5"
+        constraint-label="This is a constraint 5"
+        value="value5"
+        name="group1"
+      ></kat-radiobutton>
+    </div>
+
+    <div>
+      <kat-label text="Radio Group 2"></kat-label>
+      <kat-radiobutton
+        id="test-radio-alpha"
+        label="Radio Value 1"
+        constraint-label="This is a constraint 1"
+        value="value3"
+        name="group2"
+      ></kat-radiobutton>
+      <kat-radiobutton
+        id="test-radio-beta"
+        label="Radio Value 2"
+        constraint-label="This is a constraint 2"
+        value="value4"
+        name="group2"
+      >
+        <div>Slotted label!</div>
+      </kat-radiobutton>
+    </div>
+
+    <div>
+      <kat-label text="Radio Group 3 disabled"></kat-label>
+      <kat-radiobutton
+        id="disabled-radio"
+        label="Radio Value 1"
+        constraint-label="This is a constraint 1"
+        value="value5"
+        name="group3"
+        disabled
+      ></kat-radiobutton>
+      <kat-radiobutton
+        label="Radio Value 2"
+        checked
+        constraint-label="This is a constraint 2"
+        value="value6"
+        name="group3"
+        disabled
+      ></kat-radiobutton>
+      <kat-radiobutton
+        label="Radio Value 3"
+        constraint-label="This is a constraint 3"
+        value="value7"
+        name="group3"
+        disabled
+      ></kat-radiobutton>
+    </div>
+    <div>
+      <kat-label text="Dropdown in radiobutton"></kat-label>
+      <kat-radiobutton id="test-radio-6" value="value6">
+        <kat-dropdown id="custom-dropdown2" placeholder="large dropdown">
+          <kat-option value="testValue">testName</kat-option>
+          <kat-option value="testValue2">testName2</kat-option>
+        </kat-dropdown>
+      </kat-radiobutton>
+      <kat-radiobutton id="test-radio-6">one</kat-radiobutton>
+      <kat-radiobutton id="test-radio-6">two</kat-radiobutton>
+      <kat-radiobutton id="test-radio-6">three</kat-radiobutton>
+    </div>
+    <div>
+      <kat-label text="Radio Without label"></kat-label>
+      <kat-radiobutton
+        id="disabled-radio-group4"
+        value="value5"
+        name="group4"
+        kat-aria-label="Disabled button"
+      ></kat-radiobutton>
+    </div>
+
+    <script>
+      var reset = document.getElementById('reset');
+      reset.addEventListener('click', function (e) {
+        document.querySelectorAll('kat-radiobutton').forEach(function (el) {
+          el.checked = false;
+        });
+      });
+    </script>
+  </div></body>
+    </html>

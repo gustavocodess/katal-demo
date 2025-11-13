@@ -1,0 +1,1 @@
+{"version":3,"file":"components/tag/index.js","names":[],"sources":["components/tag/index.ts"],"sourcesContent":["import './tag.flo.theme.scss';\nimport '../icon';\n\nexport * from './tag';\n"],"mappings":"AACA,OAAO,SAAS;AAEhB,cAAc,OAAO"}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <kat-expander id="open-expander" expanded>
+        <div id="open-label" slot="label">
+          Initially-expanded Expander Label
+        </div>
+        <div id="open-content">This is my content initially opened</div>
+      </kat-expander>
+    </div>
+
+    <div>
+      <kat-expander
+        id="closed-expander"
+        label="Initially-closed Expander Label"
+      >
+        <div id="closed-content">This is my content initially closed</div>
+      </kat-expander>
+    </div>
+
+    <div style="width: 50%">
+      <kat-expander
+        label="This is a long label in a smaller container, initially closed"
+      >
+        <div>This is my content initially closed</div>
+      </kat-expander>
+    </div>
+
+    <div style="width: 50%">
+      <kat-expander
+        id="expanderWithBadge"
+        label="This is a long label in a smaller container, initially closed"
+      >
+        <kat-badge slot="badge" type="warning">5</kat-badge>
+        <div>This is my content initially closed</div>
+      </kat-expander>
+    </div>
+
+    <div style="width: 40%">
+      <kat-expander label="Expander with an average-length badge label">
+        <kat-badge slot="badge" type="info">muss überprüft werden</kat-badge>
+        <div>This is my content initially closed</div>
+      </kat-expander>
+    </div>
+
+    <div>
+      <kat-expander
+        label="Expander with a long badge label"
+        badge-label="muss überprüft werden muss überprüft werden"
+        badge-type="info"
+      >
+        <kat-badge slot="badge" type="info"
+          >muss überprüft werden muss überprüft werden</kat-badge
+        >
+        <div>This is my content initially closed</div>
+      </kat-expander>
+    </div>
+
+    <form id="kat-expander-wrapper-form">
+      <kat-expander id="expander-in-form" label="Expander within a form">
+        <p>Expander contents</p>
+      </kat-expander>
+    </form>
+
+    <div style="width: 50%">
+      <kat-expander>
+        <div slot="label">Half-width expander</div>
+        <kat-badge
+          slot="badge"
+          label="muss überprüft werden muss überprüft werden"
+          variant="angled"
+          type="default"
+        ></kat-badge>
+        <div>This is my content initially closed</div>
+      </kat-expander>
+    </div>
+
+    <div>
+      <kat-expander
+        label="default badge test"
+        badge-type="default"
+        badge-label="test"
+      ></kat-expander>
+
+      <kat-expander
+        label="success badge test"
+        badge-type="success"
+        badge-label="test"
+      ></kat-expander>
+
+      <kat-expander
+        label="warning badge test"
+        badge-type="warning"
+        badge-label="test"
+      ></kat-expander>
+
+      <kat-expander
+        label="info badge test"
+        badge-type="info"
+        badge-label="test"
+      ></kat-expander>
+
+      <kat-expander
+        label="tag badge test"
+        badge-type="tag"
+        badge-label="test"
+      ></kat-expander>
+    </div>
+
+    <script>
+      window.katExpanderFormHasBeenSubmitted = false;
+      var form = document.getElementById('kat-expander-wrapper-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.katExpanderFormHasBeenSubmitted = true;
+      });
+    </script>
+  </div></body>
+    </html>

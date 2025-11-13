@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      header {
+        color: white;
+        background: #002f36;
+        /* our base css normalizes this to block, but because it always loads
+        last, it takes prescedence ughhhh */
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        height: 50px;
+        padding: 8px;
+      }
+
+      footer {
+        padding: 16px;
+        border: 2px solid hsl(125 40% 30%);
+        background: hsl(125 60% 50%);
+      }
+
+      kat-app-layout {
+        --padding-main: 8px;
+      }
+
+      .right {
+        flex: auto;
+        text-align: right;
+      }
+
+      #dimms {
+        font-family: monospace;
+        font-size: 18px;
+        margin-right: 12px;
+      }
+
+      @media screen and (max-width: 1064px) {
+        #dimms {
+          color: salmon;
+        }
+      }
+    </style>
+    <kat-app-layout id="comp-under-test" locale="fr-FR" standalone>
+      <header slot="header">
+        <div class="left">
+          This is the header, woo!
+          <button id="toggle-bottom"></button>
+          <button id="toggle-nav"></button>
+          <button id="toggle-standalone"></button>
+          <button id="toggle-nav-in-dom"></button>
+        </div>
+        <div class="right">
+          <span id="dimms"></span>
+        </div>
+      </header>
+
+      <kat-navigation id="nav-one" slot="_top" mode="horizontal">
+        <span slot="label">Top Nav</span>
+        <a href="#" data-active>All Inventory</a>
+        <a href="#">FBA Inventory</a>
+        <a href="#">Merchant Fulfilled</a>
+        <a href="#">Inventory Dashboard</a>
+        <a href="#"
+          >Listing Quality Dashboard <kat-badge type="info">New</kat-badge></a
+        >
+        <a href="#">Navigation link six</a>
+        <a href="#">Navigation link seven</a>
+      </kat-navigation>
+
+      <kat-navigation id="nav-two" slot="left" mode="vertical">
+        <span slot="label">Inventory</span>
+        <a href="#" data-active>All Inventory</a>
+        <kat-navigation-section>
+          <span slot="label">Account Health</span>
+          <a href="#" data-active>Overview</a>
+          <a href="#">Shipping performance</a>
+          <a href="#">Seller performance</a>
+        </kat-navigation-section>
+        <kat-navigation-section>
+          <span slot="label">Account Health 2</span>
+          <a href="#">Overview</a>
+          <a href="#">Shipping performance</a>
+          <a href="#">Seller performance</a>
+        </kat-navigation-section>
+        <a href="#">FBA Inventory</a>
+        <a href="#">Merchant Fulfilled</a>
+        <a href="#">Inventory Dashboard</a>
+        <a href="#"
+          >Listing Quality Dashboard <kat-badge type="info">New</kat-badge></a
+        >
+        <a href="#" id="left-nav-link-test">Test Navigation Link</a>
+        <a href="#" data-active
+          >Lots of text in this link, it should not fit horizontally, but should
+          break at word boundaries.</a
+        >
+      </kat-navigation>
+      <input placeholder="Here for focus testing" />
+      <p>
+        Cheesy feet chalk and cheese blue castello. Cheesecake st. agur blue
+        cheese roquefort cut the cheese st. agur blue cheese macaroni cheese
+        blue castello everyone loves. Everyone loves brie cheese and wine cheesy
+        grin cut the cheese cheese and wine goat lancashire. Cheesy grin boursin
+        pecorino monterey jack babybel say cheese who moved my cheese stinking
+        bishop. Cheese slices fondue squirty cheese lancashire pecorino
+        jarlsberg stinking bishop brie. Brie emmental blue castello cheesecake
+        manchego lancashire.
+      </p>
+      <p>
+        St. agur blue cheese cheese on toast brie. Ricotta cow hard cheese
+        cheese and biscuits gouda red leicester cheese slices cheese on toast.
+        Fromage frais ricotta fromage frais fondue rubber cheese who moved my
+        cheese cheesy feet lancashire. Mozzarella manchego taleggio danish
+        fontina roquefort mozzarella cow emmental. Cut the cheese mascarpone
+        melted cheese bocconcini roquefort goat monterey jack cheesecake. Say
+        cheese babybel.
+      </p>
+      <p>
+        Airedale brie everyone loves. Cut the cheese cheese on toast gouda
+        halloumi fromage mascarpone fromage frais bavarian bergkase. Macaroni
+        cheese pecorino rubber cheese airedale cheese and biscuits macaroni
+        cheese st. agur blue cheese cheesy feet. Manchego melted cheese fondue
+        everyone loves macaroni cheese cheesy grin bavarian bergkase cheese
+        slices. Jarlsberg babybel cottage cheese the big cheese emmental cheese
+        and wine cheesy grin emmental. Melted cheese cow edam cheese strings
+        manchego cream cheese rubber cheese brie. Caerphilly emmental smelly
+        cheese cottage cheese.
+      </p>
+      <button id="add-cheese">Add more cheese! 🧀</button>
+      <button id="remove-cheese">Remove some cheese... 😥</button>
+      <button id="add-left-navigation-item">Add a left navigation item</button>
+      <footer slot="bottom">Hello, I am footer!</footer>
+    </kat-app-layout>
+
+    <script>
+      'use strict';
+
+      var footer = document.querySelector('footer');
+      var layout = document.querySelector('kat-app-layout');
+      var nav = document.querySelector('kat-navigation[slot="left"]');
+      var topEl = document.querySelector('kat-navigation[slot="_top"]');
+      var dimms = document.getElementById('dimms');
+
+      var navState = 'left';
+      var navInDom = true;
+
+      function setupButton(id, fn) {
+        var button = document.getElementById(id);
+        button.addEventListener('click', fn);
+      }
+
+      setupButton('add-left-navigation-item', function (e) {
+        var a = document.createElement('a');
+        a.innerText = 'Nav option';
+        a.href = '#';
+        nav.appendChild(a);
+      });
+
+      setupButton('add-cheese', function (e) {
+        var p = document.createElement('p');
+        p.innerText =
+          "Cheddar cheese and wine when the cheese comes out everybody's happy. Goat cheesy feet stinking bishop bavarian bergkase feta emmental cow cheese and biscuits. Swiss caerphilly fondue pecorino roquefort fromage frais port-salut manchego. Cheese and wine mascarpone macaroni cheese roquefort manchego cheese triangles cream cheese say cheese. Fondue caerphilly monterey jack emmental roquefort cut the cheese paneer cauliflower cheese. Camembert de normandie babybel gouda emmental lancashire rubber cheese taleggio cheesy grin. Chalk and cheese boursin cheesy grin bocconcini squirty cheese goat hard cheese mascarpone. Swiss.";
+        e.target.parentElement.insertBefore(p, e.target);
+      });
+
+      setupButton('remove-cheese', function (e) {
+        // skip over the add button
+        var el = e.target.previousElementSibling.previousElementSibling;
+        if (el) {
+          el.parentElement.removeChild(el);
+        }
+      });
+
+      function setupToggle(id, text, init, fn) {
+        var button = document.getElementById(id);
+        button.innerText = text + ' (' + init + ')';
+        button.addEventListener('click', function (e) {
+          var newText = fn.call(this, e);
+          button.innerText = text + ' (' + newText + ')';
+        });
+      }
+
+      setupToggle('toggle-bottom', 'Toggle Bottom', 'on', function (e) {
+        var slot = footer.slot;
+        if (slot.charAt(0) === '_') {
+          footer.slot = 'bottom';
+          return 'on';
+        } else {
+          footer.slot = '_bottom';
+          return 'off';
+        }
+      });
+
+      setupToggle('toggle-nav', 'Toggle Nav', 'left', function (e) {
+        // nav will go from left only, top only, both
+
+        var nextState;
+
+        if (navState === 'left') {
+          nextState = 'top';
+          nav.slot = 'top';
+          nav.mode = 'horizontal';
+          Array.from(nav.querySelectorAll('kat-navigation-section')).forEach(
+            function (el) {
+              el.style.display = 'none';
+            }
+          );
+        } else if (navState === 'top') {
+          nextState = 'both';
+          nav.slot = 'left';
+          nav.mode = 'vertical';
+          Array.from(nav.querySelectorAll('kat-navigation-section')).forEach(
+            function (el) {
+              el.style.removeProperty('display');
+            }
+          );
+          topEl.slot = 'top';
+        } else if (navState === 'both') {
+          nextState = 'left';
+          nav.mode = 'responsive';
+          topEl.slot = '_top';
+        }
+
+        navState = nextState;
+        return navState;
+      });
+
+      setupToggle('toggle-standalone', 'Toggle Standalone', 'on', function (e) {
+        var val = (layout.standalone = !layout.standalone);
+        return val ? 'on' : 'off';
+      });
+
+      setupToggle(
+        'toggle-nav-in-dom',
+        'Toggle Nav Connected',
+        'yes',
+        function (e) {
+          if (navInDom) {
+            nav.parentElement.removeChild(nav);
+            navInDom = false;
+            return 'no';
+          }
+
+          // insertAfter (we want to support ie)
+          topEl.parentNode.insertBefore(nav, topEl.nextSibling);
+          navInDom = true;
+          return 'yes';
+        }
+      );
+
+      function updateDimensions() {
+        let x = window.innerWidth;
+        let y = window.innerHeight;
+        dimms.innerHTML = x + 'px&nbsp;x&nbsp;' + y + 'px';
+      }
+
+      updateDimensions();
+
+      window.addEventListener('resize', updateDimensions);
+    </script>
+  </div></body>
+    </html>

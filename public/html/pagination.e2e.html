@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal integration-test-container"><div class="integration-test-container">
+    <style>
+      .integration-test-container div {
+        padding-bottom: 20px;
+        margin-top: 20px;
+        border-bottom: 1px solid #cacaca;
+      }
+    </style>
+    <div>
+      <p>Many Pages</p>
+      <kat-pagination
+        id="interactivePager"
+        items-per-page="10"
+        total-items="1000"
+        page="1"
+      ></kat-pagination>
+      <p style="margin: 0">No bottom margin</p>
+    </div>
+
+    <div>
+      <p>Fewer than 7 pages</p>
+      <kat-pagination
+        id="interactivePager"
+        items-per-page="10"
+        total-items="50"
+        page="1"
+      ></kat-pagination>
+    </div>
+
+    <div>
+      <p>Exactly 7 pages</p>
+      <kat-pagination
+        id="interactivePager"
+        items-per-page="10"
+        total-items="70"
+        page="1"
+      ></kat-pagination>
+    </div>
+
+    <div style="border-bottom: none">
+      <kat-pagination
+        id="updatable"
+        items-per-page="10"
+        total-items="1000"
+        page="1"
+      ></kat-pagination>
+    </div>
+
+    <div>
+      <p>Open Ended</p>
+      <kat-pagination
+        id="open-ended"
+        items-per-page="10"
+        page="1"
+        total-items="10"
+        open-ended
+      ></kat-pagination>
+      <button id="toggle-open-ended">Toggle Open Ended</button>
+      <script>
+        const openEnded = document.getElementById('open-ended');
+        const button = document.getElementById('toggle-open-ended');
+
+        openEnded.addEventListener('change', event => {
+          // pretend to be getting more items from a data store
+          if (event.detail.page > openEnded.totalPages) {
+            openEnded.totalItems += 10;
+          }
+        });
+
+        button.addEventListener(
+          'click',
+          event => (openEnded.openEnded = !openEnded.openEnded)
+        );
+      </script>
+    </div>
+
+    <div>
+      <p>Open Ended (Auto Ending)</p>
+      <span>Automatically toggles "openEnded" after 10 pages.</span>
+      <kat-pagination
+        id="open-ended-auto"
+        items-per-page="10"
+        page="1"
+        total-items="10"
+        open-ended
+      ></kat-pagination>
+      <script>
+        const pagination = document.getElementById('open-ended-auto');
+        pagination.addEventListener('change', event => {
+          if (event.detail.page > pagination.totalPages) {
+            pagination.totalItems += 10;
+          }
+
+          if (pagination.totalPages >= 10) {
+            pagination.openEnded = false;
+          }
+        });
+      </script>
+    </div>
+
+    <div id="pager-controls">
+      <label>
+        Items Per Page
+        <input data-field="itemsPerPage" type="number" value="10" />
+      </label>
+
+      <label>
+        Total Items
+        <input data-field="totalItems" type="number" value="1000" />
+      </label>
+
+      <label>
+        Current Page
+        <input data-field="page" type="number" value="1" />
+      </label>
+    </div>
+    <div id="pagiTabs">
+      <kat-pagination
+        id="paginationTab"
+        page="1"
+        total-items="100"
+      ></kat-pagination>
+    </div>
+
+    <div id="pagiTabs">
+      <kat-pagination
+        id="paginationTab"
+        page="1"
+        total-items="100"
+      ></kat-pagination>
+    </div>
+
+    <div id="pagination-footer">
+      <kat-pagination
+        id="footer"
+        page="1"
+        total-items="97"
+        variant="footer"
+      ></kat-pagination>
+    </div>
+
+    <script>
+      document
+        .getElementById('pager-controls')
+        .addEventListener('change', function (e) {
+          var key = e.target.dataset.field;
+          var val = parseInt(e.target.value);
+
+          var pager = document.getElementById('updatable');
+          pager[key] = val;
+        });
+    </script>
+
+    <script>
+      document
+        .getElementById('pagiTabs')
+        .addEventListener('change', function (e) {
+          e.currentTarget.setAttribute('changed', '');
+        });
+    </script>
+  </div></body>
+    </html>

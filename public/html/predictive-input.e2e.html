@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <div>
+        <kat-predictive-input
+          id="predictive-input-async-load"
+          size="large"
+          placeholder="async load"
+          max-height="300px"
+          is-loading
+        ></kat-predictive-input>
+      </div>
+      <script>
+        const predictiveInput2 = document.querySelector(
+          '#predictive-input-async-load'
+        );
+        let newOptions = [
+          'Labrador Retriever',
+          'German Shepherd',
+          'Golden Retriever',
+          'French Bulldog',
+          'Bulldog',
+          'Poodle',
+          'Beagle',
+          'Rottweiler',
+          'Yorkshire Terrier',
+          'Boxer',
+          'Dachshund',
+          'Siberian Husky',
+          'Pembroke Welsh Corgi',
+          'Doberman Pinscher',
+          'Great Dane',
+        ];
+
+        let otherOptions = [
+          'Maine Coon',
+          'Siamese',
+          'Persian',
+          'Ragdoll',
+          'British Shorthair',
+        ];
+        let valueOptions = ['Zeebra', 'Zebu', 'Zorse'];
+        fetchOptions = async query => {
+          return new Promise(resolve => {
+            setTimeout(() => {
+              resolve(newOptions);
+            }, 1000); // simulate API call delay
+          });
+        };
+
+        fetchOtherOptions = async query => {
+          return new Promise(resolve => {
+            setTimeout(() => {
+              resolve(otherOptions);
+            }, 1000); // simulate API call delay
+          });
+        };
+
+        fetchValueOptions = async query => {
+          return new Promise(resolve => {
+            setTimeout(() => {
+              resolve(valueOptions);
+            }, 1000); // simulate API call delay
+          });
+        };
+
+        predictiveInput2.addEventListener(
+          'onLoadItems',
+          async function (event) {
+            const type = event.detail.type;
+            if (type.expanded) {
+              newOptions = await fetchOptions('');
+              predictiveInput2.options = newOptions;
+            }
+            if (type === 'scroll') {
+              addedOptions = await fetchOtherOptions('');
+              predictiveInput2.options.push(...addedOptions);
+              predictiveInput2.isLoading = false;
+            }
+            if (type.value) {
+              predictiveInput2.isLoading = true;
+              valueOptions = await fetchValueOptions();
+              predictiveInput2.options.push(...valueOptions);
+              predictiveInput2.isLoading = false;
+            }
+          }
+        );
+      </script>
+      <div>
+        <kat-predictive-input
+          id="predictive-input-integration-test"
+          size="large"
+          placeholder="large input"
+          options='["Sample list of American Kennel Club recognized dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+
+      <div>
+        <kat-predictive-input
+          id="predictive-input-virtual-scroll"
+          placeholder="virtual scroll"
+          size="large"
+          virtual-scroll
+          options="[]"
+        ></kat-predictive-input>
+        <script>
+          const options = [];
+          for (let i = 1; i <= 25000; i++) {
+            options.push(i.toString());
+          }
+          const predictiveInput = document.getElementById(
+            'predictive-input-virtual-scroll'
+          );
+          predictiveInput.options = options;
+        </script>
+      </div>
+      <div>
+        <kat-predictive-input
+          size="large"
+          placeholder="large disabled input"
+          disabled
+          options='["Sample list of American Kennel Club recognized dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+      <div>
+        <kat-predictive-input
+          id="predictive-input-show-clear"
+          size="large"
+          placeholder="show clear"
+          show-clear
+          options='["Sample list of American Kennel Club recognized dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+      <div>
+        <kat-predictive-input
+          id="predictive-input-small-integration-test"
+          placeholder="small input"
+          size="small"
+          options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+      <div>
+        <kat-predictive-input
+          disabled
+          placeholder="small disabledinput"
+          size="small"
+          options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+      <div>
+        <kat-predictive-input
+          id="predictive-input-with-everything"
+          label="label text"
+          constraint-label="constraint test"
+          constraint-emphasis="constraint emphasis text"
+          state="error"
+          state-label="state label text"
+          state-emphasis="state emphasis text"
+          placeholder="large dropdown"
+          options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+          filter-type="startsWith"
+        ></kat-predictive-input>
+      </div>
+
+      <div>
+        <kat-predictive-input
+          id="predictive-input-with-tooltip"
+          label="label text"
+          placeholder="small disabled fixed input"
+          options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+          tooltip-text="Hello world"
+          tooltip-position="right"
+          tooltip-trigger-icon="warning"
+        ></kat-predictive-input>
+      </div>
+      <div>
+        <kat-predictive-input
+          id="predictive-input-event-test"
+          size="large"
+          placeholder="Events test"
+          options='["Sample list of American Kennel Club recognized dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+
+        <div id="changeEvent">...waiting for change event...</div>
+        <div id="expandEvent">...waiting for expand event...</div>
+        <div id="collapseEvent">...waiting for collapse event...</div>
+        <div id="blurEvent">...waiting for blur event...</div>
+        <div id="inputEvent">...waiting for input event...</div>
+        <div id="focusEvent">...waiting for focus event...</div>
+        <div id="keydownEvent">...waiting for keydown event...</div>
+        <div id="keyupEvent">...waiting for keyup event...</div>
+        <div id="mouseupEvent">...waiting for mouseup event...</div>
+      </div>
+      <div>
+        <kat-predictive-input
+          id="predictive-input-JSON"
+          size="large"
+          filter-type="startsWith"
+          placeholder="JSON support"
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"},{"name":"tom","value":"tom"},{"name":"is","value":"is"},{"name":"being","value":"being"},{"name":"annoying","value":"annoying"},{"name":"for","value":"for"},{"name":"asking","value":"asking"},{"name":"car","value":"car"},{"name":"truck","value":"truck"},{"name":"audi","value":"audi"},{"name":"tesla","value":"tesla"},{"name":"justin","value":"justin"},{"name":"waiting","value":"waiting"},{"name":"forever","value":"forever"},{"name":"hello","value":"hello"},{"name":"kyle","value":"kyle"},{"name":"koss","value":"koss"},{"name":"best","value":"best","icon":"info"}]'
+        ></kat-predictive-input>
+      </div>
+
+      <!-- Testing Custom filter function attribute showing all options -->
+      <div>
+        <kat-predictive-input
+          id="predictive-input-custom-filter-no-arg"
+          options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+
+      <!-- Testing Custom filter function attribute showing only odd index options-->
+      <div>
+        <kat-predictive-input
+          id="predictive-input-custom-filter"
+          options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+
+      <!-- Testing Custom filter function attribute showing no options-->
+      <div>
+        <kat-predictive-input
+          id="predictive-input-custom-filter-show-none"
+          options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+        ></kat-predictive-input>
+      </div>
+      <div>
+        <h4 id="predictive-input-drop-up-close-target">
+          Forcing dropdown to appear above by constraining
+        </h4>
+        <div style="height: 200px; border: 1px solid #777; overflow: hidden">
+          <div style="height: 120px">Parent has overflow: hidden</div>
+          <label>drop-up based on being constrained</label>
+          <kat-predictive-input
+            id="predictive-input-drop-up"
+            options='["Dogs","Akita","Borzoi","Border Collie","Boston Terrier","Bouvier des Flandres","Boxer","Rottweiler","Saint Bernard","Shiba Inu"]'
+          ></kat-predictive-input>
+        </div>
+      </div>
+
+      <script>
+        /**
+         * Listen for kat-predictive-input to fire certain events and make
+         * add a note in the corresponding div when expected event is fired.
+         */
+        let ourInput = document.getElementById('predictive-input-event-test');
+        let handler = function (event) {
+          document.getElementById(event.type + 'Event').innerHTML =
+            event.type + ' event was captured';
+        };
+
+        let events = [
+          'expand',
+          'collapse',
+          'blur',
+          'change',
+          'mouseup',
+          'input',
+          'focus',
+          'keydown',
+          'keyup',
+        ];
+        events.forEach(function (eventName) {
+          ourInput.addEventListener(eventName, handler);
+        });
+
+        window.addEventListener('load', function () {
+          function returnTrueFunction(ele) {
+            return true;
+          }
+          function getOddIndexOptions(element, index) {
+            return index % 2;
+          }
+          function returnFalseFunction(element) {
+            return false;
+          }
+
+          document
+            .getElementById('predictive-input-custom-filter-no-arg')
+            .addCustomFilter(returnTrueFunction);
+          document
+            .getElementById('predictive-input-custom-filter')
+            .addCustomFilter(getOddIndexOptions);
+          document
+            .getElementById('predictive-input-custom-filter-show-none')
+            .addCustomFilter(returnFalseFunction);
+        });
+      </script>
+    </div>
+  </div></body>
+    </html>

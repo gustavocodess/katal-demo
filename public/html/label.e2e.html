@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <kat-label id="textOnlyLabel" text="This is a label"></kat-label>
+    </div>
+
+    <div>
+      <kat-label
+        id="textAndEmphasisLabel"
+        text="This is a label"
+        emphasis="Title Text"
+      ></kat-label>
+    </div>
+
+    <div>
+      <kat-label
+        id="constraintVariantLabel"
+        variant="constraint"
+        text="Constraint Label"
+      ></kat-label>
+    </div>
+
+    <div>
+      <kat-label
+        id="constraintVariantLabelWithEmphasis"
+        variant="constraint"
+        text="Constraint Label"
+        emphasis="With Emphasis!"
+      ></kat-label>
+    </div>
+
+    <div>
+      <kat-label
+        id="errorStateLabelWithEmphasis"
+        state="error"
+        text="Something is wrong"
+        emphasis="Error!"
+      ></kat-label>
+    </div>
+
+    <div>
+      <kat-label
+        id="constraintVariantErrorStateLabel"
+        variant="constraint"
+        state="error"
+        text="Something is wrong with a constraint"
+        emphasis="Error!"
+      ></kat-label>
+    </div>
+
+    <div>
+      <kat-label id="emptyLabel"></kat-label>
+    </div>
+
+    <div>
+      <kat-label id="emptyLabel2" text=""></kat-label>
+    </div>
+
+    <div>
+      <kat-label id="complexLabel" text="&lt;sometext&gt;"></kat-label>
+    </div>
+
+    <div>
+      <kat-label id="forLabel" for="myTextInput">
+        Im associated with an input
+      </kat-label>
+      <input type="text" id="myTextInput" />
+    </div>
+
+    <div>
+      <kat-label
+        id="forLabel2"
+        text="Im associated with a kat-input"
+        for="myKatInput"
+      ></kat-label>
+      <kat-input type="text" id="myKatInput"></kat-input>
+    </div>
+
+    <div>
+      <kat-label
+        id="label-with-unique-id"
+        unique-id="inner-label-id"
+        text="I provide a light DOM label"
+        for="my-other-comp"
+      ></kat-label>
+    </div>
+
+    <div>
+      <kat-label>Using Default Slot!</kat-label>
+    </div>
+    <div>
+      <kat-label
+        id="label-emphasis-and-slot"
+        emphasis="Emphasis does not appear"
+      >
+        Using Default Slot!
+      </kat-label>
+    </div>
+    <div>
+      <kat-label>
+        <b>User defined emphasis!</b>
+        Using Default Slot!
+      </kat-label>
+    </div>
+
+    <div>
+      <kat-label tooltip-text="Check out this fine tooltip">
+        Whaddup, I have a tooltip
+      </kat-label>
+    </div>
+
+    <div style="width: 205px">
+      <kat-label tooltip-text="I'm a tooltip on a label!">
+        Should wrap correctly with tooltip
+      </kat-label>
+    </div>
+  </div></body>
+    </html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      #page {
+        display: flex;
+        gap: 10px;
+        margin: 10px;
+      }
+      .col {
+        width: 50%;
+      }
+      .outer {
+        position: relative;
+      }
+      .inner {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+    <div id="page">
+      <div class="col">
+        <h1>Kat-table elements</h1>
+        <p>Uses kat-table custom elements</p>
+        <kat-table>
+          <kat-table-head>
+            <kat-table-row>
+              <kat-table-cell>header1</kat-table-cell>
+              <kat-table-cell>header2</kat-table-cell>
+              <kat-table-cell>header3</kat-table-cell>
+            </kat-table-row>
+          </kat-table-head>
+          <kat-table-body>
+            <kat-table-row>
+              <kat-table-cell>test1</kat-table-cell>
+              <kat-table-cell>value1</kat-table-cell>
+              <kat-table-cell>label1</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test2</kat-table-cell>
+              <kat-table-cell>value2</kat-table-cell>
+              <kat-table-cell>label2</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test3</kat-table-cell>
+              <kat-table-cell>value3</kat-table-cell>
+              <kat-table-cell id="hover-test-elements">
+                <div class="outer">
+                  label3
+                  <div class="inner"></div>
+                </div>
+              </kat-table-cell>
+            </kat-table-row>
+          </kat-table-body>
+          <kat-table-footer>My Footer</kat-table-footer>
+        </kat-table>
+
+        <br />
+
+        <h1>Kat-table elements</h1>
+        <p>No Footer</p>
+        <kat-table>
+          <kat-table-head>
+            <kat-table-row>
+              <kat-table-cell>header1</kat-table-cell>
+              <kat-table-cell>header2</kat-table-cell>
+              <kat-table-cell>header3</kat-table-cell>
+            </kat-table-row>
+          </kat-table-head>
+          <kat-table-body>
+            <kat-table-row>
+              <kat-table-cell>test1</kat-table-cell>
+              <kat-table-cell>value1</kat-table-cell>
+              <kat-table-cell>label1</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test2</kat-table-cell>
+              <kat-table-cell>value2</kat-table-cell>
+              <kat-table-cell>label2</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test3</kat-table-cell>
+              <kat-table-cell>value3</kat-table-cell>
+              <kat-table-cell>label3</kat-table-cell>
+            </kat-table-row>
+          </kat-table-body>
+        </kat-table>
+        <br />
+        <h1>Kat-table elements</h1>
+        <p>Empty Footer</p>
+        <kat-table>
+          <kat-table-head>
+            <kat-table-row>
+              <kat-table-cell>header1</kat-table-cell>
+              <kat-table-cell>header2</kat-table-cell>
+              <kat-table-cell>header3</kat-table-cell>
+            </kat-table-row>
+          </kat-table-head>
+          <kat-table-body>
+            <kat-table-row>
+              <kat-table-cell>test1</kat-table-cell>
+              <kat-table-cell>value1</kat-table-cell>
+              <kat-table-cell>label1</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test2</kat-table-cell>
+              <kat-table-cell>value2</kat-table-cell>
+              <kat-table-cell>label2</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test3</kat-table-cell>
+              <kat-table-cell>value3</kat-table-cell>
+              <kat-table-cell>label3</kat-table-cell>
+            </kat-table-row>
+          </kat-table-body>
+          <kat-table-footer></kat-table-footer>
+        </kat-table>
+        <br />
+      </div>
+      <div class="col">
+        <h1>Native table elements</h1>
+        <p>No Footer</p>
+        <table class="kat-table">
+          <thead class="kat-table-header">
+            <th colspan="3">My Table</th>
+          </thead>
+          <thead>
+            <tr>
+              <th>header1</th>
+              <th>header2</th>
+              <th>header3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>test1</td>
+              <td>value1</td>
+              <td>label1</td>
+            </tr>
+            <tr>
+              <td>test2</td>
+              <td>value2</td>
+              <td>label2</td>
+            </tr>
+            <tr>
+              <td>test3</td>
+              <td>value3</td>
+              <td>label3</td>
+            </tr>
+          </tbody>
+          <tfoot></tfoot>
+        </table>
+        <br />
+        <h1>Native table elements</h1>
+        <p>Empty Footer</p>
+        <table class="kat-table">
+          <thead class="kat-table-header">
+            <th colspan="3">My Table</th>
+          </thead>
+          <thead>
+            <tr>
+              <th>header1</th>
+              <th>header2</th>
+              <th>header3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>test1</td>
+              <td>value1</td>
+              <td>label1</td>
+            </tr>
+            <tr>
+              <td>test2</td>
+              <td>value2</td>
+              <td>label2</td>
+            </tr>
+            <tr>
+              <td>test3</td>
+              <td>value3</td>
+              <td id="hover-test-native">
+                <div class="outer">
+                  label3
+                  <div class="inner"></div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <td colspan="3"></td>
+          </tfoot>
+        </table>
+        <br />
+
+        <h1>BlendedHeader Variant</h1>
+        <p>Uses kat-table custom elements with variant="blended-header"</p>
+        <kat-table
+          id="table-blended-header"
+          class="has-title"
+          variant="blended-header"
+        >
+          <kat-table-head>
+            <kat-table-row>
+              <kat-table-cell>header1</kat-table-cell>
+              <kat-table-cell>header2</kat-table-cell>
+              <kat-table-cell>header3</kat-table-cell>
+            </kat-table-row>
+          </kat-table-head>
+          <kat-table-body>
+            <kat-table-row>
+              <kat-table-cell>test1</kat-table-cell>
+              <kat-table-cell>value1</kat-table-cell>
+              <kat-table-cell>label1</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test2</kat-table-cell>
+              <kat-table-cell>value2</kat-table-cell>
+              <kat-table-cell>label2</kat-table-cell>
+            </kat-table-row>
+            <kat-table-row>
+              <kat-table-cell>test3</kat-table-cell>
+              <kat-table-cell>value3</kat-table-cell>
+              <kat-table-cell>label3</kat-table-cell>
+            </kat-table-row>
+          </kat-table-body>
+          <kat-table-footer>My footer</kat-table-footer>
+        </kat-table>
+      </div>
+    </div>
+  </div></body>
+    </html>

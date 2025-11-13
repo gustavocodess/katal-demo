@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <button id="katDatePickerTestButton">test</button>
+    <div id="unfocus-target">unfocus target</div>
+
+    <kat-date-picker
+      id="datepicker-en-US"
+      locale="en-US"
+      label="en-US"
+      show-clear
+    ></kat-date-picker>
+    <kat-date-picker
+      id="datepicker-de-DE"
+      locale="de-DE"
+      label="de-DE"
+    ></kat-date-picker>
+
+    <kat-date-picker locale="zh-CN" label="zh-CN"></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-ko-KR"
+      locale="ko-KR"
+      label="ko-KR"
+    ></kat-date-picker>
+    <kat-date-picker
+      id="datepicker-fr-CA"
+      locale="fr-CA"
+      label="fr-CA"
+    ></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-disabled"
+      label="Disabled"
+      disabled
+    ></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-with-tooltip"
+      label="With Tooltip!"
+      tooltip-text="Hello world"
+      tooltip-position="right"
+      tooltip-trigger-icon="warning"
+    ></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-height-fix"
+      katal-1-2-spacing-fixes
+      locale="en-US"
+      label="1.2 height fix"
+    ></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-iso-iso"
+      locale="en-US"
+      label="iso with iso format"
+      value="2019-02-05T10:00:00.000Z"
+    ></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-iso-timestamp"
+      locale="en-US"
+      label="iso with timestamp"
+      value="1551866400000"
+    ></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-iso-js"
+      locale="en-US"
+      label="iso with programmatically set timestamp"
+    ></kat-date-picker>
+
+    <button id="datepicker-disabled-toggle">
+      Click to toggle disabled dates
+    </button>
+
+    <kat-date-picker
+      id="datepicker-disabled-dates"
+      locale="en-US"
+      label="First of month disabled"
+    ></kat-date-picker>
+
+    <kat-date-picker
+      id="datepicker-small"
+      locale="en-US"
+      label="Small Datepicker"
+      size="small"
+    ></kat-date-picker>
+
+    <div id="jsAttribute"></div>
+    <div id="jsValue"></div>
+
+    <h4 style="padding-top: 2rem">Locale testing</h4>
+
+    <div id="constructedDatePickers"></div>
+
+    <kat-date-picker
+      id="datepicker-value-on-init"
+      value="03/07/2020"
+      locale="en-GB"
+      label="With value and locale on init"
+    ></kat-date-picker>
+    <div>
+      <kat-date-picker
+        id="datepicker-error"
+        locale="en-US"
+        label="Date-picker with error state"
+        state="error"
+        constraint-label="Date between 2020-2021"
+        state-label="your value is wrong"
+        state-emphasis="Fix it!"
+      ></kat-date-picker>
+    </div>
+
+    <div
+      style="
+        height: 20px;
+        background: rebeccapurple;
+        z-index: 1;
+        margin-top: 50px;
+        position: relative;
+      "
+    ></div>
+
+    <script>
+      var newDatePickerAttribute = document.createElement('kat-date-picker');
+      var newDatePickerValue = document.createElement('kat-date-picker');
+      newDatePickerAttribute.setAttribute('value', '01/01/2019');
+      newDatePickerValue.value = '01/01/2019';
+      document
+        .querySelector('#jsAttribute')
+        .appendChild(newDatePickerAttribute);
+      document.querySelector('#jsValue').appendChild(newDatePickerValue);
+
+      if (Number.parseFloat === void 0) {
+        Number.parseFloat = parseFloat;
+      }
+
+      var isoJs = document.getElementById('datepicker-iso-js');
+      isoJs.value = 1568664930000;
+
+      var picker = document.getElementById('datepicker-disabled-dates');
+      picker.isDateDisabled = function (date) {
+        return isDisabled && date.getDate() === 1;
+      };
+      var toggle = document.getElementById('datepicker-disabled-toggle');
+      var isDisabled = false;
+      toggle.addEventListener('click', function () {
+        isDisabled = !isDisabled;
+        picker.isDateDisabled = function (date) {
+          return isDisabled && date.getDate() === 1;
+        };
+      });
+
+      // Test the time it takes to create a set of date pickers with all their inner calendars
+      window.addEventListener('load', function () {
+        var datePickerStartTime = Date.now();
+        var localeList = [
+          'en-US',
+          'fr-CA',
+          'mx-MX',
+          'en-GB',
+          'mx-ES',
+          'fr-FR',
+          'de-DE',
+          'it-IT',
+          'in-IN',
+          'ja-JP',
+          'zh-CN',
+          'en-AE',
+          'mr-IN',
+          'ar-AR',
+          'ar-AE',
+          'ar-SA',
+          'ar',
+        ];
+        for (var i = 0; i < localeList.length; i++) {
+          var locale = localeList[i];
+          var element = document.createElement('kat-date-picker');
+          element.locale = locale;
+          element.label = locale;
+          document
+            .querySelector('#constructedDatePickers')
+            .appendChild(element);
+        }
+
+        window.requestAnimationFrame(function () {
+          var datePickerTime = Date.now() - datePickerStartTime;
+          var localeCount = localeList.length;
+        });
+      });
+    </script>
+  </div></body>
+    </html>

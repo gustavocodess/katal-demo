@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div class="kat-row">
+      <section class="kat-col-md-3">
+        <h3>Slotted Single Selection Cards</h3>
+        <kat-selection-card-group id="group1" value='["one", "two"]'>
+          <kat-selection-card id="radio1" value="one">
+            <div>Single Select Card</div>
+            <div slot="footer">Footer</div>
+          </kat-selection-card>
+          <kat-selection-card id="radio2" value="two">
+            <div>Single Select Card 2</div>
+            <span slot="subtitle">Subtitle</span>
+            <div slot="body">Body Text</div>
+            <div slot="footer">Footer</div>
+          </kat-selection-card>
+          <kat-selection-card id="radio3" value="3">
+            <div>Single Select Card 3</div>
+            <span slot="subtitle">Subtitle</span>
+            <div slot="body">Body Text</div>
+            <div slot="footer">Footer</div>
+          </kat-selection-card>
+        </kat-selection-card-group>
+        <span id="group1-value"></span>
+        <script>
+          document.querySelector('#group1').addEventListener('change', evt => {
+            document.querySelector('#group1-value').innerText =
+              evt.detail.value;
+          });
+        </script>
+      </section>
+      <section class="kat-col-md-3">
+        <h3>Slotted Multi Selection Cards</h3>
+        <kat-selection-card-group id="group2" multiple>
+          <kat-selection-card id="radio" value="one">
+            <span>Multi Select Card</span>
+            <img
+              slot="image"
+              src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+            />
+            <div slot="body">Body Text</div>
+            <div slot="footer">Footer</div>
+          </kat-selection-card>
+
+          <kat-selection-card id="radio" value="two">
+            <span>Multi Select Card 2</span>
+            <img
+              slot="image"
+              src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+            />
+            <span slot="subtitle">Subtitle</span>
+            <div slot="body">Body Text</div>
+            <div slot="footer">Footer</div>
+          </kat-selection-card>
+          <span id="group2-value"></span>
+        </kat-selection-card-group>
+        <script>
+          document.querySelector('#group2').addEventListener('change', evt => {
+            document.querySelector('#group2-value').innerText =
+              evt.detail.value;
+          });
+        </script>
+      </section>
+      <section class="kat-col-md-3">
+        <h3>JSON Single Selection Cards</h3>
+        <kat-selection-card-group id="group3"></kat-selection-card-group>
+      </section>
+      <section class="kat-col-md-3">
+        <h3>JSON Multi Selection Cards</h3>
+        <kat-selection-card-group
+          id="group4"
+          multiple
+        ></kat-selection-card-group>
+      </section>
+    </div>
+    <script>
+      const group3 = document.querySelector('#group3');
+      const group4 = document.querySelector('#group4');
+      const options = [
+        {
+          header: 'Card One',
+          subheader: 'subheader',
+          body: 'body',
+          footer: 'footer',
+          value: 'one',
+          imageSrc:
+            'https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg',
+          imageAlt: 'kitty kat',
+          disabled: false,
+          checked: true,
+        },
+        {
+          header: 'Card Two',
+          subheader: 'subheader',
+          body: 'body',
+          footer: 'footer',
+          value: 'two',
+          imageSrc:
+            'https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg',
+          imageAlt: 'kitty kat',
+          disabled: true,
+          checked: false,
+        },
+        {
+          header: 'Card Three',
+          subheader: 'subheader',
+          body: 'body',
+          footer: 'footer',
+          value: 'three',
+          imageSrc:
+            'https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg',
+          imageAlt: 'kitty kat',
+          disabled: false,
+          checked: false,
+        },
+      ];
+
+      group3.options = [...options];
+      group4.options = [...options];
+    </script>
+  </div></body>
+    </html>

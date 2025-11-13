@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      .icons {
+        display: grid;
+        grid-template-columns: repeat(16, 1fr);
+        grid-auto-rows: 1fr;
+        gap: 1px;
+        align-items: center;
+      }
+    </style>
+
+    <div class="icons"></div>
+
+    <script>
+      function createElement(tagName, attributes) {
+        const ele = document.createElement(tagName);
+        attributes = attributes || {};
+
+        for (var a in attributes) {
+          if (a === '__text') {
+            ele.innerText = attributes[a];
+          } else if (a) {
+            ele.setAttribute(a, attributes[a]);
+          }
+        }
+
+        return ele;
+      }
+
+      const container = document.querySelector('.icons');
+
+      const sizes = [
+        '',
+        'xxlarge',
+        'xlarge',
+        'large',
+        'medium',
+        'small',
+        'tiny',
+        'xsmall',
+        'xxsmall',
+      ];
+
+      [
+        // Sample Icons
+        'success',
+        'info',
+        'danger',
+        'warning',
+        'exit',
+
+        // RTL Icons (mapped code point)
+        'arrow-left',
+        'arrow-right',
+        'border_left',
+        'border_right',
+        'rotate_left',
+        'rotate_right',
+
+        // RTL Icons (via CSS)
+        'forward',
+        'graph',
+        'help',
+        'more',
+        'send',
+        'share',
+
+        // Sample Flag Icons
+        'flag-us',
+        'flag-za',
+
+        // Custom SVG Icons
+        'all_filters',
+        'unsorted',
+      ].forEach(name => {
+        sizes.forEach(size => {
+          container.appendChild(
+            createElement('kat-icon', {
+              name,
+              size,
+              id: `kat-icon-test-${name}-${size}`,
+            })
+          );
+        });
+      });
+
+      if (window.location.search.indexOf('rtl') != -1) {
+        document.getElementsByTagName('html')[0].setAttribute('dir', 'rtl');
+      }
+    </script>
+  </div></body>
+    </html>

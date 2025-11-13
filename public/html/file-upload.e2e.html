@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      .sample-div {
+        width: 500px;
+        margin: 30px;
+      }
+
+      .rows {
+        display: flex;
+        flex-direction: row;
+      }
+    </style>
+    <div id="content-goes-here" class="rows">
+      <div>
+        <div class="sample-div">
+          <kat-file-upload id="upload1"></kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <kat-file-upload
+            id="upload2"
+            multiple
+            variant="large"
+            file-view="list-preview"
+          ></kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <kat-file-upload id="upload3" disabled></kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <kat-file-upload id="upload4" multiple disabled variant="large">
+            <div slot="hint">This is a hint</div>
+            <div slot="label">File upload label</div>
+            <div slot="error">Generic error happened</div>
+            <div slot="constraints-message">
+              Format: JPG, PNG, TGA, TIF, GIF<br />500kb max file size
+            </div>
+          </kat-file-upload>
+        </div>
+      </div>
+
+      <div>
+        <div class="sample-div">
+          <kat-file-upload id="upload5"></kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <kat-file-upload
+            id="upload6"
+            multiple
+            variant="large"
+            name="documents"
+          ></kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <kat-file-upload
+            id="upload7"
+            multiple
+            disabled
+            variant="large"
+          ></kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <kat-file-upload hide-clear-all>
+            <span slot="label">Hiding Clear All Button</span>
+          </kat-file-upload>
+        </div>
+      </div>
+
+      <div>
+        <div class="sample-div">
+          <kat-file-upload
+            id="upload8"
+            accept="image/png,application/pdf"
+            file-view="list-preview"
+          >
+            <div slot="hint">This is a hint</div>
+            <div slot="label">File upload label</div>
+            <div slot="constraints-message">
+              Format: JPG, PNG, TGA, TIF, GIF<br />500kb max file size
+            </div>
+          </kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <kat-file-upload
+            id="upload9"
+            name="docs"
+            multiple
+            required
+            max-size="500000"
+            accept="image/png"
+            variant="large"
+            file-view="grid"
+          >
+            <div slot="hint">This is a hint</div>
+            <div slot="label">File upload label</div>
+            <div slot="constraints-message">
+              Format: JPG, PNG, TGA, TIF, GIF<br />500kb max file size
+            </div>
+          </kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <a href="https://sim.amazon.com/issues/KDS-5987"
+            >https://sim.amazon.com/issues/KDS-5987</a
+          >
+          <span style="display: block"
+            >Confirm wildcard MIME type <code>accept</code> parameter</span
+          >
+          <kat-file-upload
+            id="upload10"
+            multiple
+            max-size="100000"
+            file-view="grid"
+            accept="image/*"
+          ></kat-file-upload>
+        </div>
+        <div class="sample-div">
+          <a href="https://sim.amazon.com/issues/KDS-5987"
+            >https://sim.amazon.com/issues/KDS-5987</a
+          >
+          <span style="display: block"
+            >Confirm file extension <code>accept</code> parameter</span
+          >
+          <kat-file-upload
+            id="upload11"
+            multiple
+            max-size="100000"
+            file-view="grid"
+            accept=".png, png"
+          ></kat-file-upload>
+        </div>
+      </div>
+    </div>
+    <script type="text/javascript">
+      var aSingle = document.getElementById('upload8');
+      setTimeout(function () {
+        aSingle.multiple = false;
+      }, 2000);
+
+      var aMultiple = document.getElementById('upload9');
+      aMultiple.addEventListener('filesAttached', function (e) {
+        console.log('Attached');
+        console.log(e.detail.files);
+      });
+      aMultiple.addEventListener('filesRemoved', function (e) {
+        console.log('Removed');
+        console.log(e.detail.files);
+      });
+      aMultiple.addEventListener('filesReplaced', function (e) {
+        console.log('replaced');
+        console.log(e.detail.oldFiles);
+        console.log(e.detail.newFiles);
+      });
+      aMultiple.addEventListener('filesAttachedError', function (e) {
+        console.log('Error');
+        console.log(e.detail.error);
+        e.detail.files.forEach(file =>
+          console.log(
+            file.file.name +
+              ', ' +
+              file.status +
+              ', ' +
+              file.errorSummary +
+              ', ' +
+              file.errorDetail
+          )
+        );
+      });
+    </script>
+  </div></body>
+    </html>

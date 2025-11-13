@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <kat-hmd id="katHmdIntegrationTest"></kat-hmd>
+    </div>
+    <div>
+      <kat-button
+        id="toggleDat"
+        label="Send Feedback"
+        variant="primary"
+      ></kat-button>
+      <kat-button id="btnEmoji" label="Emoji" variant="secondary"></kat-button>
+      <kat-button id="btnStars" label="Stars" variant="secondary"></kat-button>
+      <kat-button
+        id="btnNumerical"
+        label="Numerical"
+        variant="secondary"
+      ></kat-button>
+    </div>
+    <div>
+      <kat-hmd id="katHmdInlineIntegrationTest" mode="inline"></kat-hmd>
+    </div>
+    <div>
+      <kat-hmd
+        id="katHmdCustomTitle"
+        mode="inline"
+        title="Custom Form Title"
+      ></kat-hmd>
+    </div>
+    <script type="text/javascript">
+      var hmdModal = document.getElementById('katHmdIntegrationTest');
+      var hmdInline = document.getElementById('katHmdInlineIntegrationTest');
+
+      var button = document.getElementById('toggleDat');
+      button.addEventListener('click', function (event) {
+        hmdModal.open();
+      });
+
+      var btnEmoji = document.getElementById('btnEmoji');
+      btnEmoji.addEventListener('click', function (event) {
+        hmdInline.setAttribute('rating-style', 'emoji');
+        hmdModal.setAttribute('rating-style', 'emoji');
+      });
+
+      var btnStars = document.getElementById('btnStars');
+      btnStars.addEventListener('click', function (event) {
+        hmdInline.setAttribute('rating-style', 'stars');
+        hmdModal.setAttribute('rating-style', 'stars');
+      });
+
+      var btnNumerical = document.getElementById('btnNumerical');
+      btnNumerical.addEventListener('click', function (event) {
+        hmdInline.setAttribute('rating-style', 'numerical');
+        hmdModal.setAttribute('rating-style', 'numerical');
+      });
+
+      hmdModal.addEventListener('submit', function (event) {
+        if (
+          confirm(
+            'Feedback submitted! \n Rating: ' +
+              event.detail.rating +
+              ' \n Subject: ' +
+              event.detail.subject +
+              ' \n Comment: ' +
+              event.detail.comment +
+              '\n\n Succeed (OK) or Fail (cancel)'
+          )
+        ) {
+          hmdModal.state = 'busy';
+          setTimeout(function () {
+            hmdModal.succeed();
+            setTimeout(function () {
+              hmdModal.close();
+              hmdModal.reset();
+            }, 2000);
+          }, 1000);
+        } else {
+          hmdModal.setAttribute('error', 'Failed to submit. Please Try Again');
+        }
+      });
+
+      hmdInline.addEventListener('submit', function (event) {
+        if (
+          confirm(
+            'Feedback submitted! \n Rating: ' +
+              event.detail.rating +
+              ' \n Subject: ' +
+              event.detail.subject +
+              ' \n Comment: ' +
+              event.detail.comment +
+              '\n\n Succeed (OK) or Fail (cancel)'
+          )
+        ) {
+          hmdInline.state = 'busy';
+          setTimeout(function () {
+            hmdInline.succeed();
+            setTimeout(function () {
+              hmdInline.close();
+              hmdInline.reset();
+            }, 2000);
+          }, 1000);
+        } else {
+          hmdInline.setAttribute('error', 'Failed to submit. Please Try Again');
+        }
+      });
+    </script>
+  </div></body>
+    </html>

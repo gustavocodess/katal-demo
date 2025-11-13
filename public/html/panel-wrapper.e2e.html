@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <button id="open">Open Panel</button>
+    <button id="close">Close Panel</button>
+    <button id="toggle-content">Toggle Additional Content</button>
+    <button id="toggle-behavior">Toggle Panel Behavior</button>
+    <button id="toggle-size">Toggle Panel Size</button>
+    <button id="toggle-mask-background">Toggle Mask Background</button>
+    <button id="toggle-persistent">Toggle Persistent</button>
+    <kat-panel-wrapper>
+      <div>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Diam
+          phasellus vestibulum lorem sed risus. Consequat nisl vel pretium
+          lectus quam id leo. Non nisi est sit amet facilisis magna. Elit
+          scelerisque mauris pellentesque pulvinar pellentesque. Purus sit amet
+          luctus venenatis lectus magna fringilla. Consequat semper viverra nam
+          libero justo laoreet sit. Diam quam nulla porttitor massa id neque.
+          Eget nulla facilisi etiam dignissim diam quis enim lobortis
+          scelerisque. Nunc consequat interdum varius sit amet mattis vulputate
+          enim nulla. Molestie nunc non blandit massa enim. Suspendisse potenti
+          nullam ac tortor vitae. Luctus accumsan tortor posuere ac ut consequat
+          semper viverra. Erat velit scelerisque in dictum non consectetur a
+          erat. Morbi tristique senectus et netus et malesuada fames ac turpis.
+        </p>
+      </div>
+      <kat-panel slot="panel" header="Variant: overlay | Size: small">
+        <div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Diam
+            phasellus vestibulum lorem sed risus. Consequat nisl vel pretium
+            lectus quam id leo. Non nisi est sit amet facilisis magna. Elit
+            scelerisque mauris pellentesque pulvinar pellentesque. Purus sit
+            amet luctus venenatis lectus magna fringilla. Consequat semper
+            viverra nam libero justo laoreet sit. Diam quam nulla porttitor
+            massa id neque. Eget nulla facilisi etiam dignissim diam quis enim
+            lobortis scelerisque. Nunc consequat interdum varius sit amet mattis
+            vulputate enim nulla. Molestie nunc non blandit massa enim.
+            Suspendisse potenti nullam ac tortor vitae. Luctus accumsan tortor
+            posuere ac ut consequat semper viverra. Erat velit scelerisque in
+            dictum non consectetur a erat. Morbi tristique senectus et netus et
+            malesuada fames ac turpis.
+          </p>
+          <p>
+            Donec massa sapien faucibus et molestie ac feugiat sed lectus.
+            Laoreet id donec ultrices tincidunt arcu non. Aliquet porttitor
+            lacus luctus accumsan tortor posuere ac ut consequat. Amet est
+            placerat in egestas erat. Ac tincidunt vitae semper quis lectus
+            nulla. Massa sapien faucibus et molestie ac feugiat sed lectus
+            vestibulum. Venenatis lectus magna fringilla urna porttitor rhoncus
+            dolor purus non. Arcu dui vivamus arcu felis bibendum ut tristique
+            et. Ut sem nulla pharetra diam sit. Eget lorem dolor sed viverra
+            ipsum nunc.
+          </p>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Diam
+            phasellus vestibulum lorem sed risus. Consequat nisl vel pretium
+            lectus quam id leo. Non nisi est sit amet facilisis magna. Elit
+            scelerisque mauris pellentesque pulvinar pellentesque. Purus sit
+            amet luctus venenatis lectus magna fringilla. Consequat semper
+            viverra nam libero justo laoreet sit. Diam quam nulla porttitor
+            massa id neque. Eget nulla facilisi etiam dignissim diam quis enim
+            lobortis scelerisque. Nunc consequat interdum varius sit amet mattis
+            vulputate enim nulla. Molestie nunc non blandit massa enim.
+            Suspendisse potenti nullam ac tortor vitae. Luctus accumsan tortor
+            posuere ac ut consequat semper viverra. Erat velit scelerisque in
+            dictum non consectetur a erat. Morbi tristique senectus et netus et
+            malesuada fames ac turpis.
+          </p>
+          <p>
+            Donec massa sapien faucibus et molestie ac feugiat sed lectus.
+            Laoreet id donec ultrices tincidunt arcu non. Aliquet porttitor
+            lacus luctus accumsan tortor posuere ac ut consequat. Amet est
+            placerat in egestas erat. Ac tincidunt vitae semper quis lectus
+            nulla. Massa sapien faucibus et molestie ac feugiat sed lectus
+            vestibulum. Venenatis lectus magna fringilla urna porttitor rhoncus
+            dolor purus non. Arcu dui vivamus arcu felis bibendum ut tristique
+            et. Ut sem nulla pharetra diam sit. Eget lorem dolor sed viverra
+            ipsum nunc.
+          </p>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Diam
+            phasellus vestibulum lorem sed risus. Consequat nisl vel pretium
+            lectus quam id leo. Non nisi est sit amet facilisis magna. Elit
+            scelerisque mauris pellentesque pulvinar pellentesque. Purus sit
+            amet luctus venenatis lectus magna fringilla. Consequat semper
+            viverra nam libero justo laoreet sit. Diam quam nulla porttitor
+            massa id neque. Eget nulla facilisi etiam dignissim diam quis enim
+            lobortis scelerisque. Nunc consequat interdum varius sit amet mattis
+            vulputate enim nulla. Molestie nunc non blandit massa enim.
+            Suspendisse potenti nullam ac tortor vitae. Luctus accumsan tortor
+            posuere ac ut consequat semper viverra. Erat velit scelerisque in
+            dictum non consectetur a erat. Morbi tristique senectus et netus et
+            malesuada fames ac turpis.
+          </p>
+          <p>
+            Donec massa sapien faucibus et molestie ac feugiat sed lectus.
+            Laoreet id donec ultrices tincidunt arcu non. Aliquet porttitor
+            lacus luctus accumsan tortor posuere ac ut consequat. Amet est
+            placerat in egestas erat. Ac tincidunt vitae semper quis lectus
+            nulla. Massa sapien faucibus et molestie ac feugiat sed lectus
+            vestibulum. Venenatis lectus magna fringilla urna porttitor rhoncus
+            dolor purus non. Arcu dui vivamus arcu felis bibendum ut tristique
+            et. Ut sem nulla pharetra diam sit. Eget lorem dolor sed viverra
+            ipsum nunc.
+          </p>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Diam
+            phasellus vestibulum lorem sed risus. Consequat nisl vel pretium
+            lectus quam id leo. Non nisi est sit amet facilisis magna. Elit
+            scelerisque mauris pellentesque pulvinar pellentesque. Purus sit
+            amet luctus venenatis lectus magna fringilla. Consequat semper
+            viverra nam libero justo laoreet sit. Diam quam nulla porttitor
+            massa id neque. Eget nulla facilisi etiam dignissim diam quis enim
+            lobortis scelerisque. Nunc consequat interdum varius sit amet mattis
+            vulputate enim nulla. Molestie nunc non blandit massa enim.
+            Suspendisse potenti nullam ac tortor vitae. Luctus accumsan tortor
+            posuere ac ut consequat semper viverra. Erat velit scelerisque in
+            dictum non consectetur a erat. Morbi tristique senectus et netus et
+            malesuada fames ac turpis.
+          </p>
+          <p>
+            Donec massa sapien faucibus et molestie ac feugiat sed lectus.
+            Laoreet id donec ultrices tincidunt arcu non. Aliquet porttitor
+            lacus luctus accumsan tortor posuere ac ut consequat. Amet est
+            placerat in egestas erat. Ac tincidunt vitae semper quis lectus
+            nulla. Massa sapien faucibus et molestie ac feugiat sed lectus
+            vestibulum. Venenatis lectus magna fringilla urna porttitor rhoncus
+            dolor purus non. Arcu dui vivamus arcu felis bibendum ut tristique
+            et. Ut sem nulla pharetra diam sit. Eget lorem dolor sed viverra
+            ipsum nunc.
+          </p>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Diam
+            phasellus vestibulum lorem sed risus. Consequat nisl vel pretium
+            lectus quam id leo. Non nisi est sit amet facilisis magna. Elit
+            scelerisque mauris pellentesque pulvinar pellentesque. Purus sit
+            amet luctus venenatis lectus magna fringilla. Consequat semper
+            viverra nam libero justo laoreet sit. Diam quam nulla porttitor
+            massa id neque. Eget nulla facilisi etiam dignissim diam quis enim
+            lobortis scelerisque. Nunc consequat interdum varius sit amet mattis
+            vulputate enim nulla. Molestie nunc non blandit massa enim.
+            Suspendisse potenti nullam ac tortor vitae. Luctus accumsan tortor
+            posuere ac ut consequat semper viverra. Erat velit scelerisque in
+            dictum non consectetur a erat. Morbi tristique senectus et netus et
+            malesuada fames ac turpis.
+          </p>
+          <p>
+            Donec massa sapien faucibus et molestie ac feugiat sed lectus.
+            Laoreet id donec ultrices tincidunt arcu non. Aliquet porttitor
+            lacus luctus accumsan tortor posuere ac ut consequat. Amet est
+            placerat in egestas erat. Ac tincidunt vitae semper quis lectus
+            nulla. Massa sapien faucibus et molestie ac feugiat sed lectus
+            vestibulum. Venenatis lectus magna fringilla urna porttitor rhoncus
+            dolor purus non. Arcu dui vivamus arcu felis bibendum ut tristique
+            et. Ut sem nulla pharetra diam sit. Eget lorem dolor sed viverra
+            ipsum nunc.
+          </p>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Diam
+            phasellus vestibulum lorem sed risus. Consequat nisl vel pretium
+            lectus quam id leo. Non nisi est sit amet facilisis magna. Elit
+            scelerisque mauris pellentesque pulvinar pellentesque. Purus sit
+            amet luctus venenatis lectus magna fringilla. Consequat semper
+            viverra nam libero justo laoreet sit. Diam quam nulla porttitor
+            massa id neque. Eget nulla facilisi etiam dignissim diam quis enim
+            lobortis scelerisque. Nunc consequat interdum varius sit amet mattis
+            vulputate enim nulla. Molestie nunc non blandit massa enim.
+            Suspendisse potenti nullam ac tortor vitae. Luctus accumsan tortor
+            posuere ac ut consequat semper viverra. Erat velit scelerisque in
+            dictum non consectetur a erat. Morbi tristique senectus et netus et
+            malesuada fames ac turpis.
+          </p>
+          <p>
+            Donec massa sapien faucibus et molestie ac feugiat sed lectus.
+            Laoreet id donec ultrices tincidunt arcu non. Aliquet porttitor
+            lacus luctus accumsan tortor posuere ac ut consequat. Amet est
+            placerat in egestas erat. Ac tincidunt vitae semper quis lectus
+            nulla. Massa sapien faucibus et molestie ac feugiat sed lectus
+            vestibulum. Venenatis lectus magna fringilla urna porttitor rhoncus
+            dolor purus non. Arcu dui vivamus arcu felis bibendum ut tristique
+            et. Ut sem nulla pharetra diam sit. Eget lorem dolor sed viverra
+            ipsum nunc.
+          </p>
+        </div>
+      </kat-panel>
+    </kat-panel-wrapper>
+    <script>
+      const panel = document.querySelector('kat-panel');
+      const panelWrapper = document.querySelector('kat-panel-wrapper');
+      const defaultContent = panelWrapper.querySelector('p');
+
+      const setHeader = () => {
+        panel.header = `Variant: ${panelWrapper.variant} | Size: ${panelWrapper.size}`;
+      };
+
+      document.querySelector('#open').addEventListener('click', () => {
+        panel.open();
+      });
+
+      document.querySelector('#close').addEventListener('click', () => {
+        panel.close();
+      });
+
+      // Adds a bunch of paragraphs to test scroll behavior
+      let toggledContent = false;
+      const contentNode = panelWrapper.querySelector('div');
+      document
+        .querySelector('#toggle-content')
+        .addEventListener('click', () => {
+          if (toggledContent) {
+            toggledContent = false;
+            contentNode.replaceChildren(defaultContent);
+          } else {
+            toggledContent = true;
+            for (let i = 0; i <= 100; i++) {
+              contentNode.appendChild(defaultContent.cloneNode(true));
+            }
+          }
+        });
+
+      document
+        .querySelector('#toggle-behavior')
+        .addEventListener('click', () => {
+          if (panelWrapper.variant === 'slide') {
+            panelWrapper.variant = 'overlay';
+            setHeader();
+          } else {
+            panelWrapper.variant = 'slide';
+            setHeader();
+          }
+        });
+
+      document.querySelector('#toggle-size').addEventListener('click', () => {
+        if (panelWrapper.size === 'small') {
+          panelWrapper.size = 'large';
+          setHeader();
+        } else {
+          panelWrapper.size = 'small';
+          setHeader();
+        }
+      });
+
+      document
+        .querySelector('#toggle-mask-background')
+        .addEventListener('click', () =>
+          panelWrapper.toggleAttribute('mask-background')
+        );
+      document
+        .querySelector('#toggle-persistent')
+        .addEventListener('click', () => panel.toggleAttribute('persistent'));
+    </script>
+  </div></body>
+    </html>

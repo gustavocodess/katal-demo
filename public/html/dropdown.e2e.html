@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <!-- Styles that always appear -->
+    <style>
+      kat-dropdown {
+        margin-bottom: 10px;
+      }
+
+      .flexed {
+        display: flex;
+        align-items: center;
+
+        /* Regression test for https://t.corp.amazon.com/V728137171/overview */
+        justify-content: space-between;
+      }
+
+      .padded {
+        margin-left: 8px;
+      }
+    </style>
+
+    <div class="content kat-row">
+      <section class="kat-col-md-3">
+        <button id="dropdown-integration-test-close" tabindex="0" type="button">
+          Dropdown Closer
+        </button>
+
+        <div
+          id="dropdown-focus-start"
+          tabindex="0"
+          style="width: 10px; height: 10px"
+        ></div>
+
+        <h4>Size Comparisons</h4>
+        <div class="section row">
+          <kat-dropdown placeholder="large dropdown" value="fake-value">
+            <kat-option value="testValue">testName</kat-option>
+            <kat-option value="testValue2">testName2</kat-option>
+          </kat-dropdown>
+          <div class="comparison" style="height: 32px"></div>
+        </div>
+        <div class="section row">
+          <kat-dropdown placeholder="small dropdown" size="small">
+            <kat-option value="testValue">testName</kat-option>
+            <kat-option value="testValue2">testName2</kat-option>
+          </kat-dropdown>
+          <div class="comparison" style="height: 24px"></div>
+        </div>
+
+        <h4>Variants</h4>
+        <div id="dropdown-variant-tests">
+          <kat-dropdown
+            id="dropdown-jumpto-integration-tests"
+            placeholder="large dropdown"
+            options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"},{"name":"tom","value":"tom"},{"name":"is","value":"is"},{"name":"being","value":"being"},{"name":"annoying","value":"annoying"},{"name":"for","value":"for"},{"name":"asking","value":"asking"},{"name":"car","value":"car"},{"name":"truck","value":"truck"},{"name":"audi","value":"audi"},{"name":"tesla","value":"tesla"},{"name":"justin","value":"justin"},{"name":"waiting","value":"waiting"},{"name":"forever","value":"forever"},{"name":"hello","value":"hello"},{"name":"kyle","value":"kyle"},{"name":"koss","value":"koss"},{"name":"best","value":"best","icon":"info"}]'
+          >
+          </kat-dropdown>
+
+          <kat-dropdown
+            id="dropdownWithNoLabel"
+            placeholder="large disabled dropdown"
+            options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+            disabled
+          ></kat-dropdown>
+
+          <kat-dropdown
+            placeholder="small dropdown"
+            options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+            size="small"
+          ></kat-dropdown>
+
+          <kat-dropdown
+            placeholder="small disabled dropdown"
+            options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+            size="small"
+            disabled
+          ></kat-dropdown>
+        </div>
+
+        <h4>With name attribute</h4>
+        <kat-dropdown name="withName" value="withValue"></kat-dropdown>
+
+        <h4>Initial set value</h4>
+        <kat-dropdown
+          id="initialSetValueDropdown"
+          placeholder="large dropdown"
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+          value="testValue2"
+        ></kat-dropdown>
+
+        <h4>
+          Search Dropdown
+          <a
+            href="https://t.corp.amazon.com/P44488325"
+            target="_blank"
+            rel="noopener noreferrer"
+            >t/P44488325</a
+          >
+        </h4>
+        <kat-dropdown
+          style="max-width: 400px"
+          searchable
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+          placeholder="Do not push below content down"
+        >
+        </kat-dropdown>
+        <kat-dropdown
+          placeholder="enabled dropdown with label"
+          label="This is enabled label"
+          options='[{"name":"testName","value":"testValue"},{"name":"being","value":"being"}]'
+        >
+        </kat-dropdown>
+
+        <kat-dropdown
+          placeholder="disabled dropdown with label"
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+          disabled="true"
+          label="This is disabled label"
+        ></kat-dropdown>
+        <div style="height: 20px; background: rebeccapurple"></div>
+        <style>
+          #force-amazon-ember-mono {
+            font-family: 'Amazon Ember Mono';
+          }
+        </style>
+        <p>
+          This text and the following div can be removed after VR-2023. It's
+          used so the mono font will load correct.
+        </p>
+        <div>
+          <pre><code id="force-amazon-ember-mono">Hard-coded so Amazon Ember Mono will always download.</code></pre>
+        </div>
+      </section>
+      <section class="kat-col-md-3">
+        <h4>Set programmatically</h4>
+        <kat-dropdown id="optionsSetInJavascript"></kat-dropdown>
+
+        <h4>With Icons</h4>
+        <kat-dropdown
+          placeholder="Has Icons"
+          id="hasIconsInOptions"
+        ></kat-dropdown>
+
+        <kat-dropdown
+          id="dropdown-with-labels"
+          label="All the labels"
+          placeholder="large dropdown"
+          constraint-emphasis="Note:"
+          constraint-label="This is a constraint label"
+          state="error"
+          state-emphasis="Error:"
+          state-label="This is a state label"
+        >
+          <kat-option value="testValue">testName</kat-option>
+          <kat-option value="testValue2">testName2</kat-option>
+        </kat-dropdown>
+
+        <h4>Countries Example</h4>
+        <kat-dropdown
+          id="countries"
+          placeholder="Countries"
+          rich-selection-label
+        ></kat-dropdown>
+
+        <h4>Error State</h4>
+        <kat-dropdown
+          placeholder="choose an option"
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+          state="error"
+        ></kat-dropdown>
+
+        <h4>Drop up due to list that won't fit</h4>
+        <kat-dropdown
+          id="dropdown-dropup-auto"
+          placeholder="large dropdown"
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"}]'
+        ></kat-dropdown>
+
+        <kat-dropdown
+          values='["it"]'
+          rich-selection-label
+          id="dropdown-slots-with-rich-selection-label-and-flexbox"
+          searchable
+        >
+          <kat-option value="ca">
+            <div class="flexed">
+              <kat-icon name="flag-ca" size="small"></kat-icon>
+              <span class="padded">Canada</span>
+              <a class="padded" href="#">Restart</a>
+            </div>
+          </kat-option>
+          <kat-option value="de">
+            <div class="flexed">
+              <kat-icon name="flag-de" size="small"></kat-icon>
+              <span class="padded">Germany</span>
+              <a class="padded" href="#">Reboot</a>
+            </div>
+          </kat-option>
+          <kat-option value="it">
+            <div class="flexed">
+              <kat-icon name="flag-it" size="small"></kat-icon>
+              <span class="padded">Italy</span>
+              <a class="padded" href="#">Retry</a>
+            </div>
+          </kat-option>
+          <kat-option value="us">
+            <div class="flexed">
+              <kat-icon name="flag-us" size="small"></kat-icon>
+              <span class="padded">United States</span>
+              <a class="padded" href="#">Repair</a>
+            </div>
+          </kat-option>
+          <kat-option value="uk">
+            <div class="flexed">
+              <kat-icon name="flag-uk" size="small"></kat-icon>
+              <span class="padded">United Kingdom</span>
+            </div>
+          </kat-option>
+          <kat-option value="rnd">Random</kat-option>
+        </kat-dropdown>
+
+        <h4>Single Show Clear</h4>
+        <kat-dropdown value="val1" show-clear>
+          <kat-option value="val1">My Selected Option</kat-option>
+          <kat-option value="val2">Another Option</kat-option>
+        </kat-dropdown>
+
+        <h4>Dropdown Group - Multiple</h4>
+        <kat-dropdown
+          id="multiple-dropdown-group"
+          options='[{"label": "Test Group One", "icon": "flag-ae", "options": [{"name":"India", "value":"in", "selected": true}, {"name": "Japan", "value":"jp", "icon":"flag-jp"}, {"name": "Another value", "value": "val"}]},{ "label": "Test Group Two - Disabled", "disabled": true, "options": [{"name":"Austria", "value":"at", "icon": "flag-at"}, {"name": "Australia", "value":"au", "icon":"flag-au"}]}, {"name":"USA","value":"us","icon":"flag-us"},{"name":"Canada","value":"ca","icon":"flag-ca"},{ "label": "Test Group Three with a really long name that should overflow", "options": [{"name":"Belgium", "value":"be", "icon": "flag-be"}, {"name": "Bulgaria", "value":"bg", "icon":"flag-bg"}]},{"name":"Mexico","value":"mx","icon":"flag-mx"},{"name":"New Zealand","value":"nz"},{"name":"UAE","value":"uae"}]'
+          placeholder="Countries"
+          multiple-show-apply
+          multiple-sticky-apply
+          max-height="60px"
+          searchable
+          multiple
+          values='["in", "jp", "val"]'
+        ></kat-dropdown>
+
+        <h4>Dropdown Group - Single</h4>
+        <kat-dropdown
+          id="single-dropdown-group"
+          options='[{"label": "Test Group", "options": [{"name":"India", "value":"in"}, {"name": "Japan", "value":"jp", "icon":"flag-jp"}]},{"name":"USA","value":"us","icon":"flag-us"},{"name":"Canada","value":"ca","icon":"flag-ca"},{"name":"Mexico","value":"mx","icon":"flag-mx"},{"name":"New Zealand","value":"nz"},{"name":"UAE","value":"uae"}]'
+          placeholder="Countries"
+          rich-selection-label="true"
+          searchable
+        ></kat-dropdown>
+
+        <h4>Dropdown Group - Slots</h4>
+        <kat-dropdown
+          id="slot-dropdown-group"
+          placeholder="Slotted Countries"
+          multiple
+          searchable
+        >
+          <kat-optgroup>
+            <span slot="label">
+              <div class="flexed">
+                <kat-icon name="work" size="small"></kat-icon>
+                <span class="padded">North America</span>
+              </div>
+            </span>
+            <kat-option value="us">
+              <div class="flexed">
+                <kat-icon name="flag-us" size="small"></kat-icon>
+                <span class="padded">United States</span>
+              </div>
+            </kat-option>
+            <kat-option value="mx">Mexico</kat-option>
+          </kat-optgroup>
+          <kat-optgroup>
+            <span slot="label">
+              <div class="flexed">
+                <kat-icon name="work" size="small"></kat-icon>
+                <span class="padded">South America</span>
+              </div>
+            </span>
+            <kat-option value="in">
+              <div class="flexed">
+                <kat-icon name="flag-br" size="small"></kat-icon>
+                <span class="padded">Brazil</span>
+              </div>
+            </kat-option>
+            <kat-option value="ar">Argentina</kat-option>
+          </kat-optgroup>
+          <kat-option value="sa">
+            <div class="flexed">
+              <kat-icon name="flag-sa" size="small"></kat-icon>
+              <span class="padded">Saudi Arabia</span>
+            </div>
+          </kat-option>
+          <kat-optgroup>
+            <span slot="label">
+              <div class="flexed">
+                <kat-icon name="work" size="small"></kat-icon>
+                <span class="padded">South America</span>
+              </div>
+            </span>
+            <kat-option value="in">
+              <div class="flexed">
+                <kat-icon name="flag-br" size="small"></kat-icon>
+                <span class="padded">Brazil</span>
+              </div>
+            </kat-option>
+            <kat-option value="ar">Argentina</kat-option>
+          </kat-optgroup>
+          <kat-option value="ca">
+            <div class="flexed">
+              <kat-icon name="flag-ca" size="small"></kat-icon>
+              <span class="padded">Canada</span>
+            </div>
+          </kat-option>
+          <kat-option value="de">
+            <div class="flexed">
+              <kat-icon name="flag-de" size="small"></kat-icon>
+              <span class="padded">Germany</span>
+            </div>
+          </kat-option>
+        </kat-dropdown>
+      </section>
+      <section class="kat-col-md-3">
+        <h4>Forcing dropdown to appear above by constraining</h4>
+        <div style="height: 200px; border: 1px solid #777; overflow: hidden">
+          <div style="height: 120px">Parent has overflow: hidden</div>
+          <label>drop-up based on being constrained</label>
+          <kat-dropdown
+            placeholder="choose an option"
+            options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+            id="drop-up-with-constraint"
+          ></kat-dropdown>
+        </div>
+
+        <h4>Max Height</h4>
+        <kat-dropdown
+          id="dropdown-dropup-manual"
+          max-height="100px"
+          placeholder="large dropdown"
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"},{"name":"testName2","value":"testValue2"}]'
+        ></kat-dropdown>
+
+        <h4>Dropdown with Tooltip</h4>
+        <kat-dropdown
+          label="Tooltip at the end"
+          tooltip-text="Hi, I'm a tooltip!"
+          placeholder="choose an option"
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"}]'
+          id="drop-up-with-constraint"
+        ></kat-dropdown>
+
+        <h4>Dropdown with a disabled item</h4>
+        <kat-dropdown
+          id="dropdown-disabled-item"
+          placeholder="choose an option"
+          options='[{"name":"testName","value":"testValue", "disabled":"true"},{"name":"testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2","value":"testValue2"}]'
+        ></kat-dropdown>
+
+        <h4>Multi Select</h4>
+        <p>
+          Searchable. Select All is hidden but Apply button is required. Set
+          options via attribute, one of which is very long.
+        </p>
+        <kat-dropdown
+          id="dropdown-multiselect"
+          name="has-name-for-form3"
+          multiple
+          multiple-hide-select
+          multiple-show-apply
+          searchable
+          options='[{"name":"testName","value":"testValue", "disabled":"true"},{"name":"testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2testName2","value":"testValue2"},{"name":"test3","value":"test3"}]'
+        ></kat-dropdown>
+        <p>Overrides default <code>show-clear</code>. Set options via slots.</p>
+        <kat-dropdown multiple show-clear values='["testValue1","testValue2"]'>
+          <kat-option value="testValue1"> Option 1 </kat-option>
+          <kat-option value="testValue2"> Option 2 </kat-option>
+          <kat-option value="testValue3"> Option 3 </kat-option>
+          <kat-option value="testValue4"> Option 4 </kat-option>
+          <kat-option value="testValue5"> Option 5 </kat-option>
+          <kat-option value="testValue6"> Option 6 </kat-option>
+          <kat-option value="testValue7"> Option 7 </kat-option>
+          <kat-option value="testValue8"> Option 8 </kat-option>
+          <kat-option value="testValue9"> Option 9 </kat-option>
+          <kat-option value="testValue10"> Option 10 </kat-option>
+        </kat-dropdown>
+        <p>Set options and selected via slots</p>
+        <kat-dropdown multiple show-clear>
+          <kat-option value="testValue1"> Option 1 </kat-option>
+          <kat-option value="testValue2" selected> Option 2 </kat-option>
+          <kat-option value="testValue3"> Option 3 </kat-option>
+          <kat-option value="testValue4" selected> Option 4 </kat-option>
+        </kat-dropdown>
+        <p>Apply button is required. Options set via attribute.</p>
+        <kat-dropdown
+          multiple
+          multiple-show-apply
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"},{"name":"tom","value":"tom"},{"name":"is","value":"is"},{"name":"being","value":"being"},{"name":"annoying","value":"annoying"},{"name":"for","value":"for"},{"name":"asking","value":"asking"},{"name":"car","value":"car"},{"name":"truck","value":"truck"},{"name":"audi","value":"audi"},{"name":"tesla","value":"tesla"},{"name":"justin","value":"justin"},{"name":"waiting","value":"waiting"},{"name":"forever","value":"forever"},{"name":"hello","value":"hello"},{"name":"kyle","value":"kyle"},{"name":"koss","value":"koss"},{"name":"best","value":"best","icon":"info"}]'
+        >
+        </kat-dropdown>
+        <p>JSON API with preset values.</p>
+        <kat-dropdown
+          multiple
+          values='["testValue","tom"]'
+          options='[{"name":"testName","value":"testValue"},{"name":"testName2","value":"testValue2"},{"name":"tom","value":"tom"}]'
+        >
+        </kat-dropdown>
+      </section>
+      <section class="kat-col-md-3">
+        <h4>Searchable dropdown</h4>
+        <kat-dropdown
+          id="dropdown-searchable"
+          placeholder="choose an option"
+          searchable
+        ></kat-dropdown>
+
+        <h4>Searchable dropdown with kat-options</h4>
+        <kat-dropdown
+          id="dropdown-searchable"
+          placeholder="choose an option"
+          searchable
+        >
+          <kat-option value="testValue">
+            <h3>Some Name 1</h3>
+            A searchable annotation on some name 1
+          </kat-option>
+          <kat-option value="testValue2">
+            <h3>Different Name 2</h3>
+            A searchable annotation on different name 2
+          </kat-option>
+        </kat-dropdown>
+
+        <h4>Searchable dropdown with kat-options and search key override</h4>
+        <kat-dropdown
+          id="dropdown-searchable"
+          placeholder="choose an option"
+          searchable
+        >
+          <kat-option value="testValue" searchkey="Some Name 1">
+            <h3>Some Name 1</h3>
+            A none searchable annotation
+          </kat-option>
+          <kat-option value="testValue2" searchkey="Different Name 2">
+            <h3>Different Name 2</h3>
+            A none searchable annotation
+          </kat-option>
+        </kat-dropdown>
+
+        <kat-box variant="nordic">
+          <h4>Dropdown in nordic box</h4>
+          <kat-dropdown id="nordic-dropdown" placeholder="large dropdown">
+            <kat-option id="nordic-option" value="testValue">
+              testName
+            </kat-option>
+            <kat-option id="nordic-option2" value="testValue2">
+              testName2
+            </kat-option>
+          </kat-dropdown>
+        </kat-box>
+
+        <br /><br /><br />
+        <h4>Placeholders</h4>
+        <kat-dropdown placeholder="placeholder as attribute" searchable>
+          <kat-option value="testValue" searchkey="Some Name 1">
+            <h3>Some Name 1</h3>
+            A none searchable annotation
+          </kat-option>
+          <kat-option value="testValue2" searchkey="Different Name 2">
+            <h3>Different Name 2</h3>
+            A none searchable annotation
+          </kat-option>
+        </kat-dropdown>
+
+        <kat-dropdown placeholder="placeholder as attribute" searchable>
+          <kat-option value="testValue" searchkey="Some Name 1">
+            <h3>Some Name 1</h3>
+            A none searchable annotation
+          </kat-option>
+          <kat-option value="testValue2" searchkey="Different Name 2">
+            <h3>Different Name 2</h3>
+            A none searchable annotation
+          </kat-option>
+          <span slot="placeholder">Placeholder as slot</span>
+        </kat-dropdown>
+
+        <h4>Single Options</h4>
+        <kat-dropdown
+          id="single-option"
+          options='[{"name":"testName","value":"testValue"}]'
+        >
+        </kat-dropdown>
+        <kat-dropdown
+          id="single-option-multiple"
+          options='[{"name":"testName","value":"testValue"}]'
+          multiple
+        >
+        </kat-dropdown>
+
+        <h4>Programmatically Add Slotted Option after value</h4>
+        <h3>Not Rich Selection</h3>
+        <kat-dropdown
+          id="set-value-then-add-option1"
+          options='[{"name":"A","value":"A"},{"name":"B","value":"B"}]'
+          value="C"
+        ></kat-dropdown>
+        <button id="add-slotted-option1">Add C</button>
+        <script>
+          const dropdown1 = document.querySelector(
+            '#set-value-then-add-option1'
+          );
+
+          document
+            .querySelector('#add-slotted-option1')
+            .addEventListener('click', () => {
+              const c = document.createElement('kat-option');
+              c.value = 'C';
+              c.innerHTML = 'C';
+              dropdown1.appendChild(c);
+            });
+        </script>
+
+        <h3>With Rich Selection</h3>
+        <kat-dropdown
+          id="set-value-then-add-option2"
+          options='[{"name":"A","value":"A"},{"name":"B","value":"B"}]'
+          value="C"
+          rich-selection-label
+        ></kat-dropdown>
+        <button id="add-slotted-option2">Add C</button>
+        <script>
+          const dropdown2 = document.querySelector(
+            '#set-value-then-add-option2'
+          );
+
+          document
+            .querySelector('#add-slotted-option2')
+            .addEventListener('click', () => {
+              const c = document.createElement('kat-option');
+              c.value = 'C';
+              c.innerHTML = '<span><strong>RICH</strong> C</span>';
+              dropdown2.appendChild(c);
+            });
+        </script>
+
+        <h4>All Options Disabled</h4>
+        <kat-dropdown id="all-options-disabled">
+          <kat-option value="testValue" disabled>
+            <h3>Some Name 1</h3>
+            A none searchable annotation
+          </kat-option>
+          <kat-option value="testValue2" disabled>
+            <h3>Different Name 2</h3>
+            A none searchable annotation
+          </kat-option>
+        </kat-dropdown>
+
+        <h4>Narrow Searchable dropdown</h4>
+        <kat-dropdown
+          id="narrow-dropdown-searchable"
+          placeholder="choose an option"
+          style="width: 100px"
+          searchable
+          expanded
+        >
+          <kat-option value="testValue" searchkey="test">test</kat-option>
+          <kat-option value="testValue2" searchkey="test-2">test 2</kat-option>
+        </kat-dropdown>
+      </section>
+    </div>
+
+    <script>
+      document.querySelectorAll('kat-dropdown').forEach(dropdown => {
+        dropdown.addEventListener('change', e =>
+          console.log('Change Event:', e.detail)
+        );
+        dropdown.addEventListener('collapse', () =>
+          console.log('Collapse Event')
+        );
+        dropdown.addEventListener('expand', () => console.log('Expand Event'));
+      });
+
+      var jsDropdown = document.querySelector('#optionsSetInJavascript');
+      jsDropdown.options = [
+        { name: 'testName', value: 'testValue' },
+        { name: 'testName2', value: 'testValue2' },
+      ];
+      jsDropdown.placeholder = 'Options Set In Javascript';
+      jsDropdown.value = 'testValue2';
+
+      var countriesDropdown = document.querySelector('#countries');
+      countriesDropdown.options = [
+        {
+          name: 'United States of America',
+          value: 'us',
+          icon: 'flag-us',
+        },
+        {
+          name: 'Canada',
+          value: 'ca',
+          icon: 'flag-ca',
+        },
+        {
+          name: 'Mexico',
+          value: 'mx',
+          icon: 'flag-mx',
+        },
+        {
+          name: 'New Zealand',
+          value: 'nz',
+        },
+        {
+          name: 'United Arab Emirates',
+          value: 'uae',
+        },
+      ];
+
+      var searchableDropdown = document.querySelector('#dropdown-searchable');
+      var searchOptions = [
+        { name: 'abcName', value: 'abcValue' },
+        { name: 'xyzName', value: 'xyzValue' },
+        { name: 'defName', value: 'defValue' },
+        { name: 'ghiName', value: 'ghiValue' },
+        { name: 'jklName', value: 'jklValue' },
+        { name: 'mnoName', value: 'mnoValue' },
+        { name: 'pqrName', value: 'pqrValue' },
+        { name: 'stuName', value: 'stuValue' },
+        { name: '123Name', value: '123Value' },
+        { name: '456Name', value: '456Value' },
+        { name: '789Name', value: '789Value' },
+      ];
+      const numExtraOptions = 0; // Increase this to 10000, say, to make the list huge
+      for (let i = 0; i < numExtraOptions; i++) {
+        searchOptions.push({
+          name: 'searchName' + i,
+          value: 'searchValue' + 1,
+        });
+      }
+      searchableDropdown.options = searchOptions;
+
+      document.getElementById('hasIconsInOptions').options = [
+        {
+          name: 'info',
+          value: 'info',
+          icon: 'info',
+        },
+        {
+          name: 'input',
+          value: 'input',
+          icon: 'input',
+        },
+        {
+          name: 'inbox',
+          value: 'inbox',
+          icon: 'inbox',
+        },
+      ];
+    </script>
+  </div></body>
+    </html>

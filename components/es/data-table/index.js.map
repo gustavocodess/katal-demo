@@ -1,0 +1,1 @@
+{"version":3,"file":"components/data-table/index.js","names":[],"sources":["components/data-table/index.ts"],"sourcesContent":["import '../checkbox';\nimport '../icon';\nimport './data-table.scss';\n\nexport * from './data-table';\n"],"mappings":"AAAA,OAAO,aAAa;AACpB,OAAO,SAAS;AAGhB,cAAc,cAAc"}

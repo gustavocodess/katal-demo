@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      No variant specified
+      <kat-spinner></kat-spinner>
+    </div>
+
+    <div>
+      Default Variant
+      <kat-spinner variant="default"></kat-spinner>
+    </div>
+
+    <div style="background-color: black; color: white">
+      Inverted Variant
+      <kat-spinner variant="inverted"></kat-spinner>
+    </div>
+
+    <div>
+      Explicit Large Default Variant
+      <kat-spinner variant="default" size="large"></kat-spinner>
+    </div>
+
+    <div style="background-color: black; color: white">
+      Explicit Large Inverted Variant
+      <kat-spinner variant="inverted" size="large"></kat-spinner>
+    </div>
+
+    <div>
+      Small Default Variant
+      <kat-spinner variant="default" size="small"></kat-spinner>
+    </div>
+
+    <div style="background-color: black; color: white">
+      Small Inverted Variant
+      <kat-spinner variant="inverted" size="small"></kat-spinner>
+    </div>
+    <button id="toggle">Stop Spinners</button>
+    <script>
+      let spinning = true;
+      var toggle = document.getElementById('toggle');
+      toggle.addEventListener('click', () => {
+        spinning = !spinning;
+        if (spinning) {
+          document.documentElement.style.removeProperty(
+            '--kat-spinner-animation'
+          );
+          toggle.innerText = 'Stop Spinners';
+        } else {
+          document.documentElement.style.setProperty(
+            '--kat-spinner-animation',
+            'none'
+          );
+          toggle.innerText = 'Start Spinners';
+        }
+      });
+    </script>
+  </div></body>
+    </html>

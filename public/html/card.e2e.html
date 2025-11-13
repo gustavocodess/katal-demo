@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <section>
+      <kat-card id="cardDefault">
+        <span slot="title">Title</span>
+        <div slot="action"><button>Action</button></div>
+        <span slot="subtitle">Subtitle</span>
+        Body Text
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card id="cardTitleLong">
+        <span slot="title"
+          >This is a very long title that should be cut off
+        </span>
+        <div slot="action"><button>Action</button></div>
+        <span slot="subtitle">Subtitle</span>
+        <div>Body</div>
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card title="Title as Property" id="cardTitleProperty">
+        <div slot="action"><button>Action</button></div>
+        <span slot="subtitle">Subtitle</span>
+        <div>Unnamed/default</div>
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card id="cardTitleSlot">
+        <span slot="title">Title as Slot</span>
+        <div slot="subtitle">Subtitle</div>
+        <div>Body</div>
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card id="cardHeaderHidden">
+        <div slot="subtitle">Subtitle</div>
+        <div>Body</div>
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card no-body-padding id="cardNoBodyPadding">
+        <div slot="title">This is a title</div>
+        <div slot="subtitle">Subtitle</div>
+        <div>Body</div>
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card id="cardUpdateVariant">
+        <span slot="title">Title</span>
+        <div slot="action"><button>Action</button></div>
+        <span slot="subtitle">Subtitle</span>
+        Will change to warning variant
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card title="Warning Card" variant="warning" id="cardWarning">
+        <div slot="action"><button>Action</button></div>
+        <span slot="subtitle">Subtitle</span>
+        <div>Body</div>
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+    <section>
+      <kat-card title="Danger Card" variant="danger" id="cardDanger">
+        <div slot="action"><button>Action</button></div>
+        <span slot="subtitle">Subtitle</span>
+        <div>Body</div>
+        <div slot="footer">Footer</div>
+      </kat-card>
+    </section>
+  </div></body>
+    </html>

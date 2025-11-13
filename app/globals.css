@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  padding: 2rem;
+}
+
+kat-button {
+  text-wrap: nowrap;
+}
+
+/* hack until we get more precise style passing to air layout for custom components */
+kat-page-header-utility-links.builder-block+div.builder-block {
+  width: auto;
+}
+
+/* Redeclare @font-face so that font-display is not optional */
+/* If not, Firefox will not download font and screenshots are flaky */
+@font-face {
+  font-family: 'Amazon Ember';
+  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+  font-display: block;
+  font-weight: 200;
+}
+
+@font-face {
+  font-family: 'Amazon Ember';
+  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+  font-display: block;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Amazon Ember';
+  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+  font-display: block;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Amazon Ember';
+  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+  font-display: block;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Amazon Ember Mono';
+  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+  font-display: block;
+  font-weight: 400;
+}

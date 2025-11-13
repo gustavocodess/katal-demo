@@ -1,0 +1,1 @@
+{"version":3,"file":"metrics/record-components-start.js","names":["recordTime"],"sources":["metrics/record-components-start.js"],"sourcesContent":["import { recordTime } from './utils';\n\nrecordTime('ComponentsStart');\n"],"mappings":"AAAA,SAASA,UAAU,QAAQ,SAAS;AAEpCA,UAAU,CAAC,iBAAiB,CAAC"}

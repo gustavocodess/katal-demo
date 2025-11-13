@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal integration-test-container"><div class="integration-test-container">
+    <style>
+      .integration-test-container {
+        padding: 2rem;
+      }
+
+      .force-tall {
+        max-width: 10rem;
+      }
+
+      .polaris {
+        --kat-tabs-content-margin: 1.9rem 0;
+        --kat-tabs-label-padding: 1.8rem 2rem;
+        --kat-tabs-label-color-selected: #ec7211;
+        --kat-tabs-label-color-hover: #ec7211;
+        --kat-tabs-label-text-shadow-hover: none;
+        --kat-tabs-label-underline-color-selected: #16191f;
+        --kat-tabs-label-underline-height-selected: 0.2rem;
+        --kat-tabs-label-underline-height-hover: 0.1rem;
+        --kat-tabs-label-underline-width-selected: 100%;
+        --kat-tabs-label-underline-outlay-selected: 0;
+        --kat-tabs-label-separator-width: 1px;
+        --kat-tabs-label-separator-height: calc(100% - 2 * 1.3rem);
+        --kat-tabs-label-separator-color: #aab7b8;
+        --kat-tabs-header-border-bottom-color: #aab7b8;
+        --kat-tabs-header-background: none;
+        --kat-tabs-label-font-weight: 700;
+        --kat-tabs-label-font-size: 1.4rem;
+        --kat-tabs-label-line-height: 2rem;
+      }
+
+      .error-status {
+        --status-background: var(--kat-background-status-danger);
+        --status-border-color: var(--kat-background-status-danger);
+      }
+    </style>
+
+    <div>
+      <kat-tabs id="interactive-tabs" selected="tabsel">
+        <kat-tab
+          label="Tab Name 1"
+          status="NEW"
+          tab-id="tab1"
+          id="replace-nested"
+        >
+          First tab content <input id="test-keyboard-events" type="text" />
+        </kat-tab>
+        <kat-tab tab-id="tabsel">
+          <span slot="label">Selected Tab</span>
+          Selected Tab
+        </kat-tab>
+        <kat-tab label="Tab name 2" tab-id="tab2">
+          <kat-tabs selected="asdf">
+            <kat-tab tab-id="asdf" label="This is nested header">
+              This is nested content
+            </kat-tab>
+            <kat-tab tab-id="asdf2" label="This is nested header2">
+              This is nested content2<br /><br />And it is tall.
+            </kat-tab>
+          </kat-tabs>
+        </kat-tab>
+        <kat-tab
+          label="Tab name 3 A Really Really Really long tab name"
+          tab-id="tab3"
+        >
+          Let's get wild today. Maybe there's a happy little Evergreen that
+          lives here. But we're not there yet, so we don't need to worry about
+          it. There we are. If you hypnotize it, it will go away. Very easy to
+          work these to death. You can create beautiful things - but you have to
+          see them in your mind first. Even trees need a friend. We all need
+          friends. I'm gonna add just a tiny little amount of Prussian Blue.
+          Only eight colors that you need. Here's another little happy bush Just
+          take out whatever you don't want. It'll change your entire
+          perspective.
+        </kat-tab>
+        <kat-tab
+          label="Tab with super-lengthy content"
+          id="lengthyTab"
+          tab-id="lengthyTab"
+        >
+          <p class="force-tall">
+            I love cheese, especially bocconcini halloumi. Taleggio cheese on
+            toast goat monterey jack cut the cheese pecorino airedale cheese on
+            toast. Lancashire parmesan stinking bishop blue castello cheese and
+            wine halloumi cream cheese fromage. Cream cheese goat boursin who
+            moved my cheese fromage the big cheese dolcelatte st. agur blue
+            cheese. Danish fontina edam cheese and biscuits mozzarella macaroni
+            cheese cauliflower cheese port-salut lancashire. Danish fontina
+            babybel cheese triangles paneer danish fontina everyone loves
+            bocconcini queso. Mozzarella.
+          </p>
+
+          <p class="force-tall">
+            Who moved my cheese chalk and cheese cheeseburger. Croque monsieur
+            cow danish fontina cut the cheese boursin cream cheese cheesecake
+            dolcelatte. Pepper jack queso cheesecake ricotta lancashire cheese
+            on toast camembert de normandie lancashire. Port-salut brie
+            cheesecake roquefort ricotta queso cheesecake swiss. Halloumi
+            mascarpone fromage cheese on toast cheesy grin who moved my cheese
+            mascarpone who moved my cheese. Croque monsieur bavarian bergkase
+            swiss cow smelly cheese bocconcini edam.
+          </p>
+
+          <p class="force-tall">
+            Cheese slices cheesy feet pecorino. Danish fontina fromage frais
+            rubber cheese brie paneer goat cheese and wine say cheese. Cheese
+            strings the big cheese halloumi squirty cheese monterey jack say
+            cheese when the cheese comes out everybody's happy red leicester.
+            Gouda stilton airedale cream cheese lancashire cheese strings brie
+            blue castello. Port-salut brie roquefort cheese on toast cheese
+            slices cheese and biscuits goat cheeseburger. Red leicester hard
+            cheese squirty cheese cheesy feet squirty cheese dolcelatte pecorino
+            jarlsberg. Ricotta.
+          </p>
+
+          <p class="force-tall">
+            Pepper jack melted cheese bavarian bergkase. Jarlsberg babybel
+            pepper jack st. agur blue cheese taleggio caerphilly stilton
+            caerphilly. Cut the cheese cheesy grin cheese slices edam roquefort
+            boursin cheese and biscuits cheese and wine. Gouda say cheese
+            everyone loves goat caerphilly when the cheese comes out everybody's
+            happy port-salut cow. Pepper jack when the cheese comes out
+            everybody's happy port-salut smelly cheese mozzarella blue castello
+            feta squirty cheese. Pecorino ricotta caerphilly lancashire swiss
+            cheddar cheddar.
+          </p>
+        </kat-tab>
+        <kat-tab label="Tab hover" tab-id="tabhover">
+          Hover tab content
+        </kat-tab>
+        <kat-tab label="this text should not appear" tab-id="slotLabel">
+          <h1 slot="label">hello</h1>
+          <h2 slot="status">world</h2>
+          Html tab content
+        </kat-tab>
+      </kat-tabs>
+    </div>
+
+    <div>
+      <kat-tabs
+        id="interactive-tabs-2"
+        selected="tabsel-2"
+        tabs-before-overflow="5"
+      >
+        <kat-tab
+          label="Tab Name 1"
+          status="NEW"
+          tab-id="tab1"
+          id="replace-nested-2"
+        >
+          <p>
+            First tab content <input id="test-keyboard-events-2" type="text" />
+          </p>
+        </kat-tab>
+        <kat-tab tab-id="tabsel-2">
+          <span slot="label">Selected Tab</span>
+          <p>Selected Tab</p>
+        </kat-tab>
+        <kat-tab label="Tab name 3" tab-id="tab3">
+          <span slot="label">CHANGE?</span>
+          <kat-tabs selected="asdf">
+            <kat-tab tab-id="asdf" label="This is nested header">
+              <p>This is nested content</p>
+            </kat-tab>
+            <kat-tab tab-id="asdf2" label="This is nested header2">
+              <p>This is nested content2<br /><br />And it is tall.</p>
+            </kat-tab>
+          </kat-tabs>
+        </kat-tab>
+        <kat-tab
+          label="Tab name 3 A Really Really Really long tab name"
+          tab-id="tab4"
+        >
+          <p>
+            Let's get wild today. Maybe there's a happy little Evergreen that
+            lives here. But we're not there yet, so we don't need to worry about
+            it. There we are. If you hypnotize it, it will go away. Very easy to
+            work these to death. You can create beautiful things - but you have
+            to see them in your mind first. Even trees need a friend. We all
+            need friends. I'm gonna add just a tiny little amount of Prussian
+            Blue. Only eight colors that you need. Here's another little happy
+            bush Just take out whatever you don't want. It'll change your entire
+            perspective.
+          </p>
+        </kat-tab>
+        <kat-tab
+          label="Tab with super-lengthy content"
+          id="lengthyTab-2"
+          tab-id="lengthyTab"
+        >
+          <p class="force-tall">
+            I love cheese, especially bocconcini halloumi. Taleggio cheese on
+            toast goat monterey jack cut the cheese pecorino airedale cheese on
+            toast. Lancashire parmesan stinking bishop blue castello cheese and
+            wine halloumi cream cheese fromage. Cream cheese goat boursin who
+            moved my cheese fromage the big cheese dolcelatte st. agur blue
+            cheese. Danish fontina edam cheese and biscuits mozzarella macaroni
+            cheese cauliflower cheese port-salut lancashire. Danish fontina
+            babybel cheese triangles paneer danish fontina everyone loves
+            bocconcini queso. Mozzarella.
+          </p>
+
+          <p class="force-tall">
+            Who moved my cheese chalk and cheese cheeseburger. Croque monsieur
+            cow danish fontina cut the cheese boursin cream cheese cheesecake
+            dolcelatte. Pepper jack queso cheesecake ricotta lancashire cheese
+            on toast camembert de normandie lancashire. Port-salut brie
+            cheesecake roquefort ricotta queso cheesecake swiss. Halloumi
+            mascarpone fromage cheese on toast cheesy grin who moved my cheese
+            mascarpone who moved my cheese. Croque monsieur bavarian bergkase
+            swiss cow smelly cheese bocconcini edam.
+          </p>
+
+          <p class="force-tall">
+            Cheese slices cheesy feet pecorino. Danish fontina fromage frais
+            rubber cheese brie paneer goat cheese and wine say cheese. Cheese
+            strings the big cheese halloumi squirty cheese monterey jack say
+            cheese when the cheese comes out everybody's happy red leicester.
+            Gouda stilton airedale cream cheese lancashire cheese strings brie
+            blue castello. Port-salut brie roquefort cheese on toast cheese
+            slices cheese and biscuits goat cheeseburger. Red leicester hard
+            cheese squirty cheese cheesy feet squirty cheese dolcelatte pecorino
+            jarlsberg. Ricotta.
+          </p>
+
+          <p class="force-tall">
+            Pepper jack melted cheese bavarian bergkase. Jarlsberg babybel
+            pepper jack st. agur blue cheese taleggio caerphilly stilton
+            caerphilly. Cut the cheese cheesy grin cheese slices edam roquefort
+            boursin cheese and biscuits cheese and wine. Gouda say cheese
+            everyone loves goat caerphilly when the cheese comes out everybody's
+            happy port-salut cow. Pepper jack when the cheese comes out
+            everybody's happy port-salut smelly cheese mozzarella blue castello
+            feta squirty cheese. Pecorino ricotta caerphilly lancashire swiss
+            cheddar cheddar.
+          </p>
+        </kat-tab>
+        <kat-tab label="Tab hover" tab-id="tabhover">
+          <p>Hover tab content</p>
+        </kat-tab>
+
+        <kat-tab label="this text should not appear" tab-id="slotLabel">
+          <span slot="label">hello</span>
+          <span slot="status">world</span>
+          <p>Html tab content</p>
+        </kat-tab>
+
+        <kat-tab label="label 1" tab-id="overflow-1-tab-id!!!" status="NEW">
+          <p>This is p1 in a div</p>
+          This is p2 in a div
+          <p>This is p3 in a div</p>
+          <span>This is p4 in a div</span>
+          <h1 id="clickable">This is p5 with a click event</h1>
+          <p>This is p6 in a div</p>
+          <p>This is p7 in a div</p>
+          <p>This is p8 in a div</p>
+          <p>This is p9 in a div</p>
+          <p>This is p10 in a div</p>
+          <p>This is p11 in a div</p>
+        </kat-tab>
+
+        <kat-tab label="this is label 2" tab-id="overflowLabel2">
+          <span slot="label">tab overflow 2</span>
+          <p>Overflow 2 content!!!!</p>
+        </kat-tab>
+
+        <kat-tab label="this is label 3" tab-id="overflowLabel3">
+          <span slot="label">tab overflow 3</span>
+          <p>Overflow 3 content!!!!</p>
+        </kat-tab>
+      </kat-tabs>
+    </div>
+
+    <div style="margin-top: 20px">
+      <button id="tab-generator">Add New Tabs</button>
+      <input id="tab-id" type="text" />
+      <input id="tab-name" type="text" />
+    </div>
+    <div style="margin-top: 20px">
+      <button id="tab-generator-2">Add 2 New Tabs</button>
+    </div>
+    <div style="margin-top: 20px">
+      <button id="tab-generator-3">Remove Last 2 Tabs</button>
+    </div>
+    <div style="margin-top: 20px">
+      <button id="replace-nested-button">
+        Replace first tab content with nested tabs
+      </button>
+    </div>
+    <div style="margin-top: 20px">
+      <button id="add-paragraph-to-lengthy-tab">
+        Add paragraph to lengthy tab content
+      </button>
+    </div>
+    <hr />
+
+    <div>
+      <p>Tabs with really long names</p>
+      <kat-tabs style="border: 1px solid lightgrey" selected="tabsel">
+        <kat-tab
+          label="Lorem ipsum dolor sit amet, sea cu nibh pericula. Ex mei essent recteque, in natum dolor doming sea, in duo nisl quaestio scripserit. Odio quot alterum eam ne, meliore delectus quo te. Ex debet mentitum vim, an eam amet assueverit. Pro at legere eirmod mentitum, pri suas latine disputationi in, wisi adhuc vis at."
+          status="NEW"
+          tab-id="tab1"
+        >
+          First tab content
+        </kat-tab>
+        <kat-tab
+          label="Lorem ipsum dolor sit amet, sea cu nibh pericula. Ex mei essent recteque, in natum dolor doming sea, in duo nisl quaestio scripserit. Odio quot alterum eam ne, meliore delectus quo te. Ex debet mentitum vim, an eam amet assueverit. Pro at legere eirmod mentitum, pri suas latine disputationi in, wisi adhuc vis at."
+          tab-id="tabsel"
+        >
+          Selected Tab
+        </kat-tab>
+        <kat-tab
+          label="Lorem ipsum dolor sit amet, sea cu nibh pericula. Ex mei essent recteque, in natum dolor doming sea, in duo nisl quaestio scripserit. Odio quot alterum eam ne, meliore delectus quo te. Ex debet mentitum vim, an eam amet assueverit. Pro at legere eirmod mentitum, pri suas latine disputationi in, wisi adhuc vis at."
+          tab-id="tab2"
+        >
+          <div>Second tab content</div>
+        </kat-tab>
+        <kat-tab
+          label="Lorem ipsum dolor sit amet, sea cu nibh pericula. Ex mei essent recteque, in natum dolor doming sea, in duo nisl quaestio scripserit. Odio quot alterum eam ne, meliore delectus quo te. Ex debet mentitum vim, an eam amet assueverit. Pro at legere eirmod mentitum, pri suas latine disputationi in, wisi adhuc vis at."
+          tab-id="tab3"
+        >
+          Third tab content
+        </kat-tab>
+        <kat-tab
+          label="Lorem ipsum dolor sit amet, sea cu nibh pericula. Ex mei essent recteque, in natum dolor doming sea, in duo nisl quaestio scripserit. Odio quot alterum eam ne, meliore delectus quo te. Ex debet mentitum vim, an eam amet assueverit. Pro at legere eirmod mentitum, pri suas latine disputationi in, wisi adhuc vis at."
+          tab-id="tabhover"
+        >
+          Hover tab content
+        </kat-tab>
+        <kat-tab
+          label="<h1>hello</h1>"
+          status="<h2>world</h2>"
+          tab-id="slotLabel"
+        >
+          <h1 slot="label">hello</h1>
+          <h2 slot="status">world</h2>
+          <p>Html tab content</p>
+        </kat-tab>
+        <kat-tab tab-id="listSlotLabel">
+          <ul slot="label" id="my-list" class="my-list">
+            <li>First</li>
+            <li>Second</li>
+          </ul>
+          Contents of list tab
+        </kat-tab>
+      </kat-tabs>
+
+      <kat-tabs id="autoselect">
+        <kat-tab id="autoselected-header" tab-id="autoselected-id">
+          <span slot="label">Autoselected Tab</span>
+          Autoselected tab content
+        </kat-tab>
+        <kat-tab tab-id="non-autoselected-id">
+          <span slot="label">Non-Autoselected Tab</span>
+          Non-Autoselected tab content
+        </kat-tab>
+      </kat-tabs>
+    </div>
+
+    <div>
+      <h2>Cancelled Tab Change</h2>
+      <kat-tabs id="cancel-me">
+        <kat-tab tab-id="one" label="NEW">
+          <span slot="label">Header 1</span>
+          Some content, and <a href="#">a link</a>
+        </kat-tab>
+        <kat-tab tab-id="two" selected>
+          <span slot="label">Header 2</span>
+          Some content 2<br />
+          I am a lot<br />
+          longer than the other<br />
+          ones, do you adjust?
+        </kat-tab>
+        <kat-tab tab-id="three">
+          <span slot="label">Mo' header,<br />Mo' problems</span>
+          Some content 3
+        </kat-tab>
+      </kat-tabs>
+
+      <div style="background-color: PaleGoldenRod">
+        Here's some longer content,<br />
+        The contents of the tab above should not<br />
+        cover this.
+      </div>
+    </div>
+
+    <div class="polaris">
+      <h2>Polaris Tabs</h2>
+      <kat-tabs>
+        <kat-tab tab-id="one">
+          <span slot="label">First</span>
+          Contents of the first one.
+        </kat-tab>
+        <kat-tab tab-id="two">
+          <span slot="label">Second</span>
+          Contents of the second one.
+        </kat-tab>
+        <kat-tab tab-id="three">
+          <span slot="label">Third</span>
+          Contents of the third one.
+        </kat-tab>
+      </kat-tabs>
+    </div>
+
+    <h3>
+      Tab margin should not cause sibling overlap
+      <a href="https://t.corp.amazon.com/P44268352">t/P44268352</a>
+    </h3>
+
+    <div>
+      <kat-tabs>
+        <kat-tab tab-id="tab1" style="--content-margin: 1em">
+          <span slot="label">Tab Label</span>
+          <div style="overflow: hidden">
+            <div style="float: left">
+              Hello<br />
+              Hello<br />
+              Hello
+            </div>
+          </div>
+        </kat-tab>
+      </kat-tabs>
+    </div>
+
+    <div style="margin-top: 2em">
+      <kat-tabs>
+        <kat-tab tab-id="tab3">
+          <span slot="label">Tab Label</span>
+          <div>
+            <div>
+              Hello<br />
+              Hello<br />
+              Hello
+            </div>
+          </div>
+        </kat-tab>
+      </kat-tabs>
+    </div>
+
+    <div>
+      <kat-tabs>
+        <kat-tab tab-id="tab1">
+          <span slot="label">Tab Label</span>
+          <div id="resize-div"></div>
+        </kat-tab>
+      </kat-tabs>
+      <p
+        style="
+          width: 50%;
+          border: 1px solid black;
+          position: relative;
+          z-index: 999;
+        "
+      >
+        Just a friendly bit of text sitting below a kat-tab.
+      </p>
+    </div>
+
+    <div>
+      <kat-tabs>
+        <kat-tab
+          tab-id="first"
+          label="Neutral"
+          secondary-label="US sales only"
+          metric="Sales"
+          trend="neutral"
+          trend-polarity="neutral"
+          status="New"
+        >
+          Neutral Tab Content
+        </kat-tab>
+        <kat-tab
+          tab-id="second"
+          label="Negative"
+          secondary-label="-28% weekly"
+          metric="Shipping Delay"
+          trend="decrease"
+          trend-polarity="positive"
+        >
+          <span slot="status">Slotted</span>
+          Negative Tab Content
+        </kat-tab>
+        <kat-tab
+          tab-id="third"
+          label="Positive"
+          secondary-label="That can't be good"
+          metric="Latency"
+          trend="increase"
+          trend-polarity="negative"
+        >
+          Positive Tab Content
+        </kat-tab>
+        <kat-tab tab-id="fourth" label="No Data" trend="missing">
+          <span slot="status">New</span>
+          <span slot="status" class="error-status">2 errors</span>
+        </kat-tab>
+        <kat-tab tab-id="x" label="Another one"></kat-tab>
+        <kat-tab tab-id="x" label="Another one"></kat-tab>
+        <kat-tab tab-id="x" label="Another one"></kat-tab>
+        <kat-tab tab-id="x" label="Another one"></kat-tab>
+        <kat-tab tab-id="x" label="Another one"></kat-tab>
+      </kat-tabs>
+    </div>
+
+    <div>
+      <h2>Full width tabs</h2>
+      <kat-tabs full-width-tabs>
+        <kat-tab
+          tab-id="first"
+          label="Neutral"
+          secondary-label="US sales only"
+          metric="Sales"
+          trend="neutral"
+          trend-polarity="neutral"
+          status="New"
+        >
+          Neutral Tab Content
+        </kat-tab>
+        <kat-tab
+          tab-id="second"
+          label="Negative"
+          secondary-label="-28% weekly"
+          metric="Shipping Delay"
+          trend="decrease"
+          trend-polarity="positive"
+        >
+          <span slot="status">Slotted</span>
+          Negative Tab Content
+        </kat-tab>
+        <kat-tab
+          tab-id="third"
+          label="Positive"
+          secondary-label="That can't be good"
+          metric="Latency"
+          trend="increase"
+          trend-polarity="negative"
+        >
+          Positive Tab Content
+        </kat-tab>
+        <kat-tab tab-id="fourth" label="No Data" trend="missing">
+          <span slot="status">New</span>
+          <span slot="status" class="error-status">2 errors</span>
+        </kat-tab>
+      </kat-tabs>
+    </div>
+
+    <script>
+      var randomId = 1010;
+      function makeNewTab(label, id) {
+        if (!id) {
+          id = randomId++;
+        }
+
+        if (!label) {
+          label = 'new-tab-' + id;
+        }
+
+        var newTab = document.createElement('kat-tab');
+        newTab.label = label;
+        newTab.tabId = id;
+        newTab.innerHTML = 'Auto generated tab ' + label;
+
+        return newTab;
+      }
+
+      var interactiveTabs = document.querySelector('#interactive-tabs');
+
+      // Set window value for event listener
+      window.clickedElement = 0;
+
+      document
+        .getElementById('clickable')
+        .addEventListener('click', function () {
+          window.clickedElement += 1;
+          console.log(window.clickedElement);
+        });
+
+      document
+        .querySelector('button#tab-generator')
+        .addEventListener('click', function () {
+          var id = document.getElementById('tab-id').value;
+          var label = document.getElementById('tab-name').value;
+          var documentFragment = document.createDocumentFragment();
+          documentFragment.appendChild(makeNewTab(label, id));
+
+          interactiveTabs.appendChild(documentFragment);
+        });
+
+      document
+        .querySelector('button#tab-generator-2')
+        .addEventListener('click', function () {
+          var documentFragment = document.createDocumentFragment();
+          documentFragment.appendChild(makeNewTab());
+          documentFragment.appendChild(makeNewTab());
+          var referenceNode = interactiveTabs.querySelector('kat-tab');
+          referenceNode.parentNode.insertBefore(
+            documentFragment,
+            referenceNode.nextSibling
+          );
+        });
+
+      document
+        .querySelector('button#tab-generator-3')
+        .addEventListener('click', function () {
+          var tabs = interactiveTabs.querySelectorAll('kat-tab');
+          interactiveTabs.removeChild(tabs[tabs.length - 1]);
+          interactiveTabs.removeChild(tabs[tabs.length - 2]);
+        });
+
+      document
+        .getElementById('replace-nested-button')
+        .addEventListener('click', function () {
+          var tab = document.getElementById('replace-nested');
+          tab.innerHTML =
+            '<span slot="label">Tab Name 1</span><kat-tabs><kat-tab tab-id="1" label="test">test</kat-tab></kat-tabs>';
+        });
+
+      document
+        .getElementById('add-paragraph-to-lengthy-tab')
+        .addEventListener('click', function () {
+          var tab = document.getElementById('lengthyTab');
+          var paragraph = document.createElement('p');
+          paragraph.classList.add('force-tall');
+          paragraph.innerText =
+            'What is cheese? Dolcelatte airedale bavarian bergkase. Croque monsieur chalk and cheese red leicester queso paneer manchego manchego swiss. Port-salut cheeseburger croque monsieur cheese strings fromage goat port-salut cow. Melted cheese stilton paneer pecorino cheese on toast boursin lancashire dolcelatte. Edam gouda queso camembert de normandie feta cream cheese cottage cheese cheese and wine. Parmesan babybel cheese on toast emmental cream cheese swiss.';
+          tab.appendChild(paragraph);
+        });
+
+      document
+        .getElementById('cancel-me')
+        .addEventListener('change', function (e) {
+          e.preventDefault();
+        });
+
+      setTimeout(function () {
+        const div = document.getElementById('resize-div');
+        div.innerHTML = 'This<br />is<br />some<br />tall<br />content!';
+      }, 500);
+    </script>
+  </div></body>
+    </html>

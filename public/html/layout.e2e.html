@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <br />
+    <kat-layout>
+      <div slot="right">
+        <p>Hello I am the right content!</p>
+      </div>
+      <div slot="main">
+        <p>Hello I am the main content!</p>
+      </div>
+      <div slot="left">
+        <p>Hello I am the left content!</p>
+      </div>
+    </kat-layout>
+    <br />
+    <button id="addLeftAside">Add Left Aside</button>
+    <button id="removeLeftAside">Remove Left Aside</button>
+    <button id="removeRightAside">Remove Right Aside</button>
+    <button id="addRightAside">Add Right Aside</button>
+    <button id="toggleEven">Toggle Even</button>
+
+    <script>
+      const katLayout = document.querySelector('kat-layout');
+
+      function addLeftAside() {
+        const leftContentDiv = document.createElement('div');
+        leftContentDiv.setAttribute('slot', 'left');
+
+        const innerDiv = document.createElement('div');
+        innerDiv.textContent = 'Hello I am the left content!';
+
+        leftContentDiv.appendChild(innerDiv);
+
+        katLayout.appendChild(leftContentDiv);
+        katLayout.even = !katLayout.even;
+      }
+
+      function addRightAside() {
+        const rightContentDiv = document.createElement('div');
+        rightContentDiv.setAttribute('slot', 'right');
+
+        const innerDiv = document.createElement('div');
+        innerDiv.textContent = 'Hello I am the right content!';
+
+        rightContentDiv.appendChild(innerDiv);
+
+        katLayout.appendChild(rightContentDiv);
+        katLayout.even = !katLayout.even;
+      }
+
+      function toggleEven() {
+        katLayout.even = !katLayout.even;
+        console.log(katLayout);
+      }
+
+      function removeLeftAside() {
+        var leftAside = document.querySelector('[slot="left"]');
+        if (leftAside) {
+          leftAside.remove();
+        }
+        katLayout.even = !katLayout.even;
+      }
+
+      function removeRightAside() {
+        var rightAside = document.querySelector('[slot="right"]');
+        if (rightAside) {
+          rightAside.remove();
+        }
+        katLayout.even = !katLayout.even;
+      }
+      document
+        .getElementById('addRightAside')
+        .addEventListener('click', addRightAside);
+      document
+        .getElementById('addLeftAside')
+        .addEventListener('click', addLeftAside);
+      document
+        .getElementById('removeLeftAside')
+        .addEventListener('click', removeLeftAside);
+      document
+        .getElementById('removeRightAside')
+        .addEventListener('click', removeRightAside);
+      document
+        .getElementById('toggleEven')
+        .addEventListener('click', toggleEven);
+    </script>
+  </div></body>
+    </html>

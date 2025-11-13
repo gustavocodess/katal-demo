@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <!-- only for this integration test -->
+    <style>
+      #katListDemo li:focus {
+        outline: 2px solid rgb(0, 0, 255);
+      }
+    </style>
+
+    <div id="katListDemo">
+      <kat-list variant="ordered" id="orderedList">
+        <li>test</li>
+        <li>test</li>
+        <li data-item="3">test</li>
+      </kat-list>
+      <kat-list variant="unordered" id="unorderedList">
+        <li>test</li>
+        <li>test</li>
+        <li>test</li>
+      </kat-list>
+      <kat-list variant="checkmark" id="checkmarkList">
+        <li>test</li>
+        <li>test</li>
+        <li>test</li>
+      </kat-list>
+      <kat-list variant="bullet" id="bulletList">
+        <li>test</li>
+        <li>test</li>
+        <li>test</li>
+      </kat-list>
+      <!-- <kat-list variant="ordered" id="bulletList">
+        <li>test</li>
+        <li>test</li>
+        <li>test</li>
+        <li><kat-list variant="ordered">
+          <li>Hello</li>
+          <li>I am cool</li>
+        </kat-list></li>
+      </kat-list> -->
+      <kat-list variant="unordered" id="insertedLater"></kat-list>
+    </div>
+
+    <script>
+      setTimeout(function () {
+        for (var i = 0; i < 5; i++) {
+          var newElement = document.createElement('li');
+          newElement.innerText = 'Item ' + i;
+          document.querySelector('#insertedLater').appendChild(newElement);
+        }
+      }, 200);
+    </script>
+  </div></body>
+    </html>

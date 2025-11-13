@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <kat-accordion>
+        <kat-accordion-item id="first" label="First Item"
+          ><p>First item content</p></kat-accordion-item
+        >
+        <kat-accordion-item id="second" label="Second Item"
+          ><p>Second item content</p></kat-accordion-item
+        >
+        <kat-accordion-item id="nested-accordion" label="Nested Accordion Item">
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate
+            a corporis sequi ex est porro reprehenderit quisquam. Officia enim
+            facere, assumenda maiores nesciunt placeat id quas? Tempore ullam
+            dolorem dignissimos.
+          </p>
+          <kat-accordion>
+            <kat-accordion-item id="first-nested" label="First Nested Item"
+              ><p>First nested item content</p></kat-accordion-item
+            ><kat-accordion-item id="second-nested" label="Second Nested Item"
+              ><p>Second nested item content</p></kat-accordion-item
+            ><kat-accordion-item
+              id="nested-remains-expanded"
+              label="Nested Remains Expanded Item"
+              remains-expanded
+              ><p>Nested remains expanded item content</p></kat-accordion-item
+            >
+          </kat-accordion></kat-accordion-item
+        >
+        <kat-accordion-item
+          id="remains-expanded"
+          label="Remains Expanded Item"
+          remains-expanded
+          ><p>Remains expanded item content</p></kat-accordion-item
+        >
+      </kat-accordion>
+    </div>
+
+    <div>
+      <kat-accordion>
+        <kat-accordion-item id="badge1" label="Accordion With Badge">
+          <kat-badge slot="badge" type="success">Level 1</kat-badge>
+          <kat-accordion>
+            <kat-accordion-item id="badge2" label="Nested Item With Badge">
+              <kat-badge slot="badge"><div>Level 2</div></kat-badge>
+              <kat-accordion>
+                <kat-accordion-item
+                  id="badge3"
+                  label="Deep-Nested Item With Badge"
+                >
+                  <kat-badge slot="badge" type="warning">Level 3</kat-badge>
+                  <kat-accordion>
+                    <kat-accordion-item
+                      id="badge4"
+                      label="Really Deep-Nested Item With Badge"
+                    >
+                      <kat-badge slot="badge" type="tag">Level 4</kat-badge>
+                      YOU SHALL NOT PASS!
+                    </kat-accordion-item>
+                  </kat-accordion>
+                </kat-accordion-item>
+              </kat-accordion>
+            </kat-accordion-item>
+          </kat-accordion>
+        </kat-accordion-item>
+      </kat-accordion>
+    </div>
+  </div></body>
+    </html>

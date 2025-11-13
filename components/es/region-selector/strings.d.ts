@@ -1,0 +1,5 @@
+declare const _default: (stringId: "region-selector-placeholder" | "region-selector-americas" | "region-selector-brazil" | "region-selector-canada" | "region-selector-united-states" | "region-selector-mexico" | "region-selector-asia-pacific" | "region-selector-australia" | "region-selector-india" | "region-selector-japan" | "region-selector-singapore" | "region-selector-europe" | "region-selector-belgium" | "region-selector-france" | "region-selector-germany" | "region-selector-italy" | "region-selector-netherlands" | "region-selector-poland" | "region-selector-spain" | "region-selector-sweden" | "region-selector-turkey" | "region-selector-united-kingdom" | "region-selector-middle-east-and-north-africa" | "region-selector-egypt" | "region-selector-saudi-arabia" | "region-selector-united-arab-emirates" | "region-selector-sub-saharan-africa" | "region-selector-south-africa", options?: Record<string, string>, locale?: string, pluralOptions?: {
+    quantity: "one" | "few" | "many" | "other";
+    replacers: [string, string][];
+}) => any;
+export default _default;

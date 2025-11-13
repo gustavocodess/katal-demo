@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <kat-badge variant="angled" label="New Value"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge variant="angled" type="success" label="New Value"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge variant="angled" type="warning" label="New Value"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge variant="angled" type="danger" label="New Value"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge variant="angled" type="info" label="New Value">
+        New Value
+      </kat-badge>
+    </div>
+
+    <div>
+      <kat-badge label="1"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="default" label="default"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="success" label="green"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="warning" label="orange"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="warning" label="ORANGE CAPS TEXT"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="danger" label="danger"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="info" label="1223"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="tag" label="Tag"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge type="tag" variant="angled" label="Angled Tag"></kat-badge>
+    </div>
+
+    <div style="width: 100px">
+      <kat-badge
+        type="info"
+        label="Lorem ipsum dolor sit amet, qui meis justo feugiat eu, eum et graeci voluptatum instructior. Clita iriure convenire nec ei, in graeci omnesque repudiandae est, no est nisl nostrud iracundia. Consul scriptorem ei est, regione impedit theophrastus pri in. Usu ei magna accusam disputando, ad incorrupte quaerendum mei, cu mei partem omnium. At vim dicant forensibus voluptatibus."
+        style="width: 100%"
+      ></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge id="badgeSetterTarget"></kat-badge>
+    </div>
+
+    <div>
+      <kat-badge
+        id="defaultTarget"
+        variant="default"
+        label="Default Label"
+      ></kat-badge>
+    </div>
+
+    <script>
+      var customElement = document.querySelector('kat-badge#badgeSetterTarget');
+      customElement.type = 'success';
+      customElement.label = 'text text';
+    </script>
+  </div></body>
+    </html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      #force-right::part(dropdown-button-options) {
+        right: 0;
+      }
+    </style>
+    <div>
+      <button type="button" id="integration-test-button">I'm clickable</button>
+
+      <hr />
+
+      <h2>Upgraded component</h2>
+      <kat-dropdown-button id="upgradedComponent"></kat-dropdown-button>
+      <kat-dropdown-button id="it-javascript"></kat-dropdown-button>
+
+      <h2>Integration tests</h2>
+      <kat-dropdown-button
+        id="test-drop-butt"
+        options='[{"label": "markup init", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"}]'
+      ></kat-dropdown-button>
+
+      <hr />
+
+      <kat-dropdown-button
+        id="it-firstdropdownbutton"
+        options='[{"label": "Button text", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+      ></kat-dropdown-button>
+      <p>This paragraph should be below options list.</p>
+      <p>This paragraph should be below options list.</p>
+      <p>This paragraph should be below options list.</p>
+      <p>This paragraph should be below options list.</p>
+
+      <kat-dropdown-button
+        id="long-dynamically-generated"
+      ></kat-dropdown-button>
+
+      <div id="it-dropdownbutton">
+        <h2>Primary</h2>
+        <kat-dropdown-button
+          options='[{"label": "Button text", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="primary"
+        ></kat-dropdown-button>
+        <kat-dropdown-button
+          options='[{"label": "Disabled", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="primary"
+          disabled
+        ></kat-dropdown-button>
+        <kat-dropdown-button
+          id="has-disabled-option"
+          options='[{"label": "Disabled Option", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2 (Disabled)", "action": "action-inside-2", "disabled": true},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="primary"
+        ></kat-dropdown-button>
+        <kat-dropdown-button
+          options='[{"label": "Small size", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="primary"
+          size="small"
+          id="smallComponent"
+        ></kat-dropdown-button>
+        <kat-dropdown-button
+          options='[{"label": "Responsive", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="primary"
+          responsive
+        ></kat-dropdown-button>
+
+        <h2>Secondary</h2>
+        <kat-dropdown-button
+          options='[{"label": "Button text", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="secondary"
+        ></kat-dropdown-button>
+        <kat-dropdown-button
+          options='[{"label": "Disabled", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="secondary"
+          disabled
+        ></kat-dropdown-button>
+        <kat-dropdown-button
+          options='[{"label": "Small size", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="secondary"
+          size="small"
+        ></kat-dropdown-button>
+        <kat-dropdown-button
+          options='[{"label": "Responsive", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+          variant="secondary"
+          responsive
+        ></kat-dropdown-button>
+      </div>
+
+      <div>
+        <h2>Single Target</h2>
+        <kat-dropdown-button
+          single-target
+          options='[{"label": "Option 1", "action": "action1"},{"label": "Option 2", "action": "action-2"},{"label": "Option 3", "action": "action-3"}]'
+        >
+        </kat-dropdown-button>
+        <kat-dropdown-button
+          single-target
+          size="small"
+          options='[{"label": "Option 1", "action": "action1"},{"label": "Option 2", "action": "action-2"},{"label": "Option 3", "action": "action-3"}]'
+        >
+        </kat-dropdown-button>
+        <kat-dropdown-button
+          single-target
+          single-target-icon="info"
+          options='[{"label": "Option 1", "action": "action1"},{"label": "Option 2", "action": "action-2"},{"label": "Option 3", "action": "action-3"}]'
+        >
+        </kat-dropdown-button>
+        <kat-dropdown-button
+          id="force-right"
+          single-target
+          single-target-icon="warning"
+          single-target-label="Actions"
+          options='[{"label": "Option 1", "action": "action1"},{"label": "Option 2", "action": "action-2"},{"label": "Option 3", "action": "action-3"}]'
+        >
+        </kat-dropdown-button>
+      </div>
+
+      <div>
+        <h2>Min Width</h2>
+        <kat-dropdown-button
+          style="min-width: 400px"
+          options='[{"label": "Button text", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]'
+        ></kat-dropdown-button>
+      </div>
+
+      <div
+        style="
+          height: 200px;
+          border: 1px solid #777;
+          position: relative;
+          overflow: hidden;
+        "
+      >
+        <div style="height: 120px">
+          <h2>Drop Up - max height</h2>
+          <label
+            >drop-up w/ scroll based on being constrained by overflow-hidden
+            parent</label
+          >
+        </div>
+        <div style="position: absolute; bottom: 0">
+          <kat-dropdown-button
+            single-target
+            id="drop-up-button-with-scroll"
+            options='[{"label": "Button text", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}, {"label": "Option 5", "action": "action5"},{"label": "Option 6", "action": "action-inside-6"},{"label": "Option 7", "action": "action-inside-7"},{"label": "Option 7", "action": "action-inside-7"},{"label": "Option 8", "action": "action-inside-8"}]'
+          ></kat-dropdown-button>
+          <kat-dropdown-button
+            id="drop-up-button-with-scroll"
+            options='[{"label": "Button text", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}, {"label": "Option 5", "action": "action5"},{"label": "Option 6", "action": "action-inside-6"},{"label": "Option 7", "action": "action-inside-7"},{"label": "Option 7", "action": "action-inside-7"},{"label": "Option 8", "action": "action-inside-8"}]'
+          ></kat-dropdown-button>
+        </div>
+      </div>
+
+      <div style="height: 200px; border: 1px solid #777; position: relative">
+        <div style="height: 120px">
+          <h2>Drop Up</h2>
+          <label>drop-up based on being constrained</label>
+        </div>
+        <div style="position: absolute; bottom: 0">
+          <kat-dropdown-button
+            id="drop-up-button"
+            options='[{"label": "Button text", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}, {"label": "Option 5", "action": "action5"},{"label": "Option 6", "action": "action-inside-6"},{"label": "Option 7", "action": "action-inside-7"},{"label": "Option 7", "action": "action-inside-7"},{"label": "Option 8", "action": "action-inside-8"}]'
+          ></kat-dropdown-button>
+        </div>
+      </div>
+
+      <div id="last-action"></div>
+    </div>
+    <script>
+      var dropdownButton = document.querySelector(
+        'kat-dropdown-button#upgradedComponent'
+      );
+
+      dropdownButton.variant = 'secondary';
+      dropdownButton.disabled = 'true';
+      dropdownButton.responsive = 'true';
+      dropdownButton.options =
+        '[{"label": "Upgraded secondary disabled responsive", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"},{"label": "Option 4 suuuu uuu pee eeee r loo ooo ong ye aaa aah", "action": "action-inside-4"}]';
+
+      var itJavascript = document.querySelector(
+        'kat-dropdown-button#it-javascript'
+      );
+      itJavascript.variant = 'secondary';
+      itJavascript.size = 'small';
+      itJavascript.options =
+        '[{"label": "JavaScript init small secondary", "action": "action1"},{"label": "Option 1", "action": "action-inside-1"},{"label": "Option 2", "action": "action-inside-2"},{"label": "Option 3 very long", "action": "action-inside-3"}]';
+
+      document.getElementById('long-dynamically-generated').setAttribute(
+        'options',
+        JSON.stringify(
+          [...Array(100).keys()].map(idx => ({
+            label: `Item ${idx}`,
+            action: `action-${idx}`,
+          }))
+        )
+      );
+
+      document
+        .getElementById('test-drop-butt')
+        .addEventListener('action', function (evt) {
+          document.getElementById('last-action').innerText = evt.detail.action;
+        });
+
+      document
+        .querySelectorAll('kat-dropdown-button')
+        .forEach(btn =>
+          btn.addEventListener('action', e => console.log(e.detail))
+        );
+    </script>
+  </div></body>
+    </html>

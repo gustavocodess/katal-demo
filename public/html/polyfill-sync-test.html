@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+
+            <script type="text/javascript"  src="../katal.assetloader.development.min.js"></script>
+            <script>
+              console.log("start of delay");
+              // Delay DOMContentLoaded artificially. This delay needs to be long because
+              var start = Date.now();
+              var diff = 0;
+              while (diff < 20000) {
+                diff = Date.now() - start;
+              }
+              console.log("end of delay");
+            </script>
+        </head>
+        <body class="katal">
+          <script>
+          console.log("start of DOM");
+          </script>
+          <kat-alert header="I am a header for an Alert" description="Bro you don't even know." variant="info"></kat-alert>
+
+          <script>
+          console.log("end of DOM");
+          </script>
+        </body>
+    </html>

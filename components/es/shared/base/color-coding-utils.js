@@ -1,0 +1,11 @@
+export const CalendarDayStyle01 = 'color-code-01';
+export const CalendarDayStyle02 = 'color-code-02';
+export const CalendarDayStyle03 = 'color-code-03';
+export const CalendarDayStyle04 = 'color-code-04';
+export const CalendarDayStyle05 = 'color-code-05';
+export const CalendarDayStyle06 = 'color-code-06';
+export const CalendarDayStyle07 = 'color-code-07';
+export const CalendarDayStyle08 = 'color-code-08';
+export const CalendarDayStyle09 = 'color-code-09';
+export const CalendarDayStyle10 = 'color-code-10';
+//# sourceMappingURL=color-coding-utils.js.map

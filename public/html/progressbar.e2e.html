@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      div + div {
+        margin-top: 10px;
+      }
+
+      .polaris kat-progressbar {
+        --bar-border: none;
+        --meter-border: none;
+        --bar-height: 4px;
+        --bar-shadow: none;
+        --bar-radius: 10px;
+        --bar-background: rgb(234, 237, 237);
+        --bar-meter-background: #0073bb;
+        --percent-color: rgb(104, 112, 120);
+        --percent-font-size: 12px;
+        --percent-line-height: 20px;
+      }
+    </style>
+
+    <div>
+      <kat-progressbar
+        id="progressBarIntTests"
+        value="1"
+        variant="secondary"
+      ></kat-progressbar>
+
+      <button id="changeProgressBar">Progress Bar Random Value</button>
+      <button id="progressBarInterationTestButton">
+        Set Progress Bar Value
+      </button>
+      <input
+        type="number"
+        min="0"
+        max="100"
+        value="20"
+        id="integrationTestProgressbarValue"
+      />
+      <button id="changeProgressBarVariant">Progress Bar Variant</button>
+      <button id="changeProgressBarLabel">Progress Bar Label</button>
+      <input type="text" value="" id="integrationTestProgressbarLabel" />
+    </div>
+
+    <div>
+      <kat-progressbar variant="secondary"></kat-progressbar>
+    </div>
+
+    <div>
+      <kat-progressbar value="0" variant="secondary"></kat-progressbar>
+    </div>
+
+    <div>
+      <kat-progressbar value="50" variant="secondary"></kat-progressbar>
+    </div>
+
+    <div>
+      <kat-progressbar value="100" variant="secondary"></kat-progressbar>
+    </div>
+
+    <div>
+      <kat-progressbar value="200" variant="secondary"></kat-progressbar>
+    </div>
+
+    <div>
+      <kat-progressbar
+        value="30"
+        label=""
+        variant="secondary"
+      ></kat-progressbar>
+    </div>
+
+    <div>
+      <kat-progressbar value="40" label variant="secondary"></kat-progressbar>
+    </div>
+
+    <div>
+      <kat-progressbar
+        id="autoChangeProgressBar"
+        value="0"
+        label="In Progress"
+        variant="secondary"
+      ></kat-progressbar>
+      <button id="autoProgressBarStart">Start Auto Progressbar</button>
+    </div>
+
+    <div>
+      <kat-progressbar
+        id="flo-test-77"
+        value="77"
+        label="5 star rating review"
+      ></kat-progressbar>
+    </div>
+    <div>
+      <kat-progressbar
+        id="flo-test-88"
+        value="88"
+        label="4 star rating review"
+      ></kat-progressbar>
+    </div>
+    <div>
+      <kat-progressbar
+        id="flo-test-22"
+        value="22"
+        label="3 star rating review"
+      ></kat-progressbar>
+    </div>
+    <div>
+      <kat-progressbar
+        id="flo-test-33"
+        value="33"
+        label="2 star rating review"
+      ></kat-progressbar>
+    </div>
+    <div>
+      <kat-progressbar
+        id="flo-test-44"
+        value="44"
+        label="1 star rating review"
+      ></kat-progressbar>
+    </div>
+    <div>
+      <kat-progressbar id="flo-test-55" value="55"></kat-progressbar>
+    </div>
+
+    <div class="polaris">
+      <a href="https://polaris.a2z.com/components/awsui-progress-bar">
+        Polaris Progress Bar
+      </a>
+      <kat-progressbar label="Polaris Theme" value="25"></kat-progressbar>
+    </div>
+
+    <script>
+      document
+        .getElementById('changeProgressBarVariant')
+        .addEventListener('click', function () {
+          var katprogbar = document.getElementById('progressBarIntTests');
+          katprogbar.variant =
+            katprogbar.variant === 'primary' ? 'secondary' : 'primary';
+        });
+
+      document
+        .getElementById('changeProgressBar')
+        .addEventListener('click', function () {
+          let min = 0;
+          let max = 100;
+          let value = Math.floor(Math.random() * (max - min + 1)) + min;
+          document.getElementById('progressBarIntTests').value = value;
+        });
+
+      document
+        .getElementById('progressBarInterationTestButton')
+        .addEventListener('click', function () {
+          let value = document.getElementById(
+            'integrationTestProgressbarValue'
+          ).value;
+          document.getElementById('progressBarIntTests').value = value;
+        });
+
+      document
+        .getElementById('changeProgressBarLabel')
+        .addEventListener('click', function () {
+          let labelValue = document.getElementById(
+            'integrationTestProgressbarLabel'
+          ).value;
+          document.getElementById('progressBarIntTests').label = labelValue;
+        });
+
+      document
+        .getElementById('autoProgressBarStart')
+        .addEventListener('click', function () {
+          var autoProgressBar = document.getElementById(
+            'autoChangeProgressBar'
+          );
+          var currentValue = 1;
+          setInterval(function () {
+            currentValue += 2;
+            autoProgressBar.value = currentValue;
+            if (currentValue >= 100) {
+              currentValue = 1;
+            }
+          }, 500);
+        });
+    </script>
+  </div></body>
+    </html>

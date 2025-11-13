@@ -1,0 +1,1 @@
+{"version":3,"file":"components/tabs/tab-constants.js","names":["OVERFLOW_CHILD_TAB_NOT_SELECTED"],"sources":["components/tabs/tab-constants.ts"],"sourcesContent":["export const OVERFLOW_CHILD_TAB_NOT_SELECTED = -1;\n"],"mappings":"AAAA,OAAO,MAAMA,+BAA+B,GAAG,CAAC,CAAC"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"components/carousel/index.js","names":[],"sources":["components/carousel/index.ts"],"sourcesContent":["import '../icon';\nimport './carousel.flo.theme.scss';\nimport './carousel.scss';\n\nexport * from './carousel';\nexport * from './image-item';\n"],"mappings":"AAAA,OAAO,SAAS;AAIhB,cAAc,YAAY;AAC1B,cAAc,cAAc"}

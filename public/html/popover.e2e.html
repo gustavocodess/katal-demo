@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      #page {
+        width: 50%;
+        margin: 30px auto;
+      }
+
+      .demo-header {
+        margin: 30px 0px 15px 0px;
+      }
+
+      #popover-grid {
+        display: grid;
+        grid-template-columns: repeat(5, max-content);
+        grid-template-rows: repeat(5, max-content);
+        gap: 8px;
+        margin-bottom: 100px;
+      }
+
+      .grid-trigger {
+        padding: 8px;
+      }
+    </style>
+
+    <div id="page">
+      <h1 class="demo-header" id="popover-blur-helper">
+        Popover Triggers - trigger=click
+      </h1>
+
+      <kat-popover kat-aria-behavior="tooltip" trigger-type="click">
+        <button
+          slot="trigger"
+          type="button"
+          class="text kat-no-style"
+          id="popover-standard-trigger"
+        >
+          <span>Click here to trigger a popover</span>
+          <kat-icon
+            data-popover-anchor
+            name="arrow_drop_down"
+            size="small"
+          ></kat-icon>
+        </button>
+        <div id="popover-standard-content">
+          <p>This is an example popover triggered inline.</p>
+          <ul>
+            <li>First item</li>
+            <li>Second item</li>
+          </ul>
+        </div>
+      </kat-popover>
+
+      <br /><br />
+
+      <kat-popover kat-aria-behavior="tooltip" trigger-type="click" visible>
+        <div slot="trigger" class="text">
+          <button type="button" class="kat-no-style">
+            <span>Click here trigger a popover</span>
+            <kat-popover-anchor position="right">
+              <kat-icon name="arrow_drop_down" size="small"></kat-icon>
+            </kat-popover-anchor>
+          </button>
+        </div>
+        <div id="init-visible">
+          <p>This is an example popover triggered inline.</p>
+          <ul>
+            <li>First item</li>
+            <li>Second item</li>
+          </ul>
+        </div>
+      </kat-popover>
+
+      <kat-popover
+        kat-aria-behavior="interactive"
+        trigger-type="click"
+        id="popover-interactive"
+      >
+        <button
+          slot="trigger"
+          type="button"
+          class="kat-no-style"
+          id="popover-interactive-trigger"
+        >
+          <span>Click here to trigger a popover</span>
+          <kat-icon
+            data-popover-anchor
+            name="arrow_drop_down"
+            size="small"
+          ></kat-icon>
+        </button>
+        <div id="popover-interactive-content">
+          <input type="text" />
+        </div>
+      </kat-popover>
+
+      <br /><br />
+
+      <h3 class="demo-header">Distant Triggers</h3>
+      <kat-popover-trigger
+        trigger-type="click"
+        position="left"
+        for="popover-distant"
+      >
+        <button type="button" id="popover-distant-trigger" class="kat-no-style">
+          Distant trigger!
+        </button>
+      </kat-popover-trigger>
+
+      <div style="height: 60px; padding: 20px; font-size: 10px">
+        <i>this is simulated distance</i>
+      </div>
+
+      <kat-popover-trigger type="click" position="left" for="popover-distant">
+        <button id="popover-distant-trigger-2" class="kat-no-style">
+          Second Distant trigger sharing the same popover!
+        </button>
+      </kat-popover-trigger>
+
+      <br /><br />
+
+      <kat-button
+        id="popover-modal-trigger"
+        label="Click to Open Modal"
+      ></kat-button>
+
+      <br /><br />
+
+      <kat-popover id="disabled-popover" disabled>
+        <kat-button
+          id="disabled-popover-trigger"
+          slot="trigger"
+          variant="secondary"
+        >
+          Active Button - Disabled Popover
+        </kat-button>
+        <p id="disabled-popover-content">Content will never be seen.</p>
+      </kat-popover>
+
+      <kat-button id="disabled-popover-set-visible">
+        Set visible on disabled popover
+      </kat-button>
+
+      <br /><br />
+
+      <kat-modal id="popover-modal-test">
+        <span slot="title">Modal Title</span>
+        <p>
+          Lorem ipsum dolor sit amet, sit nihil utamur ne, alia persequeris sit
+          id, usu ut erant quando.
+          <kat-popover trigger-type="click">
+            <button slot="trigger" id="popover-modal-popover-trigger">
+              Trigger Bottom
+            </button>
+            This is an example popover triggered by another element!
+          </kat-popover>
+          Primis deleniti scribentur sit ex.
+        </p>
+      </kat-modal>
+
+      <kat-popover id="popover-distant">
+        <p id="popover-distant-content">
+          This is an example popover triggered by another element!
+        </p>
+      </kat-popover>
+
+      <button class="kat-no-style" id="popover-script-trigger">
+        👉 Click here to trigger popover programmatically 👈
+      </button>
+      <button class="kat-no-style" id="popover-script-trigger-hide">
+        👉 Click here to hide popover programmatically 👈
+      </button>
+
+      <kat-popover id="popover-script">
+        <p id="popover-script-content">
+          This is an example popover triggered by another element!
+        </p>
+      </kat-popover>
+
+      <p id="popover-script-anchor">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum
+        vitae risus consectetur, sagittis magna id, rutrum orci. Pellentesque
+        varius enim at dui eleifend varius. Proin elementum turpis sed velit
+        ultrices pulvinar. Aenean luctus elementum dui et accumsan. Mauris et
+        augue ac leo posuere rhoncus. Quisque eu ex et nisi tempor pellentesque.
+        Fusce vitae feugiat mi, id ullamcorper lacus. Phasellus egestas maximus
+        pharetra. Nunc sodales lacinia egestas. Sed vitae justo vel ipsum
+        bibendum convallis. Donec sagittis cursus fringilla. Nam porta erat id
+        sem ultrices, in convallis arcu ullamcorper.
+      </p>
+
+      <kat-popover trigger-type="click" hide-behavior="manual">
+        <button slot="trigger" id="popover-manual-close-trigger">
+          <span>Click here trigger a popover with a manual close behavior</span>
+          <kat-icon name="arrow_drop_down" size="small"></kat-icon>
+        </button>
+        <div id="popover-manual-close-content">
+          <kat-popover-hide>
+            <button class="kat-no-style" id="popover-manual-close-close-button">
+              <kat-icon name="close" size="small"></kat-icon>
+            </button>
+          </kat-popover-hide>
+          This is an example popover triggered inline.
+        </div>
+      </kat-popover>
+
+      <br /><br />
+
+      <kat-popover id="visible-true" trigger-type="click">
+        <button slot="trigger">Click the below button instead!</button>
+        Inner popover content
+      </kat-popover>
+
+      <br />
+
+      <button onclick="document.getElementById('visible-true').visible = true">
+        Show above popover by setting visible = true
+      </button>
+
+      <br /><br />
+
+      <div id="bad-popover">Bad popover</div>
+
+      <kat-popover-trigger for="bad-popover" type="click">
+        <button>Linked to non-popover, what happens?</button>
+      </kat-popover-trigger>
+
+      <br /><br />
+
+      <div id="popover-variants"></div>
+      <div id="popover-variants-icon">
+        <kat-popover
+          kat-aria-behavior="tooltip"
+          position="right"
+          trigger-type="click"
+          variant="tooltip"
+        >
+          <kat-icon slot="trigger" name="info-circle" size="small"></kat-icon>
+          Some content
+        </kat-popover>
+      </div>
+
+      <h1 class="demo-header">Popover Triggers - trigger-type=focus</h1>
+
+      <kat-popover kat-aria-behavior="tooltip" trigger-type="focus">
+        <input
+          slot="trigger"
+          type="text"
+          placeholder="Focus to trigger popover"
+          id="popover-focus-trigger"
+        />
+        <div id="popover-focus-content">
+          <p>What happens if you click me and you blur the popover!?</p>
+          <input type="text" />
+        </div>
+      </kat-popover>
+
+      <button>Another focusable element</button>
+
+      <h1 class="demo-header">Popover Triggers - trigger-type=hover</h1>
+
+      <kat-popover
+        kat-aria-behavior="tooltip"
+        trigger-type="hover"
+        position="right"
+      >
+        <button slot="trigger" id="popover-hover-right-trigger">
+          <span>Hover - popover on right</span>
+        </button>
+        <span id="popover-hover-right-content">
+          This is an example popover triggered inline.
+        </span>
+      </kat-popover>
+
+      <br /><br />
+
+      <kat-popover
+        kat-aria-behavior="tooltip"
+        trigger-type="hover"
+        position="left"
+      >
+        <button slot="trigger" id="popover-hover-left-trigger">
+          <span>Hover - popover on left</span>
+        </button>
+        <span id="popover-hover-left-content">
+          This is an example popover triggered inline.
+        </span>
+      </kat-popover>
+
+      <br /><br />
+
+      <kat-popover
+        kat-aria-behavior="tooltip"
+        trigger-type="hover"
+        position="top"
+      >
+        <button slot="trigger" id="popover-hover-top-trigger">
+          <span>Hover - popover on top</span>
+        </button>
+        <span id="popover-hover-top-content">
+          This is an example popover triggered inline.
+        </span>
+      </kat-popover>
+
+      <br /><br />
+
+      <kat-popover
+        kat-aria-behavior="tooltip"
+        trigger-type="hover"
+        position="bottom"
+      >
+        <button slot="trigger" id="popover-hover-bottom-trigger">
+          <span>Hover - popover on bottom</span>
+        </button>
+        <span id="popover-hover-bottom-content">
+          This is an example popover triggered inline.
+        </span>
+      </kat-popover>
+
+      <br /><br />
+
+      <div>
+        <kat-popover style="width: 500px">
+          <button slot="trigger" style="width: 100%">Button 100% width</button>
+          Button should be 500px wide.
+        </kat-popover>
+      </div>
+
+      <br /><br />
+
+      <div
+        id="scroll-example"
+        style="width: 500px; height: 500px; overflow: scroll; border: inset"
+      >
+        <div style="width: 2000px; height: 2000px">
+          <kat-popover
+            style="position: relative; top: 1000px; left: 1000px"
+            trigger-type="click"
+            disable-mobile-full-width
+          >
+            <div slot="trigger" style="width: 80px">
+              Click me then scroll around
+            </div>
+            <span style="width: 200px">
+              As you scroll around, I'll try and stay within the visible
+              viewport!
+            </span>
+          </kat-popover>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('scroll-example').scroll(850, 850);
+    </script>
+
+    <div style="width: 100%; display: flex; justify-content: center">
+      <div id="popover-grid"></div>
+    </div>
+
+    <script>
+      var modalTrigger = document.getElementById('popover-modal-trigger');
+      var modal = document.getElementById('popover-modal-test');
+      modalTrigger.addEventListener('click', function (evt) {
+        modal.visible = true;
+      });
+
+      document
+        .getElementById('disabled-popover-set-visible')
+        .addEventListener('click', function () {
+          document.getElementById('disabled-popover').visible = true;
+        });
+
+      var scriptTrigger = document.getElementById('popover-script-trigger');
+      var scriptHideTrigger = document.getElementById(
+        'popover-script-trigger-hide'
+      );
+      var scriptAnchor = document.getElementById('popover-script-anchor');
+      var popover = document.getElementById('popover-script');
+      scriptTrigger.addEventListener('click', function (evt) {
+        popover.show(scriptAnchor);
+      });
+      scriptHideTrigger.addEventListener('click', function (evt) {
+        popover.hide();
+      });
+
+      // Generate one popover for each variant
+      const variants = document.getElementById('popover-variants');
+      function makeVariant(variant) {
+        const popover = document.createElement('kat-popover');
+        popover.variant = variant;
+        popover.triggerType = 'click';
+        popover.position = 'right';
+        popover.innerHTML =
+          '<button slot="trigger" class="kat-no-style">Trigger for ' +
+          variant +
+          ' variant</button>' +
+          'Some inline triggered content';
+
+        variants.appendChild(popover);
+        variants.appendChild(document.createElement('br'));
+      }
+
+      [
+        'white',
+        'snow',
+        'azure',
+        'jungle-mist',
+        'zircon',
+        'success',
+        'error',
+        'alert',
+        'tooltip',
+      ].forEach(makeVariant);
+
+      // fill in the popover grid
+
+      // prettier-ignore
+      var positions = [
+        ['',           'top-start',    'top',    'top-end',    ''           ],
+        ['left-start', '',             '',       '',           'right-start'],
+        ['left',       'auto-start',   'auto',   'auto-end',   'right'      ],
+        ['left-end',   '',             '',       '',           'right-end'  ],
+        ['',           'bottom-start', 'bottom', 'bottom-end', ''           ],
+      ];
+
+      var grid = document.getElementById('popover-grid');
+
+      positions.forEach(function (row) {
+        row.forEach(function (position) {
+          var div = document.createElement('div');
+
+          if (position) {
+            div.innerHTML =
+              '<kat-popover trigger-type="hover" position="' +
+              position +
+              '"><button class="grid-trigger" slot="trigger">' +
+              position +
+              "</button>Popover! Lots of popover text to create a longer popover.<br />Some newlines too, to make it taller.<br />Let's get really tall!</kat-popover>";
+          }
+
+          grid.append(div);
+        });
+      });
+    </script>
+  </div></body>
+    </html>

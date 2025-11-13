@@ -1,0 +1,1 @@
+{"version":3,"file":"components/panel-wrapper/index.js","names":[],"sources":["components/panel-wrapper/index.ts"],"sourcesContent":["import '../icon';\nimport './panel.scss';\n\nexport * from './panel';\nexport * from './panel-wrapper';\n"],"mappings":"AAAA,OAAO,SAAS;AAGhB,cAAc,SAAS;AACvB,cAAc,iBAAiB"}

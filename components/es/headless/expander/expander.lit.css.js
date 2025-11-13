@@ -1,0 +1,2 @@
+import { css } from 'lit-element';
+export default css([":host{display:block}.control{display:flex;align-items:baseline;justify-content:space-between;width:100%;margin:0;padding:0;border:none;background:none;text-align:unset;cursor:pointer}.control.focus-visible,.control:focus-visible{outline:2px solid #008296;outline-offset:-2px}.label{flex:1}#content{display:none}:host([open]) #content{display:block}"]);

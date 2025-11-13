@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style type="text/css">
+      .divPadding {
+        padding: 10px;
+      }
+    </style>
+
+    <div class="divPadding">
+      <kat-alert
+        id="dismissableAlert"
+        variant="info"
+        header="I am an info alert"
+        ><kat-link tabindex="0" slot="cta" part="alert-cta-button"
+          >Click me</kat-link
+        ></kat-alert
+      >
+    </div>
+    <div class="divPadding">
+      <kat-alert variant="warning" header="I am an info warning" persistent
+        ><kat-link slot="cta">Click me</kat-link></kat-alert
+      >
+    </div>
+    <div class="divPadding">
+      <kat-alert variant="danger" header="I am an info danger"></kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert variant="success" header="I am an info success"></kat-alert>
+    </div>
+
+    <hr />
+
+    <div class="divPadding">
+      <kat-alert
+        variant="info"
+        description="I am an info alert description"
+      ></kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert
+        variant="warning"
+        description="I am an info warning description"
+      ></kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert
+        variant="danger"
+        description="I am an info danger description"
+      ></kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert
+        variant="success"
+        description="I am an info success description"
+      ></kat-alert>
+    </div>
+
+    <hr />
+
+    <div class="divPadding">
+      <kat-alert
+        variant="info"
+        header="I am an info alert"
+        description="This is my description text - im awesome"
+      ></kat-alert>
+      <kat-alert
+        variant="info"
+        header="I am an info alert"
+        description="This is my description text - im dismissed"
+        dismissed
+      ></kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert
+        variant="warning"
+        header="I am an info warning"
+        description="This is my description text - im awesome"
+      ></kat-alert>
+      <kat-alert
+        variant="warning"
+        header="I am an info warning"
+        description="This is my description text - im dismissed"
+        dismissed
+      ></kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert
+        variant="danger"
+        header="I am an info danger"
+        description="This is my description text - im awesome"
+      ></kat-alert>
+      <kat-alert
+        variant="danger"
+        header="I am an info danger"
+        description="This is my description text - im dismissed"
+        dismissed
+      ></kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert
+        variant="success"
+        header="I am an info success"
+        description="This is my description text - im awesome"
+      ></kat-alert>
+      <kat-alert
+        variant="success"
+        header="I am an info success"
+        description="This is my description text - im dismissed"
+        dismissed
+      ></kat-alert>
+    </div>
+
+    <div class="divPadding">
+      <kat-alert
+        variant="success"
+        header="I am an info success"
+        description="Long text, long enough to wrap. Lorem ipsum dolor sit amet, consectetur
+adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore
+magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ."
+        ><kat-link slot="cta">Click me</kat-link></kat-alert
+      >
+    </div>
+
+    <div class="divPadding">
+      <kat-alert
+        variant="success"
+        header="I am an info success"
+        description="LongtextlongenoughtowrapLoremipsumdolorsitametconsecteturadipisicingelitseddoeiusmodtemporincididuntutlaboreetdoloremagnaaliquaUtenimadminimveniamquisnostrudexercitation."
+      ></kat-alert>
+    </div>
+
+    <div class="divPadding">
+      <kat-alert
+        id="persistent"
+        variant="success"
+        header="I am an info success"
+        description="This one is not dismissable."
+        persistent
+      ></kat-alert>
+    </div>
+
+    <hr />
+
+    <div class="divPadding">
+      <kat-alert
+        variant="info"
+        header="I am an info alert"
+        description="I will not show up"
+      >
+        Using the default slot to set description - description attribute is
+        overridden
+      </kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert variant="danger" header="I will not show up">
+        <span slot="header">Header using <b>header</b> slot</span>
+        Using the <b>default</b> slot to set description
+        <a href="http://amazon.com">click here</a>
+      </kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert id="remove-header-later" variant="warning">
+        <span slot="header">Header using <b>header</b> slot</span>
+        Header is removed later, alert should render small
+      </kat-alert>
+    </div>
+    <div class="divPadding">
+      <kat-alert id="add-header-later" variant="warning">
+        Header is added later, alert should render large
+      </kat-alert>
+    </div>
+
+    <script>
+      var alerts = document.querySelectorAll('kat-alert');
+
+      for (var index = 0; index < alerts.length; index++) {
+        var element = alerts[index];
+        element.addEventListener('dismissed', function (e) {
+          console.log(e);
+        });
+      }
+
+      setTimeout(function () {
+        var removeHeader = document.getElementById('remove-header-later');
+        removeHeader.removeChild(
+          removeHeader.querySelector('span[slot="header"]')
+        );
+
+        var header = document.createElement('span');
+        header.setAttribute('slot', 'header');
+        header.innerText = 'This header was added later';
+        document.getElementById('add-header-later').appendChild(header);
+
+        var dismissableAlert = document.getElementById('dismissableAlert');
+        dismissableAlert
+          .querySelector('kat-link[slot="cta"]')
+          .addEventListener('click', function (e) {
+            dismissableAlert.dismissed = true;
+          });
+      }, 2000 /* enough time for components to connect */);
+    </script>
+  </div></body>
+    </html>

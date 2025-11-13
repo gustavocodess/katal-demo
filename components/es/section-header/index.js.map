@@ -1,0 +1,1 @@
+{"version":3,"file":"components/section-header/index.js","names":[],"sources":["components/section-header/index.ts"],"sourcesContent":["import '../badge';\nimport '../button';\nimport '../icon';\n\nexport * from './section-header';\n"],"mappings":"AAAA,OAAO,UAAU;AACjB,OAAO,WAAW;AAClB,OAAO,SAAS;AAEhB,cAAc,kBAAkB"}

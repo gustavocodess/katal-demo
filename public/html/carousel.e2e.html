@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div class="kat-carousel-container">
+      <kat-carousel id="kat-carousel-basic" aspect-width="8" aspect-height="3">
+        <kat-carousel-items>
+          <kat-carousel-image
+            kat-aria-label="visit amazon"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+            link-href="https://amazon.com"
+            link-target="_blank"
+          ></kat-carousel-image>
+          <kat-carousel-image
+            aria-label="foobar"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-2._CB1198675309_.svg"
+            label="Lorem ipsum dolor amet hot chicken bicycle rights godard squid freegan iceland. IPhone edison bulb beard, single-origin coffee tilde next level polaroid kombucha hoodie vaporware post-ironic. Pickled bicycle rights gastropub polaroid blog pitchfork yuccie tilde succulents mixtape letterpress ethical taxidermy mumblecore. Street art viral tofu plaid bespoke neutra. Pickled bicycle rights gastropub polaroid blog pitchfork yuccie tilde succulents mixtape letterpress ethical taxidermy mumblecore. Street art viral tofu plaid bespoke neutra."
+            link-href="https://google.com"
+            link-target="_blank"
+          ></kat-carousel-image>
+          <kat-carousel-image
+            aria-label="baz"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-3._CB1198675309_.svg"
+            label="Pickled bicycle rights gastropub polaroid blog pitchfork."
+          ></kat-carousel-image>
+        </kat-carousel-items>
+      </kat-carousel>
+    </div>
+
+    <div class="kat-carousel-container">
+      <div
+        id="kat-carousel-unfocus-auto-cycle"
+        tabindex="0"
+        style="margin-bottom: 10px"
+      >
+        Click me
+      </div>
+      <button type="button" id="start-auto">Start Auto Cycle</button>
+      <kat-carousel
+        id="kat-carousel-auto-cycle"
+        aspect-width="8"
+        aspect-height="3"
+        auto-cycle-period-ms="1500"
+      >
+        <kat-carousel-items>
+          <kat-carousel-image
+            kat-aria-label="visit amazon"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+            link-href="https://amazon.com"
+            link-target="_blank"
+          ></kat-carousel-image>
+          <kat-carousel-image
+            aria-label="foobar"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-2._CB1198675309_.svg"
+            label="Lorem ipsum dolor amet hot chicken bicycle rights godard squid freegan iceland. IPhone edison bulb beard, single-origin coffee tilde next level polaroid kombucha hoodie vaporware post-ironic."
+            link-href="https://google.com"
+            link-target="_blank"
+          ></kat-carousel-image>
+          <kat-carousel-image
+            aria-label="baz"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-3._CB1198675309_.svg"
+            label="Pickled bicycle rights gastropub polaroid blog pitchfork yuccie tilde succulents mixtape letterpress ethical taxidermy mumblecore. Street art viral tofu plaid bespoke neutra."
+          ></kat-carousel-image>
+        </kat-carousel-items>
+      </kat-carousel>
+    </div>
+
+    <div class="kat-carousel-container">
+      <kat-carousel
+        id="kat-carousel-manual"
+        aspect-width="8"
+        aspect-height="3"
+        disable-nav-arrows
+        disable-nav-dots
+      >
+        <kat-carousel-items>
+          <kat-carousel-image
+            kat-aria-label="visit amazon"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+            link-href="https://amazon.com"
+            link-target="_blank"
+          ></kat-carousel-image>
+          <kat-carousel-image
+            aria-label="foobar"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-2._CB1198675309_.svg"
+            label="Lorem ipsum dolor amet hot chicken bicycle rights godard squid freegan iceland. IPhone edison bulb beard, single-origin coffee tilde next level polaroid kombucha hoodie vaporware post-ironic."
+            link-href="https://google.com"
+            link-target="_blank"
+          ></kat-carousel-image>
+          <kat-carousel-image
+            aria-label="baz"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-3._CB1198675309_.svg"
+            label="Pickled bicycle rights gastropub polaroid blog pitchfork yuccie tilde succulents mixtape letterpress ethical taxidermy mumblecore. Street art viral tofu plaid bespoke neutra."
+          ></kat-carousel-image>
+          <kat-carousel-image
+            id="some-image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-4._CB1198675309_.svg"
+            label="IPhone edison bulb beard, single-origin coffee tilde next level polaroid kombucha hoodie vaporware post-ironic. Pickled bicycle rights gastropub polaroid blog pitchfork yuccie tilde succulents mixtape letterpress ethical taxidermy mumblecore."
+          ></kat-carousel-image>
+        </kat-carousel-items>
+      </kat-carousel>
+
+      <button id="kat-carousel-manual-prev">Prev</button>
+      <button id="kat-carousel-manual-1">1</button>
+      <button id="kat-carousel-manual-2">2</button>
+      <button id="kat-carousel-manual-3">3</button>
+      <button id="kat-carousel-manual-4">4</button>
+      <button id="kat-carousel-manual-next">next</button>
+    </div>
+
+    <div class="kat-carousel-container custom">
+      <kat-carousel id="kat-carousel-html" disable-nav-dots>
+        <kat-carousel-items>
+          <kat-carousel-item>
+            <div class="content kat-row">
+              <section class="kat-col-md-4">
+                <div class="content kat-row">
+                  <section class="kat-col-xs-4">
+                    <img
+                      src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+                      style="width: 100%"
+                    />
+                  </section>
+                  <section class="kat-col-xs-8">
+                    <h3>Carousel Page 1</h3>
+                    <p>
+                      IPhone edison bulb beard, single-origin coffee tilde next
+                      level polaroid kombucha hoodie vaporware post-ironic.
+                      Pickled bicycle rights gastropub polaroid blog pitchfork
+                      yuccie tilde succulents mixtape letterpress ethical
+                      taxidermy mumblecore.
+                    </p>
+                  </section>
+                </div>
+              </section>
+              <section class="kat-col-md-4">
+                <div class="content kat-row">
+                  <section class="kat-col-xs-4">
+                    <img
+                      src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+                      style="width: 100%"
+                    />
+                  </section>
+                  <section class="kat-col-xs-8">
+                    <h3>Carousel Page 1</h3>
+                    <p>
+                      IPhone edison bulb beard, single-origin coffee tilde next
+                      level polaroid kombucha hoodie vaporware post-ironic.
+                      Pickled bicycle rights gastropub polaroid blog pitchfork
+                      yuccie tilde succulents mixtape letterpress ethical
+                      taxidermy mumblecore.
+                    </p>
+                  </section>
+                </div>
+              </section>
+              <section class="kat-col-md-4">
+                <div class="content kat-row">
+                  <section class="kat-col-xs-4">
+                    <img
+                      src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+                      style="width: 100%"
+                    />
+                  </section>
+                  <section class="kat-col-xs-8">
+                    <h3>Carousel Page 1</h3>
+                    <p>
+                      IPhone edison bulb beard, single-origin coffee tilde next
+                      level polaroid kombucha hoodie vaporware post-ironic.
+                      Pickled bicycle rights gastropub polaroid blog pitchfork
+                      yuccie tilde succulents mixtape letterpress ethical
+                      taxidermy mumblecore.
+                    </p>
+                  </section>
+                </div>
+              </section>
+            </div>
+          </kat-carousel-item>
+          <kat-carousel-item>
+            <div class="content kat-row">
+              <section class="kat-col-md-4">
+                <div class="content kat-row">
+                  <section class="kat-col-xs-4">
+                    <img
+                      src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+                      style="width: 100%"
+                    />
+                  </section>
+                  <section class="kat-col-xs-8">
+                    <h3>Carousel Page 2</h3>
+                    <p>
+                      IPhone edison bulb beard, single-origin coffee tilde next
+                      level polaroid kombucha hoodie vaporware post-ironic.
+                      Pickled bicycle rights gastropub polaroid blog pitchfork
+                      yuccie tilde succulents mixtape letterpress ethical
+                      taxidermy mumblecore.
+                    </p>
+                  </section>
+                </div>
+              </section>
+              <section class="kat-col-md-4">
+                <div class="content kat-row">
+                  <section class="kat-col-xs-4">
+                    <img
+                      src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+                      style="width: 100%"
+                    />
+                  </section>
+                  <section class="kat-col-xs-8">
+                    <h3>Carousel Page 2</h3>
+                    <p>
+                      IPhone edison bulb beard, single-origin coffee tilde next
+                      level polaroid kombucha hoodie vaporware post-ironic.
+                      Pickled bicycle rights gastropub polaroid blog pitchfork
+                      yuccie tilde succulents mixtape letterpress ethical
+                      taxidermy mumblecore.
+                    </p>
+                  </section>
+                </div>
+              </section>
+              <section class="kat-col-md-4">
+                <div class="content kat-row">
+                  <section class="kat-col-xs-4">
+                    <img
+                      src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+                      style="width: 100%"
+                    />
+                  </section>
+                  <section class="kat-col-xs-8">
+                    <h3>Carousel Page 2</h3>
+                    <p>
+                      IPhone edison bulb beard, single-origin coffee tilde next
+                      level polaroid kombucha hoodie vaporware post-ironic.
+                      Pickled bicycle rights gastropub polaroid blog pitchfork
+                      yuccie tilde succulents mixtape letterpress ethical
+                      taxidermy mumblecore.
+                    </p>
+                  </section>
+                </div>
+              </section>
+            </div>
+          </kat-carousel-item>
+        </kat-carousel-items>
+      </kat-carousel>
+    </div>
+
+    <div id="kat-carousel-viewport-test-target" tabindex="0">
+      Viewport test target
+    </div>
+
+    <script>
+      const carousel = document.getElementById('kat-carousel-manual');
+      document
+        .getElementById('kat-carousel-manual-prev')
+        .addEventListener('click', function () {
+          carousel.goToPreviousItem();
+        });
+      document
+        .getElementById('kat-carousel-manual-1')
+        .addEventListener('click', function () {
+          carousel.goToItem(0);
+        });
+      document
+        .getElementById('kat-carousel-manual-2')
+        .addEventListener('click', function () {
+          carousel.goToItem(1);
+        });
+      document
+        .getElementById('kat-carousel-manual-3')
+        .addEventListener('click', function () {
+          carousel.goToItem(2);
+        });
+      document
+        .getElementById('kat-carousel-manual-4')
+        .addEventListener('click', function () {
+          carousel.goToItem(3);
+        });
+      document
+        .getElementById('kat-carousel-manual-next')
+        .addEventListener('click', function () {
+          carousel.goToNextItem();
+        });
+
+      document
+        .getElementById('start-auto')
+        .addEventListener('click', function () {
+          document.getElementById('kat-carousel-auto-cycle').autoCycle = true;
+        });
+    </script>
+
+    <style>
+      .kat-carousel-container:not(.custom) {
+        padding: 20px;
+        max-width: 500px;
+      }
+
+      #kat-carousel-html {
+        width: 100%;
+      }
+    </style>
+  </div></body>
+    </html>

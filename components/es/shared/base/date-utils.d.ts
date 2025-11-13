@@ -1,0 +1,14 @@
+export declare function numberOfDaysInMonth(date: Date): number;
+export declare function addDay(date: Date, amount: number): any;
+export declare function applyDay(date: any, dayOfMonth: any): any;
+export declare function daysBeforeFirstOfMonth(date: Date): number;
+export declare function isLeapYear(dateOrYear: Date | number): boolean;
+export declare function daysWithinOneYearBefore(date: Date): number;
+export declare function daysWithinOneYearAfter(date: Date): number;
+export declare function dateCopy(date: any): any;
+export declare function isSameMonth(date1: Date, date2: Date): boolean;
+export declare function createDateFromStringAndFormat(dateString: any, format: any): Date;
+export declare function getDateFormatFromLocale(locale: any): string;
+export declare function padDate(str: string): string;
+export declare function isValidDateObject(date: any): boolean;
+export declare function formatDateObject(date: Date, formatString: string): string;

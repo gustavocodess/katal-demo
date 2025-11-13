@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style type="text/css">
+      div {
+        margin: 16px;
+      }
+    </style>
+    <div>
+      Component Boxes:
+      <div>
+        <kat-box id="ltgreybox" variant="ltgrey">
+          This is a light grey box.
+        </kat-box>
+      </div>
+      <div>
+        <kat-box id="azurebox" variant="azure">This is an azure box</kat-box>
+      </div>
+      <div>
+        <kat-box id="whitebox" variant="white">This is a white box</kat-box>
+      </div>
+      <div>
+        <kat-box id="whiteboxshadow" variant="white-shadow">
+          This is the same as the last box only now it has shadow.
+        </kat-box>
+      </div>
+      <div>
+        <kat-box id="mojito" variant="mojito">This is a mojito box</kat-box>
+      </div>
+      <div>
+        <kat-box id="zircon" variant="zircon">This is a zircon box</kat-box>
+      </div>
+      <div>
+        <kat-box id="whitejunglemist" variant="white-junglemist">
+          This is a white junglemist box
+        </kat-box>
+      </div>
+      <div>
+        <kat-box id="nordic" variant="nordic">This is a nordic box</kat-box>
+      </div>
+    </div>
+  </div></body>
+    </html>

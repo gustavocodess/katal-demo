@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div class="kat-row">
+      <section class="kat-col-md-4">
+        <h3>Region Selector</h3>
+        <button id="region-selector-closer" tabindex="0" type="button">
+          Region Selector Closer
+        </button>
+
+        <h4>Single Selection</h4>
+        <kat-region-selector id="single"></kat-region-selector>
+
+        <h4>Small Multiple Selection</h4>
+        <kat-region-selector
+          id="multiple"
+          multiple
+          size="small"
+        ></kat-region-selector>
+
+        <h4>Disabled</h4>
+        <kat-region-selector id="disabled" disabled></kat-region-selector>
+
+        <h4>Error</h4>
+        <kat-region-selector
+          id="error"
+          state="error"
+          state-label="Something went wrong"
+          state-emphasis="Oh no!"
+        ></kat-region-selector>
+
+        <h4>Shallow Max Height</h4>
+        <kat-region-selector
+          id="shallow-max-height"
+          max-height="100px"
+        ></kat-region-selector>
+      </section>
+      <section class="kat-col-md-4">
+        <h4>Include Countries</h4>
+        <kat-region-selector
+          id="include"
+          include='["US", "BR", "PL"]'
+        ></kat-region-selector>
+
+        <h4>Exclude Countries</h4>
+        <kat-region-selector
+          id="exclude"
+          exclude='["US", "BR", "PL"]'
+        ></kat-region-selector>
+
+        <h4>Setting Locale</h4>
+        <kat-region-selector id="spain" locale="es-ES"> </kat-region-selector>
+      </section>
+      <section class="kat-col-md-4">
+        <h4>Pre-selected Single</h4>
+        <kat-region-selector
+          id="preselect-single"
+          value="US"
+        ></kat-region-selector>
+
+        <h4>Pre-selected Single with show clear</h4>
+        <kat-region-selector
+          id="preselect-single"
+          value="US"
+          show-clear
+        ></kat-region-selector>
+
+        <h4>Pre-selected Multiple</h4>
+        <kat-region-selector
+          id="preselect-multiple"
+          multiple
+          values='["US", "AE"]'
+        ></kat-region-selector>
+
+        <h4>Excluded Preselected Option</h4>
+        <kat-region-selector
+          id="excluded-preselected-option"
+          include='["US"]'
+          value="BR"
+        ></kat-region-selector>
+
+        <h4>Excluded Preselected Options</h4>
+        <kat-region-selector
+          id="excluded-preselected-options"
+          multiple
+          include='["US", "BR"]'
+          values='["US", "AE"]'
+        ></kat-region-selector>
+      </section>
+    </div>
+
+    <script>
+      document
+        .querySelectorAll('kat-region-selector')
+        .forEach(regionSelector => {
+          ['change', 'collapse', 'expand'].forEach(name =>
+            regionSelector.addEventListener(name, e => console.log(name, e))
+          );
+        });
+    </script>
+  </div></body>
+    </html>

@@ -1,0 +1,1 @@
+{"version":3,"file":"components/label/index.js","names":[],"sources":["components/label/index.ts"],"sourcesContent":["import '../icon';\nimport '../popover';\n\nexport * from './label';\n"],"mappings":"AAAA,OAAO,SAAS;AAChB,OAAO,YAAY;AAEnB,cAAc,SAAS"}

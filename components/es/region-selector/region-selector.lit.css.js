@@ -1,0 +1,2 @@
+import { css } from 'lit-element';
+export default css([":host .country-option{display:flex;flex-direction:row;align-items:center}:host(:not([dir=rtl])) .country-option .country-icon{margin-right:var(--kat-padding-small)}:host([dir=rtl]) .country-option .country-icon{margin-left:var(--kat-padding-small)}:host(:not([dir=rtl])) .country-option .country-name{margin-right:var(--kat-padding-xxsmall)}:host([dir=rtl]) .country-option .country-name{margin-left:var(--kat-padding-xxsmall)}:host .country-option .country-code{color:#667575}"]);

@@ -1,0 +1,1 @@
+{"version":3,"file":"components/global-styles-testbed/index.js","names":[],"sources":["components/global-styles-testbed/index.ts"],"sourcesContent":["export * from './global-styles-testbed';\n"],"mappings":"AAAA,cAAc,yBAAyB"}

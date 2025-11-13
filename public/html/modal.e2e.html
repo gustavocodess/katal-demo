@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <button id="toggleModal">Toggle Modal</button>
+    <button id="toggleShortModal">Toggle Short Modal</button>
+    <button id="togglePersistentModal">Toggle Persistent Modal</button>
+    <kat-modal id="modal">
+      <span slot="title">Modal Title</span>
+      <p>
+        Lorem ipsum dolor sit amet, sit nihil utamur ne, alia persequeris sit
+        id, usu ut erant quando. Primis deleniti scribentur sit ex.
+      </p>
+      <p>
+        Cum electram reprehendunt at. In vel quaeque eruditi perpetua, cum duis
+        tota ex, at sint aeque menandri eum. Lorem ipsum dolor sit amet,
+      </p>
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+      <p>
+        cum duis tota ex, at sint aeque menandri eum. Lorem ipsum dolor sit
+        amet, sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+      </p>
+      <p>
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at. In vel
+        quaeque eruditi perpetua, cum duis tota ex, at sint aeque menandri eum.
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet, sit nihil utamur ne, alia persequeris sit
+        id, usu ut erant quando. Primis deleniti scribentur sit ex.
+      </p>
+      <p>
+        Cum electram reprehendunt at. In vel quaeque eruditi perpetua, cum duis
+        tota ex, at sint aeque menandri eum.
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet, sit nihil utamur ne, alia persequeris sit
+        id, usu ut erant quando. Primis deleniti scribentur sit ex.
+      </p>
+      <p>
+        Cum electram reprehendunt at. In vel quaeque eruditi perpetua, cum duis
+        tota ex, at sint aeque menandri eum. Lorem ipsum dolor sit amet,
+      </p>
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <div slot="footer" class="kat-group-horizontal">
+        <kat-button id="modalCancelButton" variant="secondary"
+          >Cancel</kat-button
+        >
+        <kat-button id="modalSubmitButton" variant="primary">Submit</kat-button>
+      </div>
+    </kat-modal>
+
+    <kat-modal id="shortModal">
+      <span slot="title">Short Modal Title</span>
+      <p>
+        Lorem ipsum dolor sit amet, sit nihil utamur ne, alia persequeris sit
+        id, usu ut erant quando. Primis deleniti scribentur sit ex.
+      </p>
+      <div slot="footer" class="kat-group-horizontal">
+        <kat-button id="shortModalCancelButton" variant="secondary"
+          >Cancel</kat-button
+        >
+        <kat-button id="shortModalSubmitButton" variant="primary"
+          >Submit</kat-button
+        >
+      </div>
+    </kat-modal>
+
+    <!-- noCloseIcon should be overridden to false when persistent is "true" -->
+    <kat-modal id="persistentModal" persistent="true" noCloseIcon="false">
+      <span slot="title">Persistent Modal Title</span>
+      <p>
+        Lorem ipsum dolor sit amet, sit nihil utamur ne, alia persequeris sit
+        id, usu ut erant quando. Primis deleniti scribentur sit ex.
+      </p>
+      <div slot="footer" class="kat-group-horizontal">
+        <kat-button id="persistentModalCancelButton" variant="secondary"
+          >Cancel</kat-button
+        >
+        <kat-button id="persistentModalSubmitButton" variant="primary"
+          >Submit</kat-button
+        >
+      </div>
+    </kat-modal>
+    <div>
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+      <p>
+        sit nihil utamur ne, alia persequeris sit id, usu ut erant quando.
+        Primis deleniti scribentur sit ex. Cum electram reprehendunt at.
+      </p>
+      <p>
+        In vel quaeque eruditi perpetua, cum duis tota ex, at sint aeque
+        menandri eum. Lorem ipsum dolor sit amet, sit nihil utamur ne, alia
+        persequeris sit id,
+      </p>
+      <p>
+        usu ut erant quando. Primis deleniti scribentur sit ex. Cum electram
+        reprehendunt at. In vel quaeque eruditi perpetua,
+      </p>
+    </div>
+
+    <script>
+      var modal = document.getElementById('modal');
+      var shortModal = document.getElementById('shortModal');
+      var persistentModal = document.getElementById('persistentModal');
+
+      var button = document.getElementById('toggleModal');
+      button.addEventListener('click', function () {
+        modal.open();
+      });
+
+      var buttonShort = document.getElementById('toggleShortModal');
+      buttonShort.addEventListener('click', function () {
+        shortModal.open();
+      });
+
+      var buttonPersistent = document.getElementById('togglePersistentModal');
+      buttonPersistent.addEventListener('click', function () {
+        persistentModal.open();
+      });
+
+      var cancelButton = document.getElementById('modalCancelButton');
+      var submitButton = document.getElementById('modalSubmitButton');
+
+      var cancelButtonShort = document.getElementById('shortModalCancelButton');
+      var submitButtonShort = document.getElementById('shortModalSubmitButton');
+
+      var cancelButtonPersistent = document.getElementById(
+        'persistentModalCancelButton'
+      );
+      var submitButtonPersistent = document.getElementById(
+        'persistentModalSubmitButton'
+      );
+
+      cancelButton.addEventListener('click', function (event) {
+        modal.close();
+      });
+
+      submitButton.addEventListener('click', function (event) {
+        modal.close();
+      });
+
+      cancelButtonShort.addEventListener('click', function (event) {
+        shortModal.close();
+      });
+
+      submitButtonShort.addEventListener('click', function (event) {
+        shortModal.close();
+      });
+
+      cancelButtonPersistent.addEventListener('click', function (event) {
+        persistentModal.close();
+      });
+
+      submitButtonPersistent.addEventListener('click', function (event) {
+        persistentModal.close();
+      });
+
+      modal.addEventListener('opened', function (event) {
+        console.log('long: ', event.detail);
+      });
+
+      modal.addEventListener('closed', function (event) {
+        console.log('long: ', event.detail);
+      });
+
+      shortModal.addEventListener('opened', function (event) {
+        console.log('short: ', event.detail);
+      });
+
+      shortModal.addEventListener('closed', function (event) {
+        console.log('short: ', event.detail);
+      });
+    </script>
+  </div></body>
+    </html>

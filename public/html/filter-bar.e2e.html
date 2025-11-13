@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      kat-filter-bar kat-dropdown {
+        min-width: 120px;
+      }
+    </style>
+
+    <h3>All Options Enabled</h3>
+    <kat-filter-bar
+      show-action-apply
+      show-action-clear
+      show-action-filters
+      show-action-search
+      show-action-settings
+      show-action-sort
+    >
+      <kat-input type="text" slot="search"></kat-input>
+
+      <kat-dropdown value="A" show-clear>
+        <kat-option value="A">Filter 1 A</kat-option>
+        <kat-option value="B">Filter 1 B</kat-option>
+      </kat-dropdown>
+      <kat-dropdown value="B" show-clear>
+        <kat-option value="A">Filter 2 A</kat-option>
+        <kat-option value="B">Filter 2 B</kat-option>
+      </kat-dropdown>
+    </kat-filter-bar>
+
+    <h3>Customizable</h3>
+    <div id="dynamic-controls">
+      <kat-checkbox label="Search" data-action="search"></kat-checkbox>
+      <kat-checkbox label="Clear" data-action="clear"></kat-checkbox>
+      <kat-checkbox label="Apply" data-action="apply"></kat-checkbox>
+      <kat-checkbox label="Filters" data-action="filters"></kat-checkbox>
+      <kat-checkbox label="Settings" data-action="settings"></kat-checkbox>
+      <kat-checkbox label="Sort" data-action="sort"></kat-checkbox>
+    </div>
+    <kat-filter-bar
+      id="custom"
+      show-action-search
+      show-action-settings
+      show-action-sort
+    >
+      <kat-input-group slot="search">
+        <kat-input placeholder="name" kat-aria-label="Name"></kat-input>
+        <kat-dropdown
+          options='[{ "name": "Jr","value": "jrValue"},{"name": "Sr","value": "srValue"},{"name": "II","value": "IIValue"}]'
+        ></kat-dropdown>
+      </kat-input-group>
+      <kat-dropdown show-clear>
+        <kat-option value="A">Filter 1 A</kat-option>
+        <kat-option value="B">Filter 1 B</kat-option>
+      </kat-dropdown>
+    </kat-filter-bar>
+
+    <style>
+      #dynamic-controls {
+        background: var(--kat-background-item-nested);
+        display: flex;
+        padding: 6px;
+        gap: 14px;
+      }
+    </style>
+    <script>
+      const filterBar = document.querySelector('kat-filter-bar#custom');
+
+      document.querySelectorAll('kat-filter-bar').forEach(filter => {
+        filter.addEventListener('action', e => console.log(e.detail.name));
+      });
+
+      document.querySelectorAll('kat-checkbox').forEach(checkbox => {
+        const attribute = `show-action-${checkbox.dataset.action}`;
+
+        if (filterBar.hasAttribute(attribute)) {
+          checkbox.setAttribute('checked', '');
+        }
+
+        checkbox.addEventListener('change', e => {
+          if (e.detail.checked) {
+            filterBar.setAttribute(attribute, '');
+          } else {
+            filterBar.removeAttribute(attribute);
+          }
+        });
+      });
+    </script>
+  </div></body>
+    </html>

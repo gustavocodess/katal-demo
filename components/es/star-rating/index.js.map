@@ -1,0 +1,1 @@
+{"version":3,"file":"components/star-rating/index.js","names":[],"sources":["components/star-rating/index.ts"],"sourcesContent":["import '../label';\nimport '../icon';\nimport './star-rating.flo.theme.scss';\n\nexport * from './star-rating';\n"],"mappings":"AAAA,OAAO,UAAU;AACjB,OAAO,SAAS;AAGhB,cAAc,eAAe"}

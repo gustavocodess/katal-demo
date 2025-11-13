@@ -1,0 +1,9 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0H640V480H0V0Z" fill="#012169"/>
+<path d="M640 0H0V480H640V0Z" fill="#000C8A"/>
+<path d="M640 0H0V240H640V0Z" fill="#E1392D"/>
+<path d="M0 0H128L340.8 160H640V320H340.8L128 480H0V0Z" fill="white"/>
+<path d="M0 0H77.6L332 191.461H640V288.539H332L77.6 480H0V0Z" fill="#007847"/>
+<path d="M0 58.4268L243.2 240L0 421.573V58.4268Z" fill="#FFB915"/>
+<path d="M0 96.1797L192 240L0 383.82V96.1797Z" fill="black"/>
+</svg>

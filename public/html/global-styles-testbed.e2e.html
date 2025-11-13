@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div class="kat-row">
+      <div class="kat-col-sm-6">
+        <div id="typography-tests-style"></div>
+        <div id="typography-tests-utility"></div>
+      </div>
+      <div class="kat-col-sm-6">
+        <h1>H1 Heading</h1>
+        <h2>H2 Heading</h2>
+        <h3>H3 Heading</h3>
+        <h4>H4 Heading</h4>
+        <h5>H5 Heading</h5>
+        <h6>H6 Heading</h6>
+
+        <p>
+          I have reset the sensors to scan for frequencies outside the usual
+          range. By emitting harmonic vibrations to shatter the lattices. We
+          will monitor and adjust the frequency of the resonators. He has this
+          ability of instantly interpreting and extrapolating any verbal
+          communication he hears. It may be due to the envelope over the
+          structure, causing hydrogen-carbon helix patterns throughout. I'm
+          comparing the molecular integrity of that bubble against our phasers.
+        </p>
+
+        <p>
+          Sensors indicate no shuttle or other ships in this sector. According
+          to coordinates, we have travelled 7,000 light years and are located
+          near the system J-25. Tractor beam released, sir. Force field
+          maintaining our hull integrity. Damage report? Sections 27, 28 and 29
+          on decks four, five and six destroyed. Without our shields, at this
+          range it is probable a photon detonation could destroy the Enterprise.
+        </p>
+
+        <ul>
+          <li>
+            USS Hathaway - NCC-2593 - Decommissioned, participated in exercises
+            against the USS Enterprise-D. Its destruction was faked in a ruse to
+            foil Ferengi attackers.
+          </li>
+
+          <li>
+            USS Vengeance - Developed by Khan Noonien Singh and Starfleet
+            Admiral Alexander Marcus to combat the Klingon Empire. The starship
+            fights the USS Enterprise and crash lands on Starfleet Headquarters
+            in San Francisco in Star Trek Into Darkness.
+          </li>
+
+          <li>
+            USS Excalibur - NCC-26517 - Part of the tachyon blockade during the
+            Klingon Civil War. Later commanded by Captain Mackenzie Calhoun in
+            Star Trek: New Frontier.
+          </li>
+        </ul>
+
+        <ol>
+          <li>
+            USS Leyte Gulf - NCC-71427 - Commanded by Captain Aaron Juraj; First
+            Starfleet Vessel to be infected by Nanites in Star Trek: Away Team.
+          </li>
+
+          <li>
+            Shuttlecraft Cochrane - USS Voyager Test bed for Warp 10 flight
+            piloted by Tom Paris. Very closely resembles the later hull design
+            for Delta Flyer. Destroyed attempting to retrieve Warp Core.
+          </li>
+
+          <li>
+            USS Yangtzee Kiang - NCC-72453 - Hijacked by Bajoran terrorist Tahna
+            Los. Became the first DS9 runabout to be destroyed when it crashed
+            on a moon in the Gamma Quadrant.
+          </li>
+        </ol>
+        <p>This is a paragraph that <kbd>contains a kbd</kbd>.</p>
+        <p>This is a paragraph that <samp>contains a samp</samp>.</p>
+        <code>This is code</code>
+        <pre>This is pre</pre>
+        <pre><code>This is pre and code</code></pre>
+
+        <hr />
+
+        <style>
+          #force-amazon-ember-mono {
+            font-family: 'Amazon Ember Mono';
+          }
+        </style>
+        <p>
+          This text and the following div can be removed after VR-2023. It's
+          used so the mono font will load correct.
+        </p>
+        <div>
+          <pre><code id="force-amazon-ember-mono">Hard-coded so Amazon Ember Mono will always download.</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const containerForStyleTests = document.querySelector(
+        '#typography-tests-style'
+      );
+      const containerForUtilityTests = document.querySelector(
+        '#typography-tests-utility'
+      );
+
+      [
+        'display-200',
+        'display-100',
+        'heading-700',
+        'heading-600',
+        'heading-500',
+        'heading-400',
+        'heading-300',
+        'heading-200',
+        'heading-100',
+        'body-400',
+        'body-300',
+        'body-200',
+        'body-200-dense',
+        'body-100',
+        'mono-200',
+        'mono-100',
+      ].forEach(name => {
+        const elForStyleTest = document.createElement('div');
+        elForStyleTest.innerText = `Style ${name}`;
+        elForStyleTest.style.fontWeight = `var(--kat-${name}-font-weight)`;
+        elForStyleTest.style.fontSize = `var(--kat-${name}-font-size)`;
+        elForStyleTest.style.lineHeight = `var(--kat-${name}-line-height)`;
+        elForStyleTest.style.letterSpacing = `var(--kat-${name}-letter-spacing)`;
+        containerForStyleTests.appendChild(elForStyleTest);
+
+        const elForUtilityTest = document.createElement('div');
+        elForUtilityTest.innerText = `Utility ${name}`;
+        elForUtilityTest.className = `kat-typography-${name}`;
+        containerForUtilityTests.appendChild(elForUtilityTest);
+      });
+    </script>
+  </div></body>
+    </html>

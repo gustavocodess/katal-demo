@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <button id="add-card-start">Add Card at Start</button>
+    <button id="add-card-end">Add Card at End</button>
+
+    <div class="xxlarge">
+      <h1>XXLarge</h1>
+      <kat-activity-list
+        header="In-Progress Shipments"
+        subheader="Last updated: Today at 11:07AM"
+      >
+        <kat-activity-list-item
+          header="Task/Title 1"
+          timestamp="Time & date stamp"
+          data-index="0"
+        >
+          <kat-button slot="primary-action" variant="tertiary"
+            >Resume editing</kat-button
+          >
+          <kat-dropdown-button
+            slot="secondary-actions"
+            single-target
+            options='[{"label":"Edit","action":"edit"}]'
+          ></kat-dropdown-button>
+          <div>I am slotted into the default slot.</div>
+        </kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 2"
+          timestamp="Time & date stamp"
+          data-index="1"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 3"
+          timestamp="Time & date stamp"
+          data-index="2"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 4"
+          timestamp="Time & date stamp"
+          data-index="3"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 5"
+          timestamp="Time & date stamp"
+          data-index="4"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 6"
+          timestamp="Time & date stamp"
+          data-index="5"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 7"
+          timestamp="Time & date stamp"
+          data-index="6"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 8"
+          timestamp="Time & date stamp"
+          data-index="7"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 9"
+          timestamp="Time & date stamp"
+          data-index="8"
+        ></kat-activity-list-item>
+      </kat-activity-list>
+    </div>
+    <div class="xlarge" style="max-width: 1200px">
+      <h1>XLarge</h1>
+      <kat-activity-list
+        header="In-Progress Shipments"
+        subheader="Last updated: Today at 11:07AM"
+      >
+        <kat-activity-list-item
+          header="Task/Title 1"
+          timestamp="Time & date stamp"
+          data-index="0"
+        >
+          <kat-button slot="primary-action" variant="tertiary"
+            >Resume editing</kat-button
+          >
+          <kat-dropdown-button
+            slot="secondary-actions"
+            single-target
+          ></kat-dropdown-button>
+          <div>I am slotted into the default slot.</div>
+        </kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 2"
+          timestamp="Time & date stamp"
+          data-index="1"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 3"
+          timestamp="Time & date stamp"
+          data-index="2"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 4"
+          timestamp="Time & date stamp"
+          data-index="3"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 5"
+          timestamp="Time & date stamp"
+          data-index="4"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 6"
+          timestamp="Time & date stamp"
+          data-index="5"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 7"
+          timestamp="Time & date stamp"
+          data-index="6"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 8"
+          timestamp="Time & date stamp"
+          data-index="7"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 9"
+          timestamp="Time & date stamp"
+          data-index="8"
+        ></kat-activity-list-item>
+      </kat-activity-list>
+    </div>
+    <div class="large" style="max-width: 1024px">
+      <h1>Large</h1>
+      <kat-activity-list
+        header="In-Progress Shipments"
+        subheader="Last updated: Today at 11:07AM"
+      >
+        <kat-activity-list-item
+          header="Task/Title 1"
+          timestamp="Time & date stamp"
+          data-index="0"
+        >
+          <kat-button slot="primary-action" variant="tertiary"
+            >Resume editing</kat-button
+          >
+          <kat-dropdown-button
+            slot="secondary-actions"
+            single-target
+          ></kat-dropdown-button>
+          <div>I am slotted into the default slot.</div>
+        </kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 2"
+          timestamp="Time & date stamp"
+          data-index="1"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 3"
+          timestamp="Time & date stamp"
+          data-index="2"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 4"
+          timestamp="Time & date stamp"
+          data-index="3"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 5"
+          timestamp="Time & date stamp"
+          data-index="4"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 6"
+          timestamp="Time & date stamp"
+          data-index="5"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 7"
+          timestamp="Time & date stamp"
+          data-index="6"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 8"
+          timestamp="Time & date stamp"
+          data-index="7"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 9"
+          timestamp="Time & date stamp"
+          data-index="8"
+        ></kat-activity-list-item>
+      </kat-activity-list>
+    </div>
+    <div class="medium" style="max-width: 720px">
+      <h1>Medium</h1>
+      <kat-activity-list
+        header="In-Progress Shipments"
+        subheader="Last updated: Today at 11:07AM"
+      >
+        <kat-activity-list-item
+          header="Task/Title 1"
+          timestamp="Time & date stamp"
+          data-index="0"
+        >
+          <kat-button slot="primary-action" variant="tertiary"
+            >Resume editing</kat-button
+          >
+          <kat-dropdown-button
+            slot="secondary-actions"
+            single-target
+          ></kat-dropdown-button>
+          <div>I am slotted into the default slot.</div>
+        </kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 2"
+          timestamp="Time & date stamp"
+          data-index="1"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 3"
+          timestamp="Time & date stamp"
+          data-index="2"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 4"
+          timestamp="Time & date stamp"
+          data-index="3"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 5"
+          timestamp="Time & date stamp"
+          data-index="4"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 6"
+          timestamp="Time & date stamp"
+          data-index="5"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 7"
+          timestamp="Time & date stamp"
+          data-index="6"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 8"
+          timestamp="Time & date stamp"
+          data-index="7"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 9"
+          timestamp="Time & date stamp"
+          data-index="8"
+        ></kat-activity-list-item>
+      </kat-activity-list>
+    </div>
+    <div class="small" style="max-width: 480px">
+      <h1>Small</h1>
+      <kat-activity-list
+        header="In-Progress Shipments"
+        subheader="Last updated: Today at 11:07AM"
+      >
+        <kat-activity-list-item
+          header="Task/Title 1"
+          timestamp="Time & date stamp"
+          data-index="0"
+        >
+          <kat-button slot="primary-action" variant="tertiary"
+            >Resume editing</kat-button
+          >
+          <kat-dropdown-button
+            slot="secondary-actions"
+            single-target
+          ></kat-dropdown-button>
+          <div>I am slotted into the default slot.</div>
+        </kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 2"
+          timestamp="Time & date stamp"
+          data-index="1"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 3"
+          timestamp="Time & date stamp"
+          data-index="2"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 4"
+          timestamp="Time & date stamp"
+          data-index="3"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 5"
+          timestamp="Time & date stamp"
+          data-index="4"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 6"
+          timestamp="Time & date stamp"
+          data-index="5"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 7"
+          timestamp="Time & date stamp"
+          data-index="6"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 8"
+          timestamp="Time & date stamp"
+          data-index="7"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 9"
+          timestamp="Time & date stamp"
+          data-index="8"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 10"
+          timestamp="Time & date stamp"
+          data-index="9"
+        ></kat-activity-list-item>
+        <kat-activity-list-item
+          header="Task/Title 11"
+          timestamp="Time & date stamp"
+          data-index="10"
+        >
+          <kat-button slot="primary-action" variant="tertiary">
+            Resume editing
+          </kat-button>
+          <kat-dropdown-button
+            slot="secondary-actions"
+            single-target
+          ></kat-dropdown-button>
+          <div>I am slotted into the default slot.</div>
+        </kat-activity-list-item>
+      </kat-activity-list>
+    </div>
+
+    <script>
+      let count = 11;
+      document.querySelector('#add-card-end').addEventListener('click', () => {
+        document.querySelectorAll('kat-activity-list').forEach(node => {
+          const newCard = document.createElement('kat-activity-list-item');
+          newCard.header = `Task/Title ${count + 1}`;
+          newCard.timestamp = 'Time and date stamp';
+          newCard['data-index'] = count;
+
+          node.appendChild(newCard);
+        });
+
+        count++;
+      });
+
+      document
+        .querySelector('#add-card-start')
+        .addEventListener('click', () => {
+          document.querySelectorAll('kat-activity-list').forEach(node => {
+            const newCard = document.createElement('kat-activity-list-item');
+            newCard.header = `Task/Title ${count + 1}`;
+            newCard.timestamp = 'Time and date stamp';
+            newCard['data-index'] = count;
+
+            node.prepend(newCard);
+          });
+
+          count++;
+        });
+    </script>
+  </div></body>
+    </html>

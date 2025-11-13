@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  id="currency-selector-e2e" class="katal"><div class="integration-test-container">
+    <style>
+      #currency-selector-e2e section {
+        background: var(--kat-background-item-nested);
+        padding: 10px;
+        margin: 10px;
+      }
+
+      #currency-selector-e2e section p {
+        margin: 0;
+        padding: 10px 0 0 0;
+      }
+    </style>
+    <h1>Currency Selector</h1>
+    <button id="currency-selector-closer" tabindex="0" type="button">
+      Currency Selector Closer
+    </button>
+
+    <section>
+      <h3>Default implementation</h3>
+      <kat-currency-selector
+        id="get-value"
+        value="AUD"
+        show-clear
+      ></kat-currency-selector>
+      <p>
+        <button class="set-value" value="USD">Set Currency to USD</button>
+        <button class="set-value" value="XYZ">
+          Set Currency to Invalid XYZ
+        </button>
+        <button class="set-value" value="">Clear Currency</button>
+      </p>
+      <script>
+        document.querySelectorAll('.set-value').forEach(setter =>
+          setter.addEventListener('click', () => {
+            document.getElementById('get-value').value = setter.value;
+          })
+        );
+      </script>
+    </section>
+
+    <section>
+      <h3>Localized implementation</h3>
+      <kat-currency-selector
+        id="get-locale"
+        value="INR"
+        locale="nl-NL"
+        mobile-label="Localized"
+      ></kat-currency-selector>
+      <p>
+        <button class="set-locale" value="ta-IN">Set locale to ta-IN</button>
+        <button class="set-locale" value="ab-CD">
+          Set locale to Invalid ab-CD
+        </button>
+        <button class="set-locale" value="">Clear locale</button>
+      </p>
+      <script>
+        document.querySelectorAll('.set-locale').forEach(setter =>
+          setter.addEventListener('click', () => {
+            document.getElementById('get-locale').locale = setter.value;
+          })
+        );
+      </script>
+    </section>
+
+    <section>
+      <h3>Small Error Selector</h3>
+      <kat-currency-selector
+        id="error"
+        state="error"
+        state-label="Something went wrong"
+        state-emphasis="Oh no!"
+        size="small"
+      ></kat-currency-selector>
+    </section>
+
+    <section>
+      <h4>Shallow Max Height</h4>
+      <kat-currency-selector
+        id="shallow-max-height"
+        max-height="100px"
+      ></kat-currency-selector>
+    </section>
+
+    <section>
+      <h3>Include Specific Currencies (GBP, INR, USD)</h3>
+      <kat-currency-selector
+        id="using-include"
+        include='["GBP","INR","USD"]'
+      ></kat-currency-selector>
+      <p><button id="open-using-include">Open Currency Selector</button></p>
+      <script>
+        document
+          .getElementById('open-using-include')
+          .addEventListener(
+            'click',
+            () => (document.getElementById('using-include').expanded = true)
+          );
+      </script>
+    </section>
+
+    <section>
+      <h3>Exclude Specific Currencies (AED, AUD)</h3>
+      <kat-currency-selector
+        id="using-exclude"
+        exclude='["AED","AUD"]'
+      ></kat-currency-selector>
+    </section>
+
+    <section>
+      <h3>Using Include AND Exclude Warning - Include Wins</h3>
+      <kat-currency-selector
+        id="has-include-and-exclude"
+        include='["JPY", "USD"]'
+        exclude='["AED","AUD"]'
+      ></kat-currency-selector>
+      <p>
+        <button id="set-include" value="USD">Set Currency to JPY</button>
+        <button id="remove-include" value="XYZ">
+          Remove JPY from include attribute
+        </button>
+      </p>
+      <script>
+        document
+          .getElementById('set-include')
+          .addEventListener(
+            'click',
+            () =>
+              (document.getElementById('has-include-and-exclude').value = 'JPY')
+          );
+        document
+          .getElementById('remove-include')
+          .addEventListener(
+            'click',
+            () =>
+              (document.getElementById('has-include-and-exclude').include = [
+                'USD',
+              ])
+          );
+      </script>
+    </section>
+
+    <section>
+      <h3>Disabled</h3>
+      <kat-currency-selector disabled></kat-currency-selector>
+    </section>
+
+    <script>
+      // Applies to all demos
+      document.querySelectorAll('kat-currency-selector').forEach(selector => {
+        selector.addEventListener('change', e =>
+          console.log('Currency Selector Change Event Value:', e.detail.value)
+        );
+        selector.addEventListener('expand', e =>
+          console.log('Currency Selector Expand Event')
+        );
+        selector.addEventListener('collapse', e =>
+          console.log('Currency Selector Collapse Event')
+        );
+      });
+    </script>
+  </div></body>
+    </html>

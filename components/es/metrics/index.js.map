@@ -1,0 +1,1 @@
+{"version":3,"file":"metrics/index.js","names":["logMetrics"],"sources":["metrics/index.js"],"sourcesContent":["import { logMetrics } from './metrics';\n\ntry {\n  logMetrics();\n} catch {\n  //do nothing, we do not want to risk breaking a users app in anyway.\n}\n"],"mappings":"AAAA,SAASA,UAAU,QAAQ,WAAW;AAEtC,IAAI;EACFA,UAAU,CAAC,CAAC;AACd,CAAC,CAAC,MAAM,CAER"}

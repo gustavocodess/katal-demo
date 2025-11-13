@@ -1,0 +1,1 @@
+{"version":3,"file":"components/checkbox/index.js","names":[],"sources":["components/checkbox/index.ts"],"sourcesContent":["import '../label';\nimport './checkbox.flo.theme.scss';\n\nexport * from './checkbox';\n"],"mappings":"AAAA,OAAO,UAAU;AAGjB,cAAc,YAAY"}

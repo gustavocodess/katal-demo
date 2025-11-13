@@ -1,0 +1,1 @@
+{"version":3,"file":"components/pagination/index.js","names":[],"sources":["components/pagination/index.ts"],"sourcesContent":["import '../icon';\nimport '../dropdown';\nimport './pagination.flo.theme.scss';\n\nexport * from './pagination';\n"],"mappings":"AAAA,OAAO,SAAS;AAChB,OAAO,aAAa;AAGpB,cAAc,cAAc"}

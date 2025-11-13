@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div id="demo-page">
+      <button id="nextPage">Next Page</button>
+      <kat-data-table id="myTable" title-label="My Table"> </kat-data-table>
+      <kat-data-table title-label="Simple Table"> </kat-data-table>
+      <button id="disableSelection">Click to remove selection column</button>
+      <span id="performanceTestResultMs"></span>
+      <button id="performanceTestIgniter">
+        Click to run a performance test
+      </button>
+      <kat-data-table id="datatable-with-checkbox"></kat-data-table>
+      <h3>Confirm table can load settings without waiting for 'load' event</h3>
+      <a href="https://sim.amazon.com/issues/KDS-2159">Issue</a>
+      <kat-data-table id="checkbox-before-load"></kat-data-table>
+    </div>
+
+    <script type="text/javascript">
+      const beforeLoadTable = document.getElementById('checkbox-before-load');
+      beforeLoadTable.columns = [
+        {
+          label: 'Order',
+          property: 'order-num',
+        },
+        {
+          label: 'Price',
+          property: 'cost-amount',
+        },
+        {
+          label: 'Date',
+          property: 'date-str',
+        },
+      ];
+      beforeLoadTable.rowData = [
+        {
+          'order-num': 'ord-123-abc-xyz',
+          'cost-amount': 1000,
+          'date-str': 'June 2002',
+        },
+        {
+          'order-num': 'ord-456-abc-123',
+          'cost-amount': 456,
+          'date-str': 'June 2016',
+        },
+      ];
+      beforeLoadTable.config = { enableSelectionColumn: true };
+    </script>
+
+    <script type="text/javascript">
+      window.addEventListener('load', onInit);
+
+      function onInit() {
+        var table = document.getElementById('myTable');
+        var rowData = [
+          {
+            id: '123',
+            name: {
+              first: 'John',
+              last: 'Smith',
+            },
+            networth: 1000.0,
+            birthDate: 632361600,
+          },
+          {
+            id: '456',
+            name: {
+              first: 'John',
+              last: 'Hamilton',
+            },
+            networth: 1600000.0,
+            birthDate: 700704000,
+          },
+          {
+            id: '789',
+            name: {
+              first: 'Johnny',
+              last: 'Bravo',
+            },
+            networth: 1234.0,
+            birthDate: 632361600,
+          },
+        ];
+        var columns = [
+          {
+            id: 'name',
+            label: 'Name',
+            sortable: true,
+            formatter: function (rowIndex, rowData) {
+              return {
+                text: rowData.name.first + ' ' + rowData.name.last,
+              };
+            },
+          },
+          {
+            label: '$ Networth',
+            formatter: function (rowIndex, rowData) {
+              return {
+                text: rowData.networth.toLocaleString('en-US', {
+                  minimumFractionDigits: 2,
+                }),
+                attributes: { class: 'currency' },
+              };
+            },
+          },
+          {
+            id: 'birthDate',
+            label: 'Birth Date',
+            sortable: true,
+            formatter: function (rowIndex, rowData) {
+              var date = new Date(rowData.birthDate * 1000);
+              return {
+                text: date.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                }),
+              };
+            },
+          },
+        ];
+
+        var pageSize = 10;
+        var page = 0;
+        rowData = [];
+        for (var i = 0; i < 100; i++) {
+          rowData.push({
+            id: i + '',
+            name: {
+              first: 'foo',
+              last: 'bar',
+            },
+            networth: 5554.078315381401, // arbitraty number, used to be Math.random() * 10000
+            birthDate: 614641986.3937473, // arbitraty number, used to be Math.random() * 1000704000
+          });
+        }
+
+        document
+          .getElementById('nextPage')
+          .addEventListener('click', function () {
+            page++;
+            table.rowData = rowData.slice(
+              page * pageSize,
+              (page + 1) * pageSize
+            );
+          });
+
+        document
+          .getElementById('disableSelection')
+          .addEventListener('click', function () {
+            table.config = { enableSelectionColumn: false };
+          });
+
+        table.rowData = rowData.slice(0, pageSize);
+        table.columns = columns;
+        table.config = {
+          enableSelectionColumn: true,
+        };
+
+        table.addEventListener('settingsChanged', function (evt) {
+          var data = rowData.slice();
+          if (evt.detail.sortColumn) {
+            if (evt.detail.sortColumn.id === 'name') {
+              data = data.sort(function (a, b) {
+                var aName = a.name.first + a.name.last;
+                var bName = b.name.first + b.name.last;
+                return aName.localeCompare(bName);
+              });
+            }
+            if (evt.detail.sortColumn.id === 'birthDate') {
+              data = data.sort(function (a, b) {
+                if (a.birthDate > b.birthDate) {
+                  return 1;
+                } else if (a.birthDate < b.birthDate) {
+                  return -1;
+                } else {
+                  return 0;
+                }
+              });
+            }
+
+            if (evt.detail.sortDirection === 'desc') {
+              data = data.reverse();
+            }
+          }
+
+          table.rowData = data.slice(page * pageSize, (page + 1) * pageSize);
+        });
+
+        document
+          .getElementById('performanceTestIgniter')
+          .addEventListener('click', function () {
+            var formattedData = rowData.slice(0, 100).map(function (rowData) {
+              var date = new Date(rowData.birthDate * 1000);
+              return {
+                id: rowData.id,
+                name: rowData.name,
+                networth: rowData.networth,
+                birthDate: date.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                }),
+              };
+            });
+            var startTime = Date.now();
+            var bigTable = document.createElement('kat-data-table');
+            bigTable.setAttribute('id', 'big-table');
+            bigTable.rowData = formattedData;
+            bigTable.columns = [
+              {
+                label: 'Name',
+                formatter: function (rowIndex, rowData) {
+                  return {
+                    text: rowData.name.first + ' ' + rowData.name.last,
+                  };
+                },
+              },
+              {
+                label: 'Networth',
+                property: 'networth',
+              },
+              {
+                label: 'Birth Date',
+                property: 'birthDate',
+              },
+            ];
+            bigTable.config = {
+              enableSelectionColumn: true,
+            };
+            document.getElementById('demo-page').appendChild(bigTable);
+
+            window.requestAnimationFrame(function () {
+              document.getElementById('performanceTestResultMs').innerText =
+                Date.now() - startTime;
+            });
+          });
+
+        var tableWithCheckbox = document.querySelector(
+          '#datatable-with-checkbox'
+        );
+        tableWithCheckbox.rowData = [
+          {
+            id: '123',
+            name: 'John Smith',
+            networth: '$10,000',
+            oldest: false,
+            birthDate: 632381600,
+          },
+        ];
+
+        tableWithCheckbox.columns = [
+          {
+            label: 'Name',
+            property: 'name',
+          },
+          {
+            label: 'Networth',
+            property: 'networth',
+          },
+          {
+            label: 'Random Checkbox',
+            formatter: function (rowIndex, rowData, previouslyRenderedElement) {
+              // Use previouslyRenderedElement where possible to improve performance.
+              var element = document.createElement('kat-checkbox');
+              element.setAttribute('label', 'visible checkbox');
+              element.id = 'datatable-inner-checkbox';
+
+              return { element: element };
+            },
+          },
+        ];
+
+        table.addColumnFormatter(function (i, col) {
+          return { class: 'col-class' };
+        });
+      }
+    </script>
+
+    <style type="text/css">
+      #demo-page {
+        width: 50%;
+        margin: 60px auto;
+      }
+
+      kat-data-table .currency {
+        color: #aab7b8;
+      }
+    </style>
+  </div></body>
+    </html>

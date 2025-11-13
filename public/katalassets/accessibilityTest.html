@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <title>Katal Accessibility Test Page</title>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+
+            <script type="text/javascript" src="./katal.assetloader.development.min.js"></script>
+        </head>
+        <body class="katal">
+            <script>
+                var el = document.createElement('span');
+                el.innerHTML = window.navigator.userAgent;
+                document.querySelector('body').appendChild(el);
+            </script>
+            <script>
+                var el = document.createElement('span');
+                var assetLoaderUrl = document.querySelector('script[src*="katal.assetloader"]').getAttribute('src');
+                el.innerHTML = assetLoaderUrl;
+                document.querySelector('body').appendChild(el);
+            </script>
+
+            <div id="consoleErrors"></div>
+            <script>
+                window.onerror = function(message, source, lineno, colno, error){
+                    var errorsDiv = document.querySelector('#consoleErrors');
+                    var existingMessages = errorsDiv.innerHTML || '';
+                    var newMessage = message + '; ' + source + '; ' + lineno + '; ' + colno + '; ' + error + '<hr>';
+
+                    errorsDiv.innerHTML = existingMessages + newMessage;
+                }
+            </script>
+
+            <div id="componentsReadyContainer"></div>
+            <script>
+
+                var signalComponentsAreReady = function(){
+                    var componentsReady = document.createElement('span');
+                    componentsReady.innerText = 'Components Ready!';
+                    componentsReady.id = 'componentsReady';
+                    document.querySelector('#componentsReadyContainer').appendChild(componentsReady);
+                }
+
+                if( window.KatalReady ){
+                    signalComponentsAreReady();
+                } else {
+                    window.addEventListener('katal-ready', signalComponentsAreReady);
+                }
+            </script>
+            
+    <!-- KatalAccordion -->
+    <div id="KatalAccordion-container">
+        <kat-accordion> <kat-accordion-item id="first" label="First Item"><p>First Item content</p></kat-accordion-item> <kat-accordion-item id="second" label="Second Item"><p>Second Item content</p></kat-accordion-item> <kat-accordion-item id="remains-expanded" label="Remains Expanded Item" remains-expanded><p>Remains Expanded Item content</p></kat-accordion-item> </kat-accordion>
+    </div>
+
+
+    <!-- KatActionBar -->
+    <div id="KatActionBar-container">
+        <kat-action-bar><kat-button>Positive</kat-button><kat-button variant="secondary">Neutral</kat-button><kat-button variant="secondary">Negative</kat-button><kat-button variant="tertiary" slot="low-priority">Cancel</kat-button></kat-action-bar>
+    </div>
+
+
+    <!-- KatActivityList -->
+    <div id="KatActivityList-container">
+        <kat-activity-list> <kat-activity-list-item header='Task 1' timestamp='Last updated: 3 minutes ago'> <kat-button slot='primary-action' variant='tertiary'> Resume </kat-button> <kat-dropdown-button single-target slot='secondary-actions' options='[{"label":"Edit","action":"edit"}]'></kat-dropdown-button> </kat-activity-list-item> <kat-activity-list-item header='Task 2' timestamp='Last updated: 3 minutes ago'> <kat-button slot='primary-action' variant='tertiary'> Resume </kat-button> <kat-dropdown-button single-target slot='secondary-actions' options='[{"label":"Edit","action":"edit"}]'></kat-dropdown-button> </kat-activity-list-item> <kat-activity-list-item header='Task 3' timestamp='Last updated: 3 minutes ago'> <kat-button slot='primary-action' variant='tertiary'> Resume </kat-button> <kat-dropdown-button single-target slot='secondary-actions' options='[{"label":"Edit","action":"edit"}]'></kat-dropdown-button> </kat-activity-list-item> <kat-activity-list-item header='Task 4' timestamp='Last updated: 3 minutes ago'> <kat-button slot='primary-action' variant='tertiary'> Resume </kat-button> <kat-dropdown-button single-target slot='secondary-actions' options='[{"label":"Edit","action":"edit"}]'></kat-dropdown-button> </kat-activity-list-item> </kat-activity-list>
+    </div>
+    <script>
+        var element = document.querySelector('#KatActivityList-container kat-activity-list');
+        element["header"] = "In-Progress Shipments";
+element["subheader"] = "Last updated: Today at 11:07AM";
+    </script>
+
+<kat-alert variant="info" header="I am an info alert"></kat-alert>
+
+<kat-alert variant="warning" header="I am a warning alert"></kat-alert>
+
+<kat-alert variant="danger" header="I am a danger alert"></kat-alert>
+
+<kat-alert variant="success" header="I am a success alert"></kat-alert>
+
+<kat-alert
+  variant="success"
+  header="I am a success alert"
+  description="This one is not dismissable."
+  persistent
+></kat-alert>
+
+
+
+    <!-- KatAppLayout -->
+    <div id="KatAppLayout-container">
+        <kat-app-layout><kat-navigation slot="top" mode="horizontal">
+  <span slot="label">Top Nav</span>
+  <a href="#">All Inventory</a>
+  <a href="#">FBA Inventory</a>
+  <a href="#">Merchant Fulfilled</a>
+  <a href="#">Inventory Dashboard</a>
+  <a href="#"> Listing Quality <kat-badge type="info">New</kat-badge>
+  </a>
+  <a href="#">Navigation link six</a>
+  <a href="#">Navigation link seven</a>
+</kat-navigation>
+<kat-navigation slot="left" mode="vertical">
+  <span slot="label">Inventory</span>
+  <a href="#">All Inventory</a>
+  <kat-navigation-section>
+    <span slot="label">Account Health</span>
+    <a href="#" data-active>Overview</a>
+    <a href="#">Shipping performance</a>
+    <a href="#">Seller performance</a>
+  </kat-navigation-section>
+  <kat-navigation-section>
+    <span slot="label">Account Health 2</span>
+    <a href="#">Overview</a>
+    <a href="#">Shipping performance</a>
+    <a href="#">Seller performance</a>
+  </kat-navigation-section>
+  <a href="#">FBA Inventory</a>
+  <a href="#">Merchant Fulfilled</a>
+  <a href="#">Inventory Dashboard</a>
+  <a href="#"> Listing Quality <kat-badge type="info">New</kat-badge>
+  </a>
+</kat-navigation>
+<label for="focus-test">Here for focus testing</label><input id="focus-test" />
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Aenean vel elit scelerisque mauris pellentesque. Diam ut venenatis tellus in. Quis ipsum suspendisse ultrices gravida dictum fusce ut placerat orci. Enim praesent elementum facilisis leo vel fringilla est. Suspendisse faucibus interdum posuere lorem ipsum dolor. Viverra nibh cras pulvinar mattis. Cras sed felis eget velit aliquet sagittis id. Eu augue ut lectus arcu bibendum. Lectus vestibulum mattis ullamcorper velit sed ullamcorper morbi. Elit pellentesque habitant morbi tristique senectus et. Tristique senectus et netus et malesuada fames ac turpis egestas. Mauris rhoncus aenean vel elit scelerisque mauris pellentesque pulvinar pellentesque. </p>
+<p> Sodales ut etiam sit amet nisl purus. Amet facilisis magna etiam tempor orci eu lobortis. Nunc eget lorem dolor sed viverra ipsum nunc aliquet bibendum. Ipsum dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Placerat vestibulum lectus mauris ultrices eros in cursus. Amet mauris commodo quis imperdiet massa tincidunt nunc pulvinar sapien. Aliquet lectus proin nibh nisl condimentum id venenatis. Sed adipiscing diam donec adipiscing tristique risus. Tristique senectus et netus et malesuada. Non consectetur a erat nam. Pharetra massa massa ultricies mi quis. Risus nec feugiat in fermentum posuere urna. Velit laoreet id donec ultrices tincidunt. Et ultrices neque ornare aenean. Sed egestas egestas fringilla phasellus faucibus scelerisque. Eu mi bibendum neque egestas congue quisque egestas. Nisl nisi scelerisque eu ultrices vitae. Ac auctor augue mauris augue neque gravida in fermentum. Lectus proin nibh nisl condimentum id venenatis a condimentum vitae.undefined </p>
+<p>Id venenatis a condimentum vitae. Eget est lorem ipsum dolor sit amet consectetur adipiscing elit. Cras adipiscing enim eu turpis egestas. Sed elementum tempus egestas sed sed risus. Felis imperdiet proin fermentum leo vel orci porta non. Habitant morbi tristique senectus et netus. Senectus et netus et malesuada fames ac turpis egestas maecenas. Ridiculus mus mauris vitae ultricies leo integer. Tempor orci dapibus ultrices in iaculis. Nunc id cursus metus aliquam eleifend mi. In fermentum et sollicitudin ac orci phasellus egestas tellus. Rutrum quisque non tellus orci ac auctor augue. Et magnis dis parturient montes nascetur ridiculus mus mauris. Nullam ac tortor vitae purus faucibus ornare suspendisse sed nisi. Augue interdum velit euismod in pellentesque massa placerat duis ultricies. Enim sed faucibus turpis in eu mi bibendum neque egestas. Morbi tristique senectus et netus et malesuada fames ac turpis. Velit laoreet id donec ultrices tincidunt.</p>
+<footer slot="bottom">Hello, I am footer!</footer></kat-app-layout>
+    </div>
+
+
+    <!-- KatalBadge -->
+    <div id="KatalBadge-container">
+        <kat-badge></kat-badge>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalBadge-container kat-badge');
+        element["label"] = "Success Badge";
+element["type"] = "success";
+    </script>
+
+
+    <!-- KatBlueprintManageEntityList -->
+    <div id="KatBlueprintManageEntityList-container">
+        <kat-blueprint-manage-entity-list><kat-blueprint-manage-entity-list-identify><kat-page-header header="My Page" subheader="This is my custom page. It allows you to manage things."><kat-page-header-alerts><kat-alert variant="danger" id="alert-0">My Alert 0</kat-alert><kat-alert>My Alert 1</kat-alert></kat-page-header-alerts><kat-page-header-utility-links><kat-link href="#">Link 1</kat-link><kat-link href="#">Link 2</kat-link></kat-page-header-utility-links><kat-page-header-utility-actions><kat-button><kat-icon name="notifications" size="small"></kat-icon></kat-button><kat-button><kat-icon name="settings" size="small"></kat-icon></kat-button></kat-page-header-utility-actions><p>Introductory or explanatory body content. We expect this to be plain text,but will not actively restrict content.</p><kat-page-header-page-actions><kat-button variant="tertiary">Page Action</kat-button><kat-button variant="secondary">Page Action</kat-button><kat-button variant="primary">Page Action</kat-button></kat-page-header-page-actions></kat-page-header></kat-blueprint-manage-entity-list-identify><kat-blueprint-manage-entity-list-overview><kat-kpi-bar header="NA Sales Figures" subheader="Last updated: Today at 11:07AM"><div slot="kpi-bar-utility-actions"><kat-dropdown value="us"><kat-option value="ca">Canada</kat-option><kat-option value="mx">Mexico</kat-option><kat-option value="us">United States</kat-option></kat-dropdown></div><kat-kpi-bar-item label="FBA sales" metric="$1,234.00" trend="increase" secondary-label="Additional details" show-control-icon><div>Bar Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units ordered-1" metric="782" trend="decrease"><div>Line Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units inbound-1" metric="1,416" trend="increase" secondary-label="+10% Weekly"><div>Bar Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Unfulfillable inventory-1" metric="-" show-control-icon><div>Data missing or unavailable for date range.</div></kat-kpi-bar-item><kat-kpi-bar-item label="Unfulfillable inventory-2" metric="-"><div>Pie Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units ordered-2" metric="782" trend="increase" secondary-label="+20% Weekly" show-control-icon><div>Line Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units inbound-2" metric="1,416" trend="neutral" secondary-label="Total NA Sales" show-control-icon><div>Bar Chart</div></kat-kpi-bar-item></kat-kpi-bar></kat-blueprint-manage-entity-list-overview><kat-blueprint-manage-entity-list-focus><kat-tabs><kat-tab tab-id="first" label="Neutral" secondary-label="US sales only" metric="Sales" trend="neutral" trend-polarity="neutral" status="New">Neutral Tab Content</kat-tab><kat-tab tab-id="second" label="Negative" secondary-label="-28% weekly" metric="Shipping Delay" trend="decrease" trend-polarity="positive"><span slot="status">Slotted</span>Negative Tab Content</kat-tab><kat-tab tab-id="third" label="Positive" secondary-label="That can't be good" metric="Latency" trend="increase" trend-polarity="negative">Positive Tab Content</kat-tab><kat-tab tab-id="fourth" label="No Data" trend="missing"><span slot="status">New</span><span slot="status" class="error-status">2 errors</span></kat-tab></kat-tabs></kat-blueprint-manage-entity-list-focus><kat-blueprint-manage-entity-list-action><em>Choose one from DataGrid / Tables, Vertical List, or Grid.</em></kat-blueprint-manage-entity-list-action></kat-blueprint-manage-entity-list>
+    </div>
+
+
+    <!-- KatBlueprintWorkflow -->
+    <div id="KatBlueprintWorkflow-container">
+        <kat-blueprint-workflow><kat-blueprint-workflow-identify><kat-page-header header="My Page" subheader="This is my custom page. It allows you to manage things."><kat-page-header-alerts><kat-alert variant="danger" id="alert-0">My Alert 0</kat-alert><kat-alert>My Alert 1</kat-alert></kat-page-header-alerts><kat-page-header-utility-links><kat-link href="#">Link 1</kat-link><kat-link href="#">Link 2</kat-link></kat-page-header-utility-links><kat-page-header-utility-actions><kat-button><kat-icon name="notifications" size="small"></kat-icon></kat-button><kat-button><kat-icon name="settings" size="small"></kat-icon></kat-button></kat-page-header-utility-actions><p>Introductory or explanatory body content. We expect this to be plain text,but will not actively restrict content.</p><kat-page-header-page-actions><kat-button variant="tertiary">Page Action</kat-button><kat-button variant="secondary">Page Action</kat-button><kat-button variant="primary">Page Action</kat-button></kat-page-header-page-actions></kat-page-header></kat-blueprint-workflow-identify><kat-blueprint-workflow-overview><kat-activity-list header="In-Progress Shipments" subheader="Last updated: Today at 11:07AM"><kat-activity-list-item header="Task/Title 1" timestamp="Time & date stamp" data-index="0"><kat-button slot="primary-action" variant="tertiary">Resume editing</kat-button><kat-dropdown-button slot="secondary-actions" single-target options='[{"label":"Edit","action":"edit"}]'></kat-dropdown-button><div>I am slotted into the default slot.</div></kat-activity-list-item><kat-activity-list-item header="Task/Title 2" timestamp="Time & date stamp" data-index="1"></kat-activity-list-item><kat-activity-list-item header="Task/Title 3" timestamp="Time & date stamp" data-index="2"></kat-activity-list-item><kat-activity-list-item header="Task/Title 4" timestamp="Time & date stamp" data-index="3"></kat-activity-list-item><kat-activity-list-item header="Task/Title 5" timestamp="Time & date stamp" data-index="4"></kat-activity-list-item><kat-activity-list-item header="Task/Title 6" timestamp="Time & date stamp" data-index="5"></kat-activity-list-item><kat-activity-list-item header="Task/Title 7" timestamp="Time & date stamp" data-index="6"></kat-activity-list-item><kat-activity-list-item header="Task/Title 8" timestamp="Time & date stamp" data-index="7"></kat-activity-list-item><kat-activity-list-item header="Task/Title 9" timestamp="Time & date stamp" data-index="8"></kat-activity-list-item></kat-activity-list></kat-blueprint-workflow-overview><kat-layout><div slot="main"><kat-blueprint-workflow-focus><kat-section-header header="Section Header" status="status" action-label="Edit" action-icon="pencil" expandable>Section Content</kat-section-header><kat-section-header header="Section Header" status="status" action-label="Edit" action-icon="pencil" expandable>Section Content</kat-section-header></kat-blueprint-workflow-focus></div><div slot="right"><kat-blueprint-workflow-action><kat-summary header="Summary Header" subheader="Subheader"><div slot="actions"><kat-button>Action</kat-button></div></kat-summary></kat-blueprint-workflow-action></div></kat-layout></kat-blueprint-workflow>
+    </div>
+
+
+    <!-- Box -->
+    <div id="Box-container">
+        <kat-box>Lorem ipsum</kat-box>
+    </div>
+    <script>
+        var element = document.querySelector('#Box-container kat-box');
+        element["variant"] = "ltgrey";
+    </script>
+
+
+    <!-- KatalButton -->
+    <div id="KatalButton-container">
+        <kat-button></kat-button>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalButton-container kat-button');
+        element["label"] = "Primary Button";
+element["variant"] = "primary";
+    </script>
+
+<h3>Button group</h3>
+<kat-button-group kat-button-group-id="button-grp-1">
+  <kat-button label="Yes" value="yes"></kat-button>
+  <kat-button label="No" value="no"></kat-button>
+  <kat-button label="Unsure" value="maybe"></kat-button>
+</kat-button-group>
+
+<h3>Preselected</h3>
+<kat-button-group kat-button-group-id="button-grp-2" value="yes">
+  <kat-button label="Yes" value="yes"></kat-button>
+  <kat-button label="No" value="no"></kat-button>
+  <kat-button label="Unsure" value="maybe"></kat-button>
+</kat-button-group>
+
+<h3>Disabled</h3>
+<kat-button-group kat-button-group-id="button-grp-2" disabled>
+  <kat-button label="Yes" value="yes"></kat-button>
+  <kat-button label="No" value="no"></kat-button>
+  <kat-button label="Unsure" value="maybe"></kat-button>
+</kat-button-group>
+
+
+<h3>Calendar</h3>
+<kat-calendar></kat-calendar>
+
+<h3>With disabled dates</h3>
+<kat-calendar id="calendar-with-disabled"></kat-calendar>
+<script>
+  const cal = document.getElementById('calendar-with-disabled');
+  cal.isDateDisabled = function (date) {
+    return date.getDate() === 5;
+  };
+</script>
+
+
+<kat-card>
+  <span slot="title">Basic Card</span>
+  <kat-button variant="link" label="Action" slot="action"></kat-button>
+  <span slot="subtitle">Subtitle</span>
+  <div>Body content</div>
+  <div slot="footer">Footer</div>
+</kat-card>
+
+<kat-card variant="warning">
+  <span slot="title">Warning Card</span>
+  <span slot="subtitle">Subtitle</span>
+  <div>Body content</div>
+</kat-card>
+
+<kat-card variant="danger">
+  <span slot="title">Danger Card</span>
+  <span slot="subtitle">Subtitle</span>
+  <div>Body content</div>
+</kat-card>
+
+
+<!-- Intentionally left blank as we can't test programmatically triggered things yet -->
+
+<kat-changeover-anchor
+  id="kat-changeover-standard"
+  align-x="left"
+  align-y="center"
+>
+  <div class="my-container">
+    <kat-button variant="secondary" label="Just whatever"></kat-button>
+  </div>
+</kat-changeover-anchor>
+
+<script>
+  var standard = document.getElementById('kat-changeover-standard');
+  setTimeout(function () {
+    standard.show({
+      sticky: false,
+      dismissDelay: 6000,
+      icon: 'success',
+      label:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad ',
+    });
+  }, 1000);
+</script>
+
+
+<h3>Checkboxes</h3>
+<kat-checkbox label="unchecked"></kat-checkbox>
+<kat-checkbox label="checked" checked></kat-checkbox>
+<kat-checkbox label="disabled" disabled></kat-checkbox>
+
+<kat-checkbox
+  label="other labels"
+  constraint-label="constraint label"
+></kat-checkbox>
+
+<kat-checkbox id="indeterminateCheckbox" label="indeterminate"></kat-checkbox>
+<script>
+  document.getElementById('indeterminateCheckbox').indeterminate = true;
+</script>
+
+<h4>With aria label</h4>
+<kat-checkbox kat-aria-label="Hidden label"></kat-checkbox>
+
+
+
+    <!-- KatCurrencySelector -->
+    <div id="KatCurrencySelector-container">
+        <kat-currency-selector></kat-currency-selector>
+    </div>
+    <script>
+        var element = document.querySelector('#KatCurrencySelector-container kat-currency-selector');
+        element["value"] = "JPY";
+    </script>
+
+
+    <!-- KatDataGrid -->
+    <div id="KatDataGrid-container">
+        <kat-data-grid></kat-data-grid>
+    </div>
+    <script>
+        var element = document.querySelector('#KatDataGrid-container kat-data-grid');
+        element["auto-height"] = "true";
+element["client-side-data"] = "true";
+element["page-size"] = "10";
+element["rowData"] = [
+    {
+        "id": "CMRVMLFVHDVHU0",
+        "status": "Deployed",
+        "logging": "on"
+    },
+    {
+        "id": "MHXUWVPLDTKTU1",
+        "status": "Deployed",
+        "logging": "off"
+    },
+    {
+        "id": "CPRIASGPWCOVM2",
+        "status": "Deployed",
+        "logging": "on"
+    }
+];
+element["columns"] = [
+    {
+        "field": "id",
+        "wrapText": false,
+        "headerName": "Distribution ID",
+        "sortable": true
+    },
+    {
+        "field": "status",
+        "sortable": true,
+        "editable": true
+    },
+    {
+        "field": "logging",
+        "sortable": true,
+        "editable": true
+    }
+];
+    </script>
+
+<kat-data-table id="complexTable" title-label="Complex table"> </kat-data-table>
+
+<script type="text/javascript">
+  window.addEventListener('load', onInit);
+
+  function onInit() {
+    var table = document.getElementById('complexTable');
+    var rowData = [
+      {
+        id: '123',
+        name: {
+          first: 'John',
+          last: 'Smith',
+        },
+        networth: 1000.0,
+        birthDate: 632361600,
+      },
+      {
+        id: '456',
+        name: {
+          first: 'John',
+          last: 'Hamilton',
+        },
+        networth: 1600000.0,
+        birthDate: 700704000,
+      },
+      {
+        id: '789',
+        name: {
+          first: 'Johnny',
+          last: 'Bravo',
+        },
+        networth: 1234.0,
+        birthDate: 632361600,
+      },
+    ];
+    var columns = [
+      {
+        id: 'name',
+        label: 'Name',
+        sortable: true,
+        formatter: function (rowIndex, rowData) {
+          return {
+            text: rowData.name.first + ' ' + rowData.name.last,
+          };
+        },
+      },
+      {
+        label: '$ Networth',
+        formatter: function (rowIndex, rowData) {
+          return {
+            text: rowData.networth.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+            }),
+            attributes: { class: 'currency' },
+          };
+        },
+      },
+      {
+        id: 'birthDate',
+        label: 'Birth Date',
+        sortable: true,
+        formatter: function (rowIndex, rowData) {
+          var date = new Date(rowData.birthDate * 1000);
+          return {
+            text: date.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            }),
+          };
+        },
+      },
+    ];
+
+    table.rowData = rowData;
+    table.columns = columns;
+    table.config = {
+      enableSelectionColumn: true,
+    };
+  }
+</script>
+
+
+
+    <!-- KatalDatepicker -->
+    <div id="KatalDatepicker-container">
+        <kat-date-picker></kat-date-picker>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalDatepicker-container kat-date-picker');
+        element["locale"] = "en-US";
+element["label"] = "US English";
+element["value"] = "";
+    </script>
+
+
+    <!-- KatalDaterangepicker -->
+    <div id="KatalDaterangepicker-container">
+        <kat-date-range-picker></kat-date-range-picker>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalDaterangepicker-container kat-date-range-picker');
+        element["locale"] = "en-US";
+    </script>
+
+
+    <!-- KatDescriptionList -->
+    <div id="KatDescriptionList-container">
+        <kat-description-list><dt>Default Term 1</dt><dd>Default Description 1</dd><dt>Default Term 2</dt><dd>Default Description 2</dd><dt>Default Term 3</dt><dd>Default Description 3</dd></kat-description-list>
+    </div>
+
+
+    <!-- KatalDivider -->
+    <div id="KatalDivider-container">
+        <kat-divider></kat-divider>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalDivider-container kat-divider');
+        element["variant"] = "athens";
+    </script>
+
+
+    <!-- KatalDropdown -->
+    <div id="KatalDropdown-container">
+        <kat-dropdown></kat-dropdown>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalDropdown-container kat-dropdown');
+        element["label"] = "Basic Dropdown";
+element["value"] = "testValue2";
+element["options"] = [
+    {
+        "name": "Value1",
+        "value": "testValue",
+        "icon": "optional-icon-name"
+    },
+    {
+        "name": "Value2",
+        "value": "testValue2",
+        "icon": "optional-icon-name-2"
+    },
+    {
+        "name": "disabledValue",
+        "value": "disabledValue",
+        "icon": "optional-icon-name",
+        "disabled": true
+    }
+];
+    </script>
+
+
+    <!-- KatalDropdownbutton -->
+    <div id="KatalDropdownbutton-container">
+        <kat-dropdown-button></kat-dropdown-button>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalDropdownbutton-container kat-dropdown-button');
+        element["variant"] = "primary";
+element["size"] = "base";
+element["disabled"] = false;
+element["responsive"] = false;
+element["options"] = [
+    {
+        "label": "Button text",
+        "action": "action1"
+    },
+    {
+        "label": "Option 1",
+        "action": "action2"
+    },
+    {
+        "label": "Option 2",
+        "action": "action3"
+    }
+];
+    </script>
+
+
+    <!-- KatalExpander -->
+    <div id="KatalExpander-container">
+        <kat-expander><div>My Content to Hide</div></kat-expander>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalExpander-container kat-expander');
+        element["label"] = "My Expander";
+    </script>
+
+
+    <!-- KatalFileUpload -->
+    <div id="KatalFileUpload-container">
+        <kat-file-upload></kat-file-upload>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalFileUpload-container kat-file-upload');
+        element["variant"] = "small";
+element["file-view"] = "list";
+    </script>
+
+
+    <!-- KatFilterBar -->
+    <div id="KatFilterBar-container">
+        <kat-filter-bar></kat-filter-bar>
+    </div>
+    <script>
+        var element = document.querySelector('#KatFilterBar-container kat-filter-bar');
+        element["show-action-search"] = true;
+element["show-action-apply"] = true;
+element["show-action-clear"] = true;
+element["show-action-filters"] = true;
+element["show-action-settings"] = true;
+element["show-action-sort"] = true;
+    </script>
+
+
+    <!-- KatalFlag -->
+    <div id="KatalFlag-container">
+        <kat-flag></kat-flag>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalFlag-container kat-flag');
+        element["country"] = "us";
+element["size"] = "small";
+    </script>
+
+
+    <!-- KatGrid -->
+    <div id="KatGrid-container">
+        <kat-grid><kat-grid-item>1</kat-grid-item><kat-grid-item>2</kat-grid-item><kat-grid-item>3<br />3.1<br />3.2<br />3.3</kat-grid-item><kat-grid-item>4</kat-grid-item><kat-grid-item>5</kat-grid-item><kat-grid-item>6</kat-grid-item><kat-grid-item>7</kat-grid-item><kat-grid-item>8</kat-grid-item><kat-grid-item>9</kat-grid-item><kat-grid-item>10<br />10.1</kat-grid-item><kat-grid-item>11</kat-grid-item><kat-grid-item>12</kat-grid-item></kat-grid>
+    </div>
+
+
+    <!-- KatalHmd -->
+    <div id="KatalHmd-container">
+        <kat-hmd></kat-hmd>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalHmd-container kat-hmd');
+        element["visible"] = false;
+element["locale"] = "en-US";
+element["rating"] = "0";
+element["comment"] = "";
+element["error"] = "";
+    </script>
+
+
+    <!-- KatalIcon -->
+    <div id="KatalIcon-container">
+        <kat-icon></kat-icon>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalIcon-container kat-icon');
+        element["name"] = "info";
+element["size"] = "large";
+    </script>
+
+
+    <!-- KatalInput -->
+    <div id="KatalInput-container">
+        <kat-input></kat-input>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalInput-container kat-input');
+        element["value"] = "John Doe";
+element["label"] = "Name";
+element["type"] = "text";
+    </script>
+
+
+    <!-- KatalInputgroup -->
+    <div id="KatalInputgroup-container">
+        <kat-input-group><kat-icon name="euro_symbol"></kat-icon>
+<kat-input placeholder="123.45" type="number" kat-aria-label="Currency selection"></kat-input></kat-input-group>
+    </div>
+
+
+    <!-- KatKpiBar -->
+    <div id="KatKpiBar-container">
+        <kat-kpi-bar><div slot="kpi-bar-utility-actions"><kat-dropdown value="us"><kat-option value="ca">Canada</kat-option><kat-option value="mx">Mexico</kat-option><kat-option value="us">United States</kat-option></kat-dropdown></div><kat-kpi-bar-item label="FBA sales" metric="$1,234.00" trend="increase" trend-polarity="positive" secondary-label="Additional details" show-control-icon="true"><div>Bar Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units ordered-1" metric="782" trend="decrease"><div>Line Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units inbound-1" metric="1,416" trend="increase" trend-polarity="negative" secondary-label="+10% Weekly"><div>Bar Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Unfulfillable inventory-1" metric="-" trend-polarity="neutral" show-control-icon="true"><div>Data missing or unavailable for date range.</div></kat-kpi-bar-item><kat-kpi-bar-item label="Unfulfillable inventory-2" metric="-"><div>Pie Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units ordered-2" metric="782" trend="increase" secondary-label="+20% Weekly" show-control-icon="true"><div>Line Chart</div></kat-kpi-bar-item><kat-kpi-bar-item label="Units inbound-2" metric="1,416" trend="neutral" secondary-label="Total NA Sales" show-control-icon="true"><div>Bar Chart</div></kat-kpi-bar-item></kat-kpi-bar>
+    </div>
+    <script>
+        var element = document.querySelector('#KatKpiBar-container kat-kpi-bar');
+        element["header"] = "Sample KPI Bar";
+element["subheader"] = "Last updated: Today at 11:07AM";
+    </script>
+
+
+    <!-- KatalLabel -->
+    <div id="KatalLabel-container">
+        <kat-label></kat-label>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalLabel-container kat-label');
+        element["text"] = "Password";
+element["variant"] = "";
+element["state"] = "";
+element["emphasis"] = "";
+    </script>
+
+
+    <!-- KatLayout -->
+    <div id="KatLayout-container">
+        <kat-layout><div slot="main">This is the main</div></kat-layout>
+    </div>
+
+
+    <!-- KatalLink -->
+    <div id="KatalLink-container">
+        <kat-link></kat-link>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalLink-container kat-link');
+        element["label"] = "Amazon";
+element["href"] = "https://www.amazon.com";
+element["variant"] = "link";
+    </script>
+
+
+    <!-- KatalModal -->
+    <div id="KatalModal-container">
+        <kat-modal><span slot="title">Modal Title</span><p>Lorem ipsum dolor sit amet, sit nihil utamur ne, alia persequeris sit id, usu ut erant quando. Primis deleniti scribentur sit ex.</p><p>The buttons in this example will not perform any actions. It is up the the application's logic to decide what happens when buttons are added to a Modal</p><div slot="footer" class="kat-group-horizontal"><kat-button variant="secondary" label="Cancel"></kat-button><kat-button label="Submit"></kat-button></div></kat-modal>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalModal-container kat-modal');
+        element["visible"] = false;
+    </script>
+
+
+    <!-- KatNavigation -->
+    <div id="KatNavigation-container">
+        <kat-navigation><span slot="label">Label Slot</span><a href="#">Home</a><a href="#" data-active>About Us</a><a href="#">Events</a><a href="#">About Us</a><a href="#">Media</a><a href="#">About Us</a><a href="#">Contact</a></kat-navigation>
+    </div>
+    <script>
+        var element = document.querySelector('#KatNavigation-container kat-navigation');
+        element["mode"] = "horizontal";
+    </script>
+
+
+    <!-- KatPageHeader -->
+    <div id="KatPageHeader-container">
+        <kat-page-header><kat-page-header-alerts><kat-alert variant="danger" id="alert-0">My Alert 0</kat-alert><kat-alert>My Alert 1</kat-alert></kat-page-header-alerts><kat-page-header-utility-links><kat-link href="#">Link 1</kat-link><kat-link href="#">Link 2</kat-link></kat-page-header-utility-links><kat-page-header-utility-actions><kat-button><kat-icon name="notifications" size="small"></kat-icon></kat-button><kat-button><kat-icon name="settings" size="small"></kat-icon></kat-button></kat-page-header-utility-actions><p>Introductory or explanatory body content. We expect this to be plaintext, but will not actively restrict content.</p><kat-page-header-page-actions><kat-button variant="tertiary">Page Action</kat-button><kat-button variant="secondary">Page Action</kat-button><kat-button variant="primary">Page Action</kat-button></kat-page-header-page-actions></kat-page-header>
+    </div>
+    <script>
+        var element = document.querySelector('#KatPageHeader-container kat-page-header');
+        element["header"] = "My Page";
+element["subheader"] = "This is my custom page.  It allows you to manage things.";
+    </script>
+
+
+    <!-- KatalPagination -->
+    <div id="KatalPagination-container">
+        <kat-pagination></kat-pagination>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalPagination-container kat-pagination');
+        element["total-items"] = "1000";
+element["items-per-page"] = "10";
+element["page"] = "4";
+    </script>
+
+
+    <!-- KatalPanelWrapper -->
+    <div id="KatalPanelWrapper-container">
+        <kat-panel-wrapper> <kat-button id='toggle-panel'>Toggle Panel</kat-button> <kat-panel slot="panel" header="Panel header"> <p>Main body content. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed doeiusmod tempor incididunt ut labore et dolore magna aliqua.</p> </kat-panel> </kat-panel-wrapper>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalPanelWrapper-container kat-panel-wrapper');
+        element["script"] = "document.querySelector('#toggle-panel').addEventListener('click', () => { const panel = document.querySelector('kat-panel'); if (panel.visible) { panel.close(); } else { panel.open(); } })";
+    </script>
+
+
+    <!-- KatalPopover -->
+    <div id="KatalPopover-container">
+        <kat-popover> <kat-button slot="trigger" variant="primary">Click me!</kat-button> This is an example popover triggered inline. </kat-popover>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalPopover-container kat-popover');
+        element["kat-aria-behavior"] = "tooltip";
+element["position"] = "bottom";
+element["trigger-type"] = "click";
+    </script>
+
+
+    <!-- KatalPredictiveinput -->
+    <div id="KatalPredictiveinput-container">
+        <kat-predictive-input></kat-predictive-input>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalPredictiveinput-container kat-predictive-input');
+        element["value"] = "Test";
+element["label"] = "Predictive Input";
+element["options"] = [
+    "Test",
+    "Test Name",
+    "Katal",
+    "CXD",
+    "Flo"
+];
+    </script>
+
+
+    <!-- KatalProgress -->
+    <div id="KatalProgress-container">
+        <kat-progress></kat-progress>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalProgress-container kat-progress');
+        element["value"] = 50;
+element["size"] = "small";
+    </script>
+
+
+    <!-- KatalProgressbar -->
+    <div id="KatalProgressbar-container">
+        <kat-progressbar></kat-progressbar>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalProgressbar-container kat-progressbar');
+        element["value"] = 50;
+element["variant"] = "primary";
+    </script>
+
+
+    <!-- KatRegionSelector -->
+    <div id="KatRegionSelector-container">
+        <kat-region-selector></kat-region-selector>
+    </div>
+    <script>
+        var element = document.querySelector('#KatRegionSelector-container kat-region-selector');
+        element["value"] = "US";
+    </script>
+
+
+    <!-- KatSectionHeader -->
+    <div id="KatSectionHeader-container">
+        <kat-section-header><p>Section Content</p></kat-section-header>
+    </div>
+    <script>
+        var element = document.querySelector('#KatSectionHeader-container kat-section-header');
+        element["header"] = "Section Header";
+element["status"] = "Status";
+element["action-label"] = "Action";
+element["action-icon"] = "info";
+element["expandable"] = true;
+    </script>
+
+
+    <!-- KatSectionHeaderGroup -->
+    <div id="KatSectionHeaderGroup-container">
+        <kat-section-header-group><kat-section-header header="Section A"><p>Content A</p></kat-section-header><kat-section-header header="Section B"><p>Content B</p></kat-section-header><kat-section-header header="Section C"><p>Content C</p></kat-section-header><kat-section-header header="Section D"><p>Content D</p></kat-section-header><kat-section-header header="Section E"><p>Content E</p></kat-section-header><kat-section-header header="Section F"><p>Content F</p></kat-section-header><kat-section-header header="Section G"><p>Content G</p></kat-section-header><kat-section-header header="Section H"><p>Content H</p></kat-section-header></kat-section-header-group>
+    </div>
+
+
+    <!-- KatSelectionCard -->
+    <div id="KatSelectionCard-container">
+        <kat-selection-card></kat-selection-card>
+    </div>
+    <script>
+        var element = document.querySelector('#KatSelectionCard-container kat-selection-card');
+        element["multiple"] = "true";
+element["header"] = "Selection Card";
+element["subheader"] = "Select a Kat";
+element["body"] = "Selecting a kat informs us which kind of kat you like.";
+element["footer"] = "Please select a kat. We would really like that.";
+element["value"] = "kat";
+element["imageSrc"] = "https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg";
+    </script>
+
+
+    <!-- KatSelectionCardGroup -->
+    <div id="KatSelectionCardGroup-container">
+        <kat-selection-card-group></kat-selection-card-group>
+    </div>
+    <script>
+        var element = document.querySelector('#KatSelectionCardGroup-container kat-selection-card-group');
+        element["multiple"] = "true";
+element["options"] = [
+    {
+        "header": "Please select this kat",
+        "subheader": "This is a very good kat.",
+        "body": "His name is Felix and he likes belly rubs",
+        "footer": "He would be really disappointed if you didn't select him.",
+        "value": "felix",
+        "imageSrc": "https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+    },
+    {
+        "header": "Don't select this kat",
+        "subheader": "This is not a good kat.",
+        "body": "His name is Kyle and he scratches",
+        "footer": "He would still be disappointed if you didn't select him though.",
+        "value": "kyle",
+        "imageSrc": "https://m.media-amazon.com/images/G/01/katal/internal/example_cat1._CB467620335_.png",
+        "disabled": "true"
+    }
+];
+    </script>
+
+
+    <!-- KatalSpinner -->
+    <div id="KatalSpinner-container">
+        <kat-spinner></kat-spinner>
+    </div>
+
+
+    <!-- KatStarRating -->
+    <div id="KatStarRating-container">
+        <kat-star-rating></kat-star-rating>
+    </div>
+    <script>
+        var element = document.querySelector('#KatStarRating-container kat-star-rating');
+        element["value"] = "4.5";
+element["review"] = "236";
+    </script>
+
+
+    <!-- KatalStatusindicator -->
+    <div id="KatalStatusindicator-container">
+        <kat-statusindicator></kat-statusindicator>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalStatusindicator-container kat-statusindicator');
+        element["variant"] = "success";
+element["label"] = "Success";
+    </script>
+
+
+    <!-- KatalStatustracker -->
+    <div id="KatalStatustracker-container">
+        <kat-statustracker></kat-statustracker>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalStatustracker-container kat-statustracker');
+        element["steps"] = [
+    "complete",
+    "complete",
+    "error",
+    "complete",
+    "todo"
+];
+    </script>
+
+
+    <!-- KatSummary -->
+    <div id="KatSummary-container">
+        <kat-summary><div slot="actions"><kat-button>Action</kat-button></div></kat-summary>
+    </div>
+    <script>
+        var element = document.querySelector('#KatSummary-container kat-summary');
+        element["header"] = "Example Header";
+element["subheader"] = "Example Subheader";
+    </script>
+
+<kat-table
+  title-label="My Table"
+  class="has-title"
+  summary="Descriptive summary of table structure"
+>
+  <kat-table-head>
+    <kat-table-row>
+      <kat-table-cell>header1</kat-table-cell>
+      <kat-table-cell>header2</kat-table-cell>
+      <kat-table-cell>header3</kat-table-cell>
+    </kat-table-row>
+  </kat-table-head>
+  <kat-table-body>
+    <kat-table-row>
+      <kat-table-cell>test1</kat-table-cell>
+      <kat-table-cell>value1</kat-table-cell>
+      <kat-table-cell>label1</kat-table-cell>
+    </kat-table-row>
+    <kat-table-row>
+      <kat-table-cell>test2</kat-table-cell>
+      <kat-table-cell>value2</kat-table-cell>
+      <kat-table-cell>label2</kat-table-cell>
+    </kat-table-row>
+    <kat-table-row>
+      <kat-table-cell>test3</kat-table-cell>
+      <kat-table-cell>value3</kat-table-cell>
+      <kat-table-cell>label3</kat-table-cell>
+    </kat-table-row>
+  </kat-table-body>
+  <kat-table-footer></kat-table-footer>
+</kat-table>
+
+
+
+    <!-- KatalTabs -->
+    <div id="KatalTabs-container">
+        <kat-tabs><kat-tab status="NEW" tab-id="1" label="tab1">tab 1 content</kat-tab><kat-tab tab-id="2" label="tab2">tab 2 content</kat-tab></kat-tabs>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalTabs-container kat-tabs');
+        element["selected"] = "2";
+    </script>
+
+
+    <!-- KatTag -->
+    <div id="KatTag-container">
+        <kat-tag></kat-tag>
+    </div>
+    <script>
+        var element = document.querySelector('#KatTag-container kat-tag');
+        element["label"] = "Clickable";
+element["type"] = "clickable";
+    </script>
+
+
+    <!-- KatalTextarea -->
+    <div id="KatalTextarea-container">
+        <kat-textarea></kat-textarea>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalTextarea-container kat-textarea');
+        element["value"] = "";
+element["placeholder"] = "";
+element["disabled"] = "";
+element["label"] = "";
+element["constraint-label"] = "";
+element["constraint-emphasis"] = "";
+element["state"] = "";
+element["state-emphasis"] = "";
+element["state-label"] = "";
+    </script>
+
+<kat-thumbnail
+  src="https://m.media-amazon.com/images/G/01/books/1844259900.01-1883284561.LZZZZZZZ._CB356064235_.jpg"
+  alt-text="You drive a fast car"
+></kat-thumbnail>
+
+
+
+    <!-- KatToastGroup -->
+    <div id="KatToastGroup-container">
+        <kat-toast-group></kat-toast-group>
+    </div>
+    <script>
+        var element = document.querySelector('#KatToastGroup-container kat-toast-group');
+        element["script"] = "setTimeout((()=>{const t=document.querySelector(\".playground-preview-component\");let demo;if (t.querySelector('.demo')) {demo = t.querySelector('.demo')} else {console.log('did not find demo');demo = document.createElement('div');demo.classList.add('demo');t.appendChild(demo);};demo?(demo.innerHTML=\"<kat-toast-group></kat-toast-group><kat-button id='api-show' style='margin-right: 10px'>Toast</kat-button><kat-button id='api-show-persist'>Persistent Toast</kat-button><style>.demo-buttons{display:flex;flex-direction:column;overflow:hidden}.demo-buttons button{white-space:nowrap}html{height:100%}.katal{display:flex;height:calc(100% - 32px);flex-direction:column-reverse}.dock{position:absolute;right:0;display:flex;flex-direction:column}</style>\",setTimeout((()=>{let t=[\"success\",\"warning\",\"info\",\"danger\"],e=0;const o=document.querySelector(\"kat-toast-group\"),i=document.querySelector(\"#api-show-persist\"),n=document.querySelector(\"#api-show\");o&&i&&n?(n.addEventListener(\"click\",(()=>{e++,o.openToast({description:\" Lorem ipsum dolor sit amet, consectetur adipiscing elit \",actionText:\"Click Here\",variant:t[e%4],persistent:!1,id:e,guid:\"api-test\"+e})})),i.addEventListener(\"click\",(()=>{e++,o.openToast({description:\" Lorem ipsum dolor sit amet, consectetur adipiscing elit \",actionText:\"Click Here\",variant:t[e%4],id:e,persistent:!0,guid:\"api-test\"+e})}))):console.warn(\"missing something: \",o,i,n)}),1500)):console.warn(\"no playground\")}),1500);";
+    </script>
+
+
+    <!-- KatalToggle -->
+    <div id="KatalToggle-container">
+        <kat-toggle><kat-statusindicator slot="checked" variant="success" label="nice"></kat-statusindicator><kat-statusindicator slot="unchecked" variant="error" label="no go"></kat-statusindicator></kat-toggle>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalToggle-container kat-toggle');
+        element["checked"] = true;
+    </script>
+
+
+    <!-- KatalTooltip -->
+    <div id="KatalTooltip-container">
+        <kat-tooltip></kat-tooltip>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalTooltip-container kat-tooltip');
+        element["label"] = "This is more information on the left";
+element["trigger-text"] = "More Info";
+element["position"] = "left";
+element["trigger-icon"] = "";
+    </script>
+
+
+    <!-- KatalWorkflowtracker -->
+    <div id="KatalWorkflowtracker-container">
+        <kat-workflowtracker></kat-workflowtracker>
+    </div>
+    <script>
+        var element = document.querySelector('#KatalWorkflowtracker-container kat-workflowtracker');
+        element["mode"] = "linear";
+element["steps"] = [
+    {
+        "state": "complete",
+        "label": "First Step"
+    },
+    {
+        "state": "complete",
+        "label": "Second Step"
+    },
+    {
+        "state": "in-progress",
+        "label": "Third Step"
+    },
+    {
+        "state": "todo",
+        "label": "Fourth Step"
+    }
+];
+    </script>
+        </body>
+    </html>

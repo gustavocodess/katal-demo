@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div class="kat-row">
+      <section class="kat-col-md-3">
+        <kat-selection-card
+          id="radio1"
+          header="JSON Single Select Card"
+          subheader="subtitle"
+          body="body"
+          footer="footer"
+          image-src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+          image-alt="kitty kat"
+          ><img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/carousel-e2e-example-1._CB1198675309_.svg"
+        /></kat-selection-card>
+        <kat-selection-card>
+          <span>Slotted Single Select Card</span>
+          <span slot="subheader">subtitle</span>
+          <span slot="body">body</span>
+          <span slot="footer">footer</span>
+          <img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+            alt="kitty kat"
+          />
+        </kat-selection-card>
+        <kat-selection-card
+          header="JSON Multi Select Card"
+          subheader="subtitle"
+          body="body"
+          footer="footer"
+          image-src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+          image-alt="kitty kat"
+          multiple
+        ></kat-selection-card>
+        <kat-selection-card multiple>
+          <span>Slotted Multi Select Card</span>
+          <span slot="subheader">subtitle</span>
+          <span slot="body">body</span>
+          <span slot="footer">footer</span>
+          <img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+            alt="kitty kat"
+          />
+        </kat-selection-card>
+      </section>
+      <section class="kat-col-md-3">
+        <kat-selection-card id="no-image" multiple>
+          <span>No Image Selection Card</span>
+          <span slot="subheader">Subtitle</span>
+          <div slot="body">Body Text</div>
+          <div slot="footer">Footer</div>
+        </kat-selection-card>
+        <kat-selection-card id="no-header">
+          <img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+          />
+          <span slot="subheader">No header (not advised)</span>
+          <div slot="body">Body Text</div>
+          <div slot="footer">Footer</div>
+        </kat-selection-card>
+        <kat-selection-card header="Check Selection Card" id="no-body" multiple>
+          <img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+          />
+          <span slot="subheader">Subtitle</span>
+          <div>No body</div>
+          <div slot="footer">Footer</div>
+        </kat-selection-card>
+        <kat-selection-card id="no-footer" multiple>
+          <img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+          />
+          <div>No footer</div>
+          <div slot="subheader">Subheader</div>
+          <div slot="body">Body</div>
+        </kat-selection-card>
+      </section>
+      <section class="kat-col-md-3">
+        <kat-selection-card id="disabled-multiple" multiple disabled>
+          <img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+          />
+          <span slot="subheader">Subtitle</span>
+          <div>Disabled Multi</div>
+          <span slot="body">Body text</span>
+          <div slot="footer">Footer</div>
+        </kat-selection-card>
+        <kat-selection-card id="disabled-single" disabled>
+          <img
+            slot="image"
+            src="https://m.media-amazon.com/images/G/01/katal/internal/SquareCat1.jpg"
+          />
+          <span slot="subheader">Subtitle</span>
+          <div>Disabled single</div>
+          <span slot="body">Body text</span>
+          <div slot="footer">Footer</div>
+        </kat-selection-card>
+      </section>
+    </div>
+  </div></body>
+    </html>

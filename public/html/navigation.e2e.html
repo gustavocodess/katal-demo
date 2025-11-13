@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background: hotpink;
+      }
+
+      .super-header {
+        color: white;
+        background: #0e5061;
+        display: flex;
+        align-items: center;
+        height: 50px;
+        padding: 8px;
+      }
+    </style>
+    <div class="super-header">Imagine this is the Seller Central top nav.</div>
+
+    <kat-navigation mode="responsive" id="responsive-navigation">
+      <span slot="label">Inventory</span>
+      <a href="#">All Inventory</a>
+      <a href="#">FBA Inventory</a>
+      <a href="#" data-active>Merchant Fulfilled</a>
+      <a href="#">Inventory Dashboard</a>
+      <kat-navigation-section>
+        <span slot="label">Merchant Fulfilled</span>
+        <a href="#">Child 1</a>
+        <a href="#">Child 2</a>
+      </kat-navigation-section>
+      <a href="#">Inventory Dashboard3</a>
+      <a href="#">Inventory Dashboard4</a>
+      <a href="#">Inventory Dashboard5</a>
+      <a href="#">Inventory Dashboard6</a>
+      <a href="#">Inventory Dashboard7</a>
+      <a href="#">Inventory Dashboard8</a>
+      <a href="#">Inventory Dashboard9</a>
+      <a href="#">Inventory Dashboard10</a>
+      <a href="#">
+        Listing Quality Dashboard
+        <kat-badge type="info">New</kat-badge>
+      </a>
+    </kat-navigation>
+
+    <input placeholder="For focus testing" />
+
+    <br />
+    <br />
+    <br />
+    <br />
+
+    <kat-navigation mode="horizontal" id="horizontal-navigation">
+      <span slot="label">Inventory</span>
+      <a id="horizontal-all-inventory" href="#">All Inventory</a>
+      <a tabindex="0" href="#">FBA Inventory</a>
+      <kat-navigation-section>
+        <span slot="label">Merchant Fulfilled</span>
+        <a href="#">Merchant Dashboard</a>
+        <a href="#">Inventory Dashboard</a>
+      </kat-navigation-section>
+      <a tabindex="0" href="#" id="hover-test">Inventory Dashboard</a>
+      <a href="#">Inventory Dashboard2</a>
+      <a href="#">Inventory Dashboard3</a>
+      <a href="#">Inventory Dashboard4</a>
+      <a href="#">Inventory Dashboard5</a>
+      <a href="#">Inventory Dashboard6</a>
+      <a href="#">Inventory Dashboard7</a>
+      <a href="#">Inventory Dashboard8</a>
+      <a href="#">Inventory Dashboard9</a>
+      <a href="#">Inventory Dashboard10</a>
+      <kat-navigation-section>
+        <span slot="label">Inventory Dashboard11</span>
+        <a href="#">Child 3</a>
+        <a href="#">Child 4</a>
+      </kat-navigation-section>
+      <a href="#"
+        >Listing Quality Dashboard <kat-badge type="info">New</kat-badge></a
+      >
+    </kat-navigation>
+
+    <br />
+    <br />
+    <br />
+    <br />
+
+    <kat-navigation mode="vertical" id="vertical-navigation">
+      <span slot="label">Inventory</span>
+      <a href="#">All Inventory</a>
+      <a href="#" data-active>FBA Inventory</a>
+      <kat-navigation-section>
+        <span slot="label">Merchant</span>
+        <a href="#">Merchant Fulfilled</a>
+        <a href="#">Inventory Dashboard</a>
+      </kat-navigation-section>
+      <a href="#">Inventory Dashboard2</a>
+      <a href="#">Inventory Dashboard3</a>
+      <a href="#">Inventory Dashboard4</a>
+      <a href="#">Inventory Dashboard5</a>
+      <a href="#">Inventory Dashboard6</a>
+      <a href="#">Inventory Dashboard7</a>
+      <a href="#">Inventory Dashboard8</a>
+      <a href="#">Inventory Dashboard9</a>
+      <a href="#">Inventory Dashboard10</a>
+      <a href="#">Inventory Dashboard11</a>
+      <a href="#">
+        Listing Quality Dashboard
+        <kat-badge type="info">New</kat-badge>
+      </a>
+    </kat-navigation>
+
+    <br />
+    <br />
+    <br />
+    <br />
+
+    <div style="display: flex; gap: 4px">
+      <button id="add-active-attribute">Add attribute "data-active"</button>
+      <button id="remove-active-attribute">
+        Remove attribute "data-active"
+      </button>
+      <button id="remove-child-element">Remove child element</button>
+      <button id="add-child-element">Add child element</button>
+      <button id="switch-mode">Switch mode</button>
+      <button id="toggle-section">Toggle section</button>
+    </div>
+
+    <script>
+      document
+        .querySelector('button#add-active-attribute')
+        .addEventListener('click', function () {
+          var horizontalLink = document.getElementById(
+            'horizontal-all-inventory'
+          );
+          horizontalLink.setAttribute('data-active', '');
+        });
+
+      document
+        .querySelector('button#remove-active-attribute')
+        .addEventListener('click', function () {
+          var horizontalLink = document.getElementById(
+            'horizontal-all-inventory'
+          );
+          horizontalLink.removeAttribute('data-active');
+        });
+
+      document
+        .querySelector('button#remove-child-element')
+        .addEventListener('click', function () {
+          var horizontalNavigation = document.getElementById(
+            'horizontal-navigation'
+          );
+          var link = horizontalNavigation.querySelector('a');
+
+          if (link) {
+            link.remove();
+          }
+        });
+
+      document
+        .querySelector('button#switch-mode')
+        .addEventListener('click', function () {
+          var verticalNavigation = document.getElementById(
+            'vertical-navigation'
+          );
+          verticalNavigation.setAttribute('mode', 'horizontal');
+        });
+
+      document
+        .querySelector('button#toggle-section')
+        .addEventListener('click', function () {
+          var horizontalNavigation = document.getElementById(
+            'horizontal-navigation'
+          );
+          var section = horizontalNavigation.querySelector(
+            'kat-navigation-section'
+          );
+          var sectionIsOpen = section.hasAttribute('open');
+          section.toggleAttribute('open', !sectionIsOpen);
+        });
+    </script>
+  </div></body>
+    </html>

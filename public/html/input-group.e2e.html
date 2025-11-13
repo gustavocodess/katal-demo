@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <h3>Dropdown</h3>
+      <kat-input-group>
+        <span>First</span>
+        <kat-dropdown label="foo">
+          <kat-option value="foo">Bar</kat-option>
+        </kat-dropdown>
+      </kat-input-group>
+
+      <h3>Small Dropdown</h3>
+      <kat-input-group size="small">
+        <kat-icon name="search"></kat-icon>
+        <kat-dropdown label="foo">
+          <kat-option value="foo">Bar</kat-option>
+        </kat-dropdown>
+      </kat-input-group>
+
+      <h3>Predictive Input</h3>
+      <kat-input-group>
+        <kat-icon name="search"></kat-icon>
+        <kat-predictive-input
+          id="predictive-input-integration-test"
+          placeholder="predictive input"
+          options='["testName","testName2","testValue3","testValue4","testValue5","car","truck","tom","paul","justin"]'
+        >
+        </kat-predictive-input>
+      </kat-input-group>
+
+      <h3>Input with icon</h3>
+      <kat-input-group>
+        <kat-input placeholder="Amazon Echo" type="text"></kat-input>
+        <kat-icon name="search"></kat-icon>
+      </kat-input-group>
+
+      <h3>Small input with icon</h3>
+      <kat-input-group size="small">
+        <kat-input placeholder="Amazon Echo" type="text"></kat-input>
+        <kat-icon name="search"></kat-icon>
+      </kat-input-group>
+
+      <h3>Small Input with Span</h3>
+      <kat-input-group size="small">
+        <span>USD$</span>
+        <kat-input placeholder="Example 249.99"></kat-input>
+      </kat-input-group>
+
+      <h3>Small Predictive Input with Span</h3>
+      <kat-input-group size="small">
+        <span>USD$</span>
+        <kat-predictive-input
+          placeholder="Example 249.99"
+        ></kat-predictive-input>
+      </kat-input-group>
+
+      <h3>Input type="number"</h3>
+      <kat-input-group>
+        <kat-icon name="euro_symbol"></kat-icon>
+        <kat-input placeholder="123.45" type="number"></kat-input>
+      </kat-input-group>
+
+      <h3>Group with spans, input, and icon</h3>
+      <kat-input-group id="complexInputGroup">
+        <span><kat-flag country="us"></kat-flag></span>
+        <span id="inputGroupCountryCodeSpan">+1</span>
+        <kat-input
+          id="inputGroupTelephoneInput"
+          placeholder="2223334444"
+          type="tel"
+        ></kat-input>
+        <kat-icon id="inputGroupPhoneIcon" name="phone"></kat-icon>
+      </kat-input-group>
+
+      <h3>Dropdown</h3>
+      <kat-input-group>
+        <!-- Never forget -->
+        <kat-input placeholder="mrtibbs" type="email"></kat-input>
+        <kat-icon name="search"></kat-icon>
+      </kat-input-group>
+
+      <h3>Span with variable length text</h3>
+      <kat-input-group>
+        <kat-icon class="text-storm" name="mail"></kat-icon>
+        <kat-input placeholder="mrtibbs" type="email"></kat-input>
+        <span>@amazon.com</span>
+      </kat-input-group>
+
+      <h3>Input type="password"</h3>
+      <kat-input-group>
+        <kat-icon name="lock"></kat-icon>
+        <kat-input type="password"></kat-input>
+      </kat-input-group>
+
+      <h3>Input with state labels</h3>
+      <kat-input-group id="bug_SPCOMPONENTS68">
+        <kat-icon name="euro_symbol"></kat-icon>
+        <kat-input
+          placeholder="123.45"
+          type="number"
+          state="error"
+          state-emphasis="Error:"
+          state-label="state label"
+        >
+        </kat-input>
+      </kat-input-group>
+
+      <h3>Input with constraint labels</h3>
+      <kat-input-group id="bug_SPCOMPONENTS68_constraint">
+        <kat-icon name="euro_symbol"></kat-icon>
+        <kat-input
+          placeholder="123.45"
+          type="number"
+          constraint-emphasis="constraint"
+          constraint-label="constraint label"
+        >
+        </kat-input>
+      </kat-input-group>
+
+      <h3>Input with label hidden</h3>
+      <kat-input-group id="bug_KAT2026-input">
+        <kat-icon name="euro_symbol"></kat-icon>
+        <kat-input
+          placeholder="123.45"
+          type="number"
+          label="You should not see this"
+        ></kat-input>
+      </kat-input-group>
+
+      <h3>Dropdown with label hidden</h3>
+      <kat-input-group id="bug_KAT2026-drop">
+        <kat-icon name="euro_symbol"></kat-icon>
+        <kat-dropdown label="You should not see this" placeholder="Foo bar">
+          <kat-option value="foo">Bar</kat-option>
+        </kat-dropdown>
+      </kat-input-group>
+
+      <h3>Predictive Input with label hidden</h3>
+      <kat-input-group id="bug_KAT2026i-pi">
+        <kat-icon name="euro_symbol"></kat-icon>
+        <kat-predictive-input
+          label="You should not see this"
+          placeholder="Foo bar"
+        >
+        </kat-predictive-input>
+      </kat-input-group>
+
+      <h3>Programmatically created input group</h3>
+      <div id="constructedInputGroup"></div>
+    </div>
+
+    <script>
+      var inputGroup = document.createElement('kat-input-group');
+      document.querySelector('#constructedInputGroup').appendChild(inputGroup);
+
+      var inputGroupInnerInput = document.createElement('kat-input');
+      inputGroupInnerInput.placeholder = '123.45';
+      var inputGroupInnerIcon = document.createElement('kat-icon');
+      inputGroupInnerIcon.name = 'attach_money';
+      inputGroupInnerIcon.size = 'small';
+
+      inputGroup.appendChild(inputGroupInnerIcon);
+      inputGroup.appendChild(inputGroupInnerInput);
+    </script>
+  </div></body>
+    </html>

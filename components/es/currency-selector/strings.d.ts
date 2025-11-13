@@ -1,0 +1,5 @@
+declare const _default: (stringId: "currency-selector-AED" | "currency-selector-AUD" | "currency-selector-BGN" | "currency-selector-BRL" | "currency-selector-CAD" | "currency-selector-CHF" | "currency-selector-CLP" | "currency-selector-CNY" | "currency-selector-COP" | "currency-selector-DKK" | "currency-selector-EGP" | "currency-selector-EUR" | "currency-selector-GBP" | "currency-selector-HKD" | "currency-selector-ILS" | "currency-selector-INR" | "currency-selector-JPY" | "currency-selector-KRW" | "currency-selector-MXN" | "currency-selector-MYR" | "currency-selector-NGN" | "currency-selector-NZD" | "currency-selector-PKR" | "currency-selector-PLN" | "currency-selector-RON" | "currency-selector-SAR" | "currency-selector-SEK" | "currency-selector-SGD" | "currency-selector-THB" | "currency-selector-TRY" | "currency-selector-TWD" | "currency-selector-UAH" | "currency-selector-USD" | "currency-selector-VND" | "currency-selector-ZAR", options?: Record<string, string>, locale?: string, pluralOptions?: {
+    quantity: "one" | "few" | "many" | "other";
+    replacers: [string, string][];
+}) => any;
+export default _default;

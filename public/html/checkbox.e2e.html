@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <div>
+        <kat-checkbox
+          id="checkbox-integration-test"
+          name="checkbox-integration-test"
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox checked></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="slotted"
+          checked
+          label="foobar"
+          constraint-label="constraint"
+        >
+          <span id="slotted-label">Im a checkbox</span>
+        </kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="checkbox-with-label"
+          checked
+          label="Label for Checkbox"
+          constraint-label="Constraint text here"
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="disabled"
+          label="Im disabled but dont have a checkbox"
+          disabled
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          checked
+          label="Im disabled but have a checkbox"
+          disabled
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          label="Im disabled and indeterminate"
+          disabled
+          indeterminate
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox id="upgradeCheckbox"></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="indeterminateCheckbox"
+          label="indeterminate checkbox"
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="indeterminateCheckbox2"
+          name="indeterminateCheckbox2"
+          label="another indeterminate checkbox for form input"
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="testCheckBoxOverFlow"
+          checked
+          label="Label for Checkbox"
+          constraint-label="Constraint text here"
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="testAriaLabel"
+          checked
+          kat-aria-label="Hidden label"
+        ></kat-checkbox>
+      </div>
+
+      <div>
+        <kat-checkbox
+          id="checkbox-with-everything"
+          name="my-checkbox"
+          value="custom-value"
+          checked
+          label="I should appear enabled"
+        ></kat-checkbox>
+      </div>
+
+      <form action="#" id="kat-checkbox-form">
+        <kat-checkbox checked name="field" value="myvalue"></kat-checkbox>
+        <input type="submit" value="Submit" />
+      </form>
+    </div>
+
+    <script>
+      var element = document.querySelector('#upgradeCheckbox');
+
+      element.checked = 'true';
+      element.label = 'testLabel';
+      element.disabled = true;
+      element.constraintLabel = 'constraintLabel';
+
+      document.getElementById('indeterminateCheckbox').indeterminate = true;
+      document.getElementById('indeterminateCheckbox2').indeterminate = true;
+    </script>
+  </div></body>
+    </html>

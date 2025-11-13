@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <section>
+      <kat-changeover-anchor
+        id="kat-changeover-standard"
+        align-x="left"
+        align-y="center"
+      >
+        <div class="my-container">
+          <kat-button
+            id="kat-changeover-standard-trigger"
+            variant="primary"
+            label="Trigger"
+          ></kat-button>
+          <br />
+          <kat-button variant="secondary" label="Just whatever"></kat-button>
+        </div>
+      </kat-changeover-anchor>
+
+      <script>
+        var standard = document.getElementById('kat-changeover-standard');
+        var trigger = document.getElementById(
+          'kat-changeover-standard-trigger'
+        );
+        trigger.addEventListener('click', function (evt) {
+          standard.show({
+            sticky: false,
+            dismissDelay: 6000,
+            icon: 'success',
+            label:
+              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad ',
+          });
+        });
+      </script>
+    </section>
+
+    <section>
+      <kat-changeover-anchor
+        id="kat-changeover-close"
+        align-x="center"
+        align-y="center"
+      >
+        <div class="my-container">
+          <kat-button
+            id="kat-changeover-close-trigger"
+            variant="primary"
+            label="Trigger"
+          ></kat-button>
+          <br />
+          <kat-button
+            id="kat-changeover-close-hide-trigger"
+            variant="secondary"
+            label="Just whatever"
+          ></kat-button>
+        </div>
+      </kat-changeover-anchor>
+
+      <script>
+        var close = document.getElementById('kat-changeover-close');
+        var trigger = document.getElementById('kat-changeover-close-trigger');
+        trigger.addEventListener('click', function (evt) {
+          close.show({
+            sticky: true,
+            icon: 'success',
+            dismissable: true,
+            label: 'It worked!',
+          });
+        });
+
+        var hideTrigger = document.getElementById(
+          'kat-changeover-close-hide-trigger'
+        );
+        hideTrigger.addEventListener('click', function (evt) {
+          close.hide();
+        });
+      </script>
+    </section>
+
+    <section>
+      <kat-changeover-anchor
+        id="kat-changeover-close-action"
+        align-x="center"
+        align-y="center"
+      >
+        <kat-link slot="cta">Click me</kat-link>
+        <div class="my-container">
+          <kat-button
+            id="kat-changeover-close-action-trigger"
+            variant="primary"
+            label="Trigger"
+          ></kat-button>
+          <br />
+          <kat-button
+            id="kat-changeover-close-action-hide-trigger"
+            variant="secondary"
+            label="Just whatever"
+          ></kat-button>
+        </div>
+      </kat-changeover-anchor>
+
+      <script>
+        var closeAction = document.getElementById(
+          'kat-changeover-close-action'
+        );
+        var trigger = document.getElementById(
+          'kat-changeover-close-action-trigger'
+        );
+        trigger.addEventListener('click', function (evt) {
+          closeAction.show({
+            sticky: true,
+            icon: 'success',
+            dismissable: true,
+            label: 'It worked!',
+          });
+        });
+
+        var hideTrigger = document.getElementById(
+          'kat-changeover-close-action-hide-trigger'
+        );
+        hideTrigger.addEventListener('click', function (evt) {
+          closeAction.hide();
+        });
+      </script>
+    </section>
+
+    <section>
+      <kat-changeover-anchor
+        id="kat-changeover-action"
+        align-x="left"
+        align-y="center"
+      >
+        <kat-link slot="cta">Click me</kat-link>
+        <div class="my-container">
+          <kat-button
+            id="kat-changeover-action-trigger"
+            variant="primary"
+            label="Trigger"
+          ></kat-button>
+          <br />
+          <kat-button variant="secondary" label="Just whatever"></kat-button>
+        </div>
+      </kat-changeover-anchor>
+
+      <script>
+        var action = document.getElementById('kat-changeover-action');
+        var trigger = document.getElementById('kat-changeover-action-trigger');
+        trigger.addEventListener('click', function (evt) {
+          action.show({
+            sticky: false,
+            dismissDelay: 6000,
+            icon: 'success',
+            label: 'Action is working!',
+          });
+        });
+      </script>
+    </section>
+  </div></body>
+    </html>

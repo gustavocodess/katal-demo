@@ -1,0 +1,1 @@
+{"version":3,"file":"components/tooltip/index.js","names":[],"sources":["components/tooltip/index.ts"],"sourcesContent":["import '../icon';\nimport '../label';\nimport './tooltip.scss';\n\nexport * from './tooltip';\n"],"mappings":"AAAA,OAAO,SAAS;AAChB,OAAO,UAAU;AAGjB,cAAc,WAAW"}

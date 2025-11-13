@@ -1,0 +1,1 @@
+{"version":3,"file":"components/flag/index.js","names":[],"sources":["components/flag/index.ts"],"sourcesContent":["import '../icon';\n\nexport * from './flag';\n"],"mappings":"AAAA,OAAO,SAAS;AAEhB,cAAc,QAAQ"}

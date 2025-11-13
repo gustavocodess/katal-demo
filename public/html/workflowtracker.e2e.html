@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <h2>Single-item workflow</h2>
+      <kat-workflowtracker
+        id="test-kwt-single"
+        steps='[{ "state":"complete", "label":"First Step", "secondaryLabel": "Secondary" }]'
+      >
+      </kat-workflowtracker>
+    </div>
+    <div>
+      <h2>Multi-item workflow</h2>
+      <kat-workflowtracker
+        id="test-kwt-multi"
+        steps='[{ "state":"complete", "label":"First Step Such and Such", "secondaryLabel": "More information" },{ "state":"error", "label":"Second Step", "secondaryLabel": "Uh oh, something went wrong" },{ "state":"in-progress", "label":"Third Step" },{ "state":"todo", "label":"Finalize" }]'
+      >
+      </kat-workflowtracker>
+    </div>
+    <div>
+      <h2>Multi-item Long Text workflow - Linear</h2>
+      <kat-workflowtracker
+        id="test-kwt-multi-long-text"
+        steps='[{ "state":"complete", "label":"<h1>First Step Such and Such</h1>", "id":"wt-first-step","clickable":true },{ "state":"error", "label":"abgeschlossen", "id":"wt-second-step","clickable":true },{ "state":"complete", "label":"First Step Such and Such", "id":"wt-third-step","clickable":true },{ "state":"complete", "label":"Second Step Such and Such" , "id":"wt-fourth-step","clickable":true},{ "state":"in-progress", "label":"Third Step", "id":"wt-fifth-step" },{ "state":"todo", "label":"Finalize Such and Such", "id":"wt-sixth-step" }]'
+      >
+      </kat-workflowtracker>
+      <button id="wt-reset-btn">Reset</button>
+    </div>
+    <div>
+      <h2>Multi-item Long Text workflow - Custom</h2>
+      <kat-workflowtracker
+        id="test-kwt-multi-long-text-custom"
+        mode="custom"
+        steps='[{ "state":"complete", "label":"<h1>First Step Such and Such</h1>", "id":"wt-first-step-custom","clickable":true },{ "state":"complete", "label":"abgeschlossen", "id":"wt-second-step-custom","clickable":true },{ "state":"complete", "label":"First Step Such and Such", "id":"wt-third-step-custom","clickable":true },{ "state":"complete", "label":"Second Step Such and Such" , "id":"wt-fourth-step-custom","clickable":true},{ "state":"in-progress", "label":"Third Step", "id":"wt-fifth-step-custom" },{ "state":"todo", "label":"Finalize Such and Such", "id":"wt-sixth-step-custom" }]'
+      >
+      </kat-workflowtracker>
+      <button id="wt-reset-btn-custom">Reset</button>
+    </div>
+    <div id="test-kwt-custom-result"></div>
+    <div>
+      <h2>Responsive Horizontal workflow</h2>
+      <kat-workflowtracker
+        responsive
+        steps='[{ "state":"complete", "label":"<h1>First Step Such and Such</h1>", "id":"wt-first-step","clickable":true },{ "state":"error", "label":"abgeschlossen", "id":"wt-second-step","clickable":true },{ "state":"complete", "label":"First Step Such and Such", "id":"wt-third-step","clickable":true },{ "state":"complete", "label":"Second Step Such and Such" , "id":"wt-fourth-step","clickable":true},{ "state":"in-progress", "label":"Third Step", "id":"wt-fifth-step" },{ "state":"todo", "label":"Finalize Such and Such", "id":"wt-sixth-step" }]'
+      ></kat-workflowtracker>
+    </div>
+
+    <div>
+      <h3>text for integration tests</h3>
+      <div id="wt-second-step-text">Secon&shy;d Step</div>
+      <div id="wt-final-step-text">Final&shy;ize</div>
+    </div>
+
+    <div class="kat-row">
+      <div class="kat-col-sm-6">
+        <h2>Single-item workflow - vertical</h2>
+        <kat-workflowtracker
+          id="test-kwt-single"
+          steps='[{ "state":"complete", "label":"First Step", "secondaryLabel": "Secondary" }]'
+          layout="vertical"
+          mode="custom"
+        >
+        </kat-workflowtracker>
+        <h2>Multi-item workflow - vertical</h2>
+        <kat-workflowtracker
+          id="test-kwt-multi"
+          steps='[{ "state":"complete", "label":"First Step Such and Such", "secondaryLabel": "More information", "clickable": "true" },{ "state":"error", "label":"Second Step", "secondaryLabel": "Uh oh, something went wrong", "clickable": "true" },{ "state":"in-progress", "label":"Third Step", "clickable": "true" },{ "state":"todo", "label":"Finalize", "clickable": "true" }]'
+          layout="vertical"
+        >
+        </kat-workflowtracker>
+      </div>
+      <div class="kat-col-sm-6">
+        <h2>Responsive Vertical workflow</h2>
+        <kat-workflowtracker
+          id="resp-vert-wf"
+          responsive
+          steps='[{ "state":"complete", "label":"First Step Such and Such", "secondaryLabel": "More information", "clickable": "true" },{ "state":"error", "label":"Second Step", "secondaryLabel": "Uh oh, something went wrong", "clickable": "true" },{ "state":"in-progress", "label":"Third Step", "clickable": "true" },{ "state":"todo", "label":"Finalize", "clickable": "true" }]'
+          layout="vertical"
+        ></kat-workflowtracker>
+      </div>
+    </div>
+
+    <script>
+      var wtInitialState = JSON.parse(
+        '[{ "state":"complete", "label":"<h1>First Step Such and Such</h1>", "id":"wt-first-step","clickable":true },{ "state":"complete", "label":"abgeschlossen", "id":"wt-second-step","clickable":true },{ "state":"complete", "label":"First Step Such and Such", "id":"wt-third-step","clickable":true },{ "state":"complete", "label":"Second Step Such and Such" , "id":"wt-fourth-step","clickable":true},{ "state":"in-progress", "label":"Third Step", "id":"wt-fifth-step" },{ "state":"todo", "label":"Finalize Such and Such", "id":"wt-sixth-step" }]'
+      );
+      var wtState = JSON.parse(JSON.stringify(wtInitialState));
+      var wtLongStrings = document.querySelector('#test-kwt-multi-long-text');
+      var wtLongStringsCustom = document.querySelector(
+        '#test-kwt-multi-long-text-custom'
+      );
+      var wtCustomResultArea = document.querySelector(
+        '#test-kwt-custom-result'
+      );
+
+      wtLongStringsCustom.addEventListener('click', function (e) {
+        var div = document.createElement('div');
+
+        var stepIdDiv = div.cloneNode();
+        stepIdDiv.setAttribute('id', 'test-kwt-custom-step-id');
+        stepIdDiv.innerText = e.detail.stepId;
+        var stateDiv = div.cloneNode();
+        stateDiv.setAttribute('id', 'test-kwt-custom-step-state');
+        stateDiv.innerText = JSON.stringify(e.detail.steps);
+
+        wtCustomResultArea.innerHTML = '';
+        wtCustomResultArea.appendChild(stepIdDiv);
+        wtCustomResultArea.appendChild(stateDiv);
+      });
+
+      var resetWtBtn = document.querySelector('#wt-reset-btn');
+      resetWtBtn.addEventListener('click', function (e) {
+        wtLongStrings.steps = wtInitialState;
+        wtState = JSON.parse(JSON.stringify(wtInitialState));
+      });
+
+      var resetWtBtnCustom = document.querySelector('#wt-reset-btn-custom');
+      resetWtBtnCustom.addEventListener('click', function (e) {
+        wtLongStringsCustom.steps = wtInitialState;
+        wtState = JSON.parse(JSON.stringify(wtInitialState));
+      });
+    </script>
+  </div></body>
+    </html>

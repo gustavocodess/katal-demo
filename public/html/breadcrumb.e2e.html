@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <nav aria-label="Breadcrumb">
+        <kat-breadcrumb id="breadCrumbIntegrationTest" home-href="/home">
+          <kat-breadcrumb-item label="Parent" href="#"></kat-breadcrumb-item>
+          <kat-breadcrumb-item
+            label="Group"
+            href="#"
+            icon-name="group"
+          ></kat-breadcrumb-item>
+          <kat-breadcrumb-item label="Category" href="#"></kat-breadcrumb-item>
+          <kat-breadcrumb-item
+            label="Current Category"
+            href="#"
+            last
+          ></kat-breadcrumb-item>
+        </kat-breadcrumb>
+      </nav>
+
+      <div>
+        <kat-breadcrumb id="breadCrumbIntegrationTest2" home-href="/home">
+          <kat-breadcrumb-item label="Parent" href="#"></kat-breadcrumb-item>
+          <kat-breadcrumb-item
+            label="Group"
+            href="#"
+            icon-name="group"
+          ></kat-breadcrumb-item>
+          <kat-breadcrumb-item
+            label="Current Category"
+            href="#"
+          ></kat-breadcrumb-item>
+        </kat-breadcrumb>
+      </div>
+
+      <div>
+        <kat-breadcrumb id="breadCrumbIntegrationTest3" home-href="/home">
+          <kat-breadcrumb-item label="Parent" href="#"></kat-breadcrumb-item>
+          <kat-breadcrumb-item
+            label="Current Category"
+            href="#"
+          ></kat-breadcrumb-item>
+        </kat-breadcrumb>
+      </div>
+    </div>
+  </div></body>
+    </html>

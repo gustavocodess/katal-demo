@@ -1,0 +1,1 @@
+{"version":3,"file":"components/thumbnail/index.js","names":[],"sources":["components/thumbnail/index.ts"],"sourcesContent":["import './thumbnail.scss';\n\nexport * from './thumbnail';\n"],"mappings":"AAEA,cAAc,aAAa"}

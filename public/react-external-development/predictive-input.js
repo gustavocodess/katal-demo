@@ -1,0 +1,28 @@
+import { createReactWrapper, } from '@amzn/katal-wc-react-wrapper';
+export var KatPredictiveInput = createReactWrapper('kat-predictive-input', 'KatPredictiveInput', {
+    'constraintEmphasis': 'constraint-emphasis',
+    'constraintLabel': 'constraint-label',
+    'filterType': 'filter-type',
+    'isLoading': 'is-loading',
+    'katAriaLabel': 'kat-aria-label',
+    'katSpellcheck': 'kat-spellcheck',
+    'maxHeight': 'max-height',
+    'showClear': 'show-clear',
+    'stateEmphasis': 'state-emphasis',
+    'stateLabel': 'state-label',
+    'tooltipPosition': 'tooltip-position',
+    'tooltipText': 'tooltip-text',
+    'tooltipTriggerIcon': 'tooltip-trigger-icon',
+    'uniqueId': 'unique-id',
+    'virtualScroll': 'virtual-scroll',
+}, {
+    'onBlur': 'blur',
+    'onChange': 'change',
+    'onCollapse': 'collapse',
+    'onExpand': 'expand',
+    'onFocus': 'focus',
+    'onInput': 'input',
+    'onKeydown': 'keydown',
+    'onMouseup': 'mouseup',
+    'onOnLoadItems': 'onLoadItems',
+});

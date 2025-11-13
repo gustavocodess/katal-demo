@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      section {
+        margin-bottom: 6px;
+      }
+
+      .inline-buttons {
+        border: 1px solid red;
+      }
+
+      .kat-row {
+        margin-bottom: 10px;
+      }
+    </style>
+
+    <div class="content kat-row">
+      <section class="kat-col-sm-6">
+        <section>
+          <kat-button
+            id="test-button"
+            label="Default Button"
+            style="width: 400px"
+          >
+            <!-- Do not delete this comment. It is part of a visual test.
+            SIM: https://sim.amazon.com/issues/KAT-6104 -->
+          </kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="primary"
+            label="Primary Button explicitly set"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            id="test-disabled-button"
+            variant="primary"
+            disabled
+            label="Disabled primary button"
+          ></kat-button>
+          <kat-button disabled>
+            <span>Disabled slotted button</span>
+          </kat-button>
+        </section>
+
+        <section style="--kat-spinner-animation: none">
+          <kat-button loading label="Loading button"> </kat-button>
+          <kat-button loading>
+            <span>Loading slotted button</span>
+          </kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="primary"
+            type="submit"
+            label="Submit Button"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="primary"
+            type="reset"
+            label="Reset Button"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button variant="secondary" label="Secondary button"></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="secondary"
+            disabled
+            label="Disabled Secondary button"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button variant="tertiary" label="Tertiary button"></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="tertiary"
+            disabled
+            label="Disabled Tertiary button"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button variant="link" label="Amazon Seller Central"></kat-button>
+        </section>
+
+        <section>
+          <kat-button variant="warning" label="Warning button"></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="warning"
+            disabled
+            label="Disabled Warning button"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button variant="danger" label="Danger button"></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="danger"
+            disabled
+            label="Disabled Danger button"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            variant="primary"
+            label="Full-Width Button!"
+            style="width: 100%"
+          ></kat-button>
+        </section>
+
+        <section>
+          <kat-button
+            id="longLabelProperty"
+            variant="primary"
+            label="short initial label"
+          ></kat-button>
+          <kat-button
+            id="longLabelAttribute"
+            variant="primary"
+            label="short initial label"
+          ></kat-button>
+        </section>
+
+        <section><kat-button id="upgradeButton"></kat-button></section>
+
+        <section>
+          <kat-button
+            id="smallButton"
+            size="small"
+            label="This button is small"
+          ></kat-button>
+        </section>
+
+        <section style="width: 400px">
+          <kat-button variant="tertiary" id="loadingButton">
+            <span>Click to toggle loading state</span>
+          </kat-button>
+        </section>
+
+        <section style="width: 400px">
+          <kat-button>
+            <kat-icon name="add" slot="icon"></kat-icon>
+            <span>Add more items</span>
+          </kat-button>
+        </section>
+
+        <section style="width: 400px">
+          <kat-button variant="danger">
+            <kat-icon size="small" name="whatshot" slot="icon"></kat-icon>
+            <span>This button is LIT</span>
+          </kat-button>
+        </section>
+
+        <section>
+          <div id="testFormOutput"></div>
+          <form id="testForm" name="test-form">
+            <input type="hidden" name="testHiddenInput" value="test" />
+            <kat-button id="buttonSubmit" type="submit" formtarget="_blank">
+              Submit
+            </kat-button>
+            <kat-button id="buttonReset" variant="secondary" type="reset">
+              Reset
+            </kat-button>
+          </form>
+        </section>
+
+        <section class="inline-buttons">
+          <kat-button>Button A</kat-button>
+          <kat-button loading>Button B</kat-button>
+          <kat-button>Button C</kat-button>
+          <kat-button variant="danger">
+            <kat-icon size="tiny" name="whatshot" slot="icon"></kat-icon>
+            <span>This button is LIT</span>
+          </kat-button>
+          <kat-button>This button<br />is a lot taller</kat-button>
+        </section>
+      </section>
+      <section class="kat-col-sm-6">
+        <section>
+          <h3>Button States</h3>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="primary">Primary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="primary" disabled>Primary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="primary" size="small">Primary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="primary" size="small" disabled
+                >Primary</kat-button
+              >
+            </div>
+          </div>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="secondary">Secondary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="secondary" disabled>Secondary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="secondary" size="small"
+                >Secondary</kat-button
+              >
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="secondary" size="small" disabled
+                >Secondary</kat-button
+              >
+            </div>
+          </div>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="tertiary">Tertiary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="tertiary" disabled>Tertiary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="tertiary" size="small">Tertiary</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="tertiary" size="small" disabled
+                >Tertiary</kat-button
+              >
+            </div>
+          </div>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="link">Link</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="link" disabled>Link</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="link" size="small">Link</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="link" size="small" disabled>Link</kat-button>
+            </div>
+          </div>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="warning">Warning</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="warning" disabled>Warning</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="warning" size="small">Warning</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="warning" size="small" disabled
+                >Warning</kat-button
+              >
+            </div>
+          </div>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="danger">Danger</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="danger" disabled>Danger</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="danger" size="small">Danger</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="danger" size="small" disabled
+                >Danger</kat-button
+              >
+            </div>
+          </div>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility">Utility</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility" disabled>Utility</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility" size="small">Utility</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility" size="small" disabled
+                >Utility</kat-button
+              >
+            </div>
+          </div>
+          <div class="kat-row">
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility-link">Utility Link</kat-button>
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility-link" disabled
+                >Utility Link</kat-button
+              >
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility-link" size="small"
+                >Utility Link</kat-button
+              >
+            </div>
+            <div class="kat-col-xs-3">
+              <kat-button variant="utility-link" size="small" disabled
+                >Utility Link</kat-button
+              >
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <script>
+      var button = document.querySelector('#upgradeButton');
+      var output = document.querySelector('#testFormOutput');
+
+      button.label = 'mylabel';
+      button.variant = 'secondary';
+      button.disabled = 'true';
+      button.type = 'reset';
+      button.value = 'myValue';
+
+      var testButton = document.getElementById('test-button');
+      testButton.addEventListener('click', function (e) {
+        console.log('test button called');
+        console.log(e);
+      });
+
+      var disabledButton = document.getElementById('test-disabled-button');
+      disabledButton.addEventListener('click', function (e) {
+        console.log('disabled button called');
+        console.log(e);
+      });
+
+      window.katButtonFormHasBeenSubmitted = false;
+      var form = document.getElementById('testForm');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.katButtonFormHasBeenSubmitted = true;
+        output.innerHTML = 'Form has been submitted';
+      });
+
+      form.addEventListener('reset', function (e) {
+        e.preventDefault();
+        output.innerHTML = '';
+      });
+
+      var loadingButton = document.getElementById('loadingButton');
+      loadingButton.addEventListener('click', function (e) {
+        loadingButton.hasAttribute('loading')
+          ? loadingButton.removeAttribute('loading')
+          : loadingButton.setAttribute('loading', true);
+      });
+    </script>
+  </div></body>
+    </html>

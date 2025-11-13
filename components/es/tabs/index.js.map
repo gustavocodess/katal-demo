@@ -1,0 +1,1 @@
+{"version":3,"file":"components/tabs/index.js","names":[],"sources":["components/tabs/index.ts"],"sourcesContent":["import './tabs.flo.theme.scss';\nimport '../icon';\n\nexport * from './tabs';\nexport * from './tabs-tab';\nexport * from './tabs-overflow';\n"],"mappings":"AACA,OAAO,SAAS;AAEhB,cAAc,QAAQ;AACtB,cAAc,YAAY;AAC1B,cAAc,iBAAiB"}

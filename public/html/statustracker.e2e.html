@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      .styled kat-statustracker {
+        --step-color-incomplete: yellow;
+        --step-color-complete: green;
+        --step-color-error: purple;
+      }
+    </style>
+    <div>
+      <kat-statustracker
+        id="katStatusTrackerEl"
+        steps='["complete", "complete", "error", "complete", "todo"]'
+      ></kat-statustracker>
+    </div>
+    <div>
+      Inline test of the
+      <kat-statustracker
+        id="inlinetest"
+        steps='["complete", "complete", "error", "complete", "todo"]'
+      ></kat-statustracker>
+      statustracker.
+    </div>
+    <div>
+      <kat-statustracker
+        id="singlestep"
+        steps='["complete"]'
+      ></kat-statustracker>
+    </div>
+    <div>
+      <kat-statustracker
+        id="multistep"
+        steps='["complete", "complete", "error", "complete", "todo"]'
+      ></kat-statustracker>
+    </div>
+    <div>
+      <kat-statustracker
+        steps='["todo", "todo", "error", "complete", "todo"]'
+      ></kat-statustracker>
+    </div>
+    <div class="styled">
+      <kat-statustracker
+        steps='["todo", "todo", "error", "complete", "todo"]'
+      ></kat-statustracker>
+    </div>
+  </div></body>
+    </html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      #customLabelInputChanges > div {
+        min-height: 16px;
+      }
+
+      #all-events {
+        margin-top: 2rem;
+      }
+
+      #console-wrapper {
+        height: 300px;
+        overflow-y: scroll;
+        border: 1px solid #ccc;
+        margin-top: 4px;
+      }
+
+      #console-wrapper li {
+        animation: highlight 1s;
+      }
+
+      @keyframes highlight {
+        0% {
+          color: red;
+        }
+
+        20% {
+          color: red;
+        }
+
+        100% {
+          color: inherit;
+        }
+      }
+    </style>
+
+    <div>
+      <button id="setValueButton">Set Value Button</button>
+      <div class="kat-row">
+        <div class="kat-col-xs-6">
+          <div>
+            <kat-input
+              id="allLabels"
+              label="Input with Constraint and Error"
+              state="error"
+              constraint-label="Value between 1 and 10"
+              constraint-emphasis="Hey!"
+              state-label="your value is wrong"
+              state-emphasis="Fix it!"
+              show-clear
+            ></kat-input>
+          </div>
+
+          <script>
+            document
+              .getElementById('setValueButton')
+              .addEventListener('click', function () {
+                document.getElementById('allLabels').value = 10;
+              });
+          </script>
+
+          <div>
+            <kat-input
+              id="stateLabel"
+              label="Input with Event Li"
+              value="initial value"
+            ></kat-input>
+          </div>
+
+          <script>
+            const stateLabel = document.getElementById('stateLabel');
+            stateLabel.addEventListener('keyup', function () {
+              stateLabel.setAttribute('state-label', 'TEST');
+            });
+          </script>
+
+          <div>
+            <kat-input id="blankKatalInput"></kat-input>
+          </div>
+          <div>
+            <kat-input
+              type="text"
+              id="valid-input"
+              label="Valid-Input"
+              required
+            ></kat-input>
+          </div>
+          <div>
+            <kat-input
+              label="Input with pattern"
+              id="inputwithpattern"
+              pattern="[a-z]"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="requiredinput"
+              label="Required input"
+              required
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input id="jsManipulation"></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              label="Input with label"
+              tooltip-text="Tooltip content"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="disabledInput"
+              label="Disabled input"
+              value="Disabled value"
+              disabled
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              unique-id="myLabel"
+              label="Input with label with custom id"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              label="Small input"
+              value="Small input"
+              size="small"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              label="Input with initial value"
+              value="myValue"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              label="Input with placeholder"
+              placeholder="Awaiting a value"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              label="Input with constraint"
+              constraint-label="Value between 1 and 10"
+              constraint-emphasis="Hey!"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              label="Input with Error"
+              state="error"
+              state-label="your value is wrong"
+              state-emphasis="Fix it!"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="katInputTypeNumber"
+              type="number"
+              label="Input type number"
+              state="error"
+              state-label="your value is wrong"
+              state-emphasis="Fix it!"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="inputRemoveError"
+              label="Input with Error Removed"
+              state="error"
+              state-label="your value is wrong"
+              state-emphasis="Fix it!"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="inputReadOnly"
+              label="Input thats read only"
+              readonly
+            ></kat-input>
+          </div>
+
+          <div id="customLabelInputChanges"></div>
+
+          <div>
+            <kat-input
+              id="inputWithName"
+              label="input with name attribute"
+              name="integration-test"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="inputWithMinMax"
+              min="10"
+              max="50"
+              type="number"
+              label="input with min/max attribute"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="input-with-tooltip"
+              type="text"
+              label="input with tooltip in the label"
+              tooltip-text="Hello world"
+              tooltip-position="right"
+              tooltip-trigger-icon="warning"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              katal-1-2-spacing-fixes
+              value="Test for KPV-1.3"
+            ></kat-input>
+          </div>
+
+          <div>
+            <kat-input
+              id="all-events"
+              placeholder="Interact to see events"
+            ></kat-input>
+            <div id="console-wrapper">
+              <ul id="all-events-console"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="kat-col-xs-6">
+          <h3>Virtual Keyboard Effects</h3>
+          <kat-input label="inputMode none" inputmode="none"></kat-input>
+          <kat-input label="inputMode text" inputmode="text"></kat-input>
+          <kat-input label="inputMode decimal" inputmode="decimal"></kat-input>
+          <kat-input label="inputMode numeric" inputmode="numeric"></kat-input>
+          <kat-input
+            label="enterKeyHint enter"
+            enterkeyhint="enter"
+          ></kat-input>
+          <kat-input label="enterKeyHint done" enterkeyhint="done"></kat-input>
+          <kat-input label="enterKeyHint next" enterkeyhint="next"></kat-input>
+          <kat-input
+            label="enterKeyHint previous"
+            enterkeyhint="previous"
+          ></kat-input>
+          <kat-input
+            label="enterKeyHint search"
+            enterkeyhint="search"
+          ></kat-input>
+          <kat-input label="enterKeyHint send" enterkeyhint="send"></kat-input>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function (event) {
+        var logEventToDiv = function (event) {
+          var div = document.createElement('div');
+          div.innerText = event.target.value;
+          document.querySelector('#customLabelInputChanges').appendChild(div);
+        };
+        document
+          .querySelector('kat-input[unique-id="myLabel"]')
+          .addEventListener('change', logEventToDiv);
+
+        document.querySelector('kat-input#jsManipulation').value = 'testValue';
+
+        var constructedInput = document.createElement('kat-input');
+        constructedInput.value = 'constructed with JavaScript';
+        document.querySelector('.katal').appendChild(constructedInput);
+
+        document
+          .querySelector('kat-input#inputRemoveError')
+          .removeAttribute('state');
+      });
+
+      var eventInput = document.getElementById('all-events');
+      var eventConsole = document.getElementById('all-events-console');
+      [
+        'blur',
+        'input',
+        'change',
+        'focus',
+        'keydown',
+        'keyup',
+        'click',
+        'mouseup',
+        'mousedown',
+      ].forEach(function (event) {
+        eventInput.addEventListener(event, function (e) {
+          var value = e.target.value;
+          var li = document.createElement('li');
+          var details = {
+            altKey: e.altKey,
+            metaKey: e.metaKey,
+            shiftKey: e.shiftKey,
+            ctrlKey: e.ctrlKey,
+            keyCode: e.keyCode,
+            button: e.button,
+          };
+          li.innerText = event + ': ' + value + ' ' + JSON.stringify(details);
+          eventConsole.insertBefore(li, eventConsole.firstChild);
+        });
+      });
+    </script>
+  </div></body>
+    </html>

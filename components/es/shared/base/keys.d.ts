@@ -1,0 +1,27 @@
+export declare const Keys: {
+    Backspace: number;
+    Enter: number;
+    Space: number;
+    Escape: number;
+    Tab: number;
+    ArrowLeft: number;
+    ArrowUp: number;
+    ArrowRight: number;
+    ArrowDown: number;
+    PageUp: number;
+    PageDown: number;
+    End: number;
+    Home: number;
+    One: number;
+    Two: number;
+    Three: number;
+    Four: number;
+    Five: number;
+    Six: number;
+    Seven: number;
+    Eight: number;
+    Nine: number;
+    Confirm: number[];
+    Previous: number[];
+    Next: number[];
+};

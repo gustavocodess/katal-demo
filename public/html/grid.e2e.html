@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div id="current-width"></div>
+
+    <h3>Dynamic Grid</h3>
+    <ul id="dynamic-controls">
+      <li data-max="1199">
+        <label>XXL <input type="number" data-cols="XXL" value="6" /></label>
+      </li>
+      <li data-max="1023">
+        <label>XL <input type="number" data-cols="XL" value="4" /></label>
+      </li>
+      <li data-max="719">
+        <label>L <input type="number" data-cols="L" value="3" /></label>
+      </li>
+      <li data-max="374">
+        <label>M <input type="number" data-cols="M" value="2" /></label>
+      </li>
+      <li data-max="0">
+        <label>S <input type="number" data-cols="S" value="1" /></label>
+      </li>
+    </ul>
+    <kat-grid id="dynamic">
+      <kat-grid-item>1</kat-grid-item>
+      <kat-grid-item>2</kat-grid-item>
+      <kat-grid-item>3</kat-grid-item>
+      <kat-grid-item>4</kat-grid-item>
+      <kat-grid-item>5</kat-grid-item>
+      <kat-grid-item>6</kat-grid-item>
+      <kat-grid-item>7</kat-grid-item>
+      <kat-grid-item>8</kat-grid-item>
+      <kat-grid-item>9</kat-grid-item>
+      <kat-grid-item>10</kat-grid-item>
+      <kat-grid-item>11</kat-grid-item>
+      <kat-grid-item>12</kat-grid-item>
+    </kat-grid>
+
+    <h3>Default Grid</h3>
+    <kat-grid>
+      <kat-grid-item>1</kat-grid-item>
+      <kat-grid-item>2</kat-grid-item>
+      <kat-grid-item>3<br />3.1<br />3.2<br />3.3</kat-grid-item>
+      <kat-grid-item>4</kat-grid-item>
+      <kat-grid-item>5</kat-grid-item>
+      <kat-grid-item>6</kat-grid-item>
+      <kat-grid-item>7</kat-grid-item>
+      <kat-grid-item>8</kat-grid-item>
+      <kat-grid-item>9</kat-grid-item>
+      <kat-grid-item>10<br />10.1</kat-grid-item>
+      <kat-grid-item>11</kat-grid-item>
+      <kat-grid-item>12</kat-grid-item>
+    </kat-grid>
+
+    <h3>Dense, Custom, Card Grid</h3>
+    <kat-grid
+      density="high"
+      variant="card"
+      cols-s="7"
+      cols-m="6"
+      cols-l="5"
+      cols-xl="4"
+      cols-xxl="3"
+    >
+      <kat-grid-item>1<br />1.1</kat-grid-item>
+      <kat-grid-item>2</kat-grid-item>
+      <kat-grid-item>3</kat-grid-item>
+      <kat-grid-item>4</kat-grid-item>
+      <kat-grid-item>5</kat-grid-item>
+      <kat-grid-item>6</kat-grid-item>
+      <kat-grid-item>7</kat-grid-item>
+      <kat-grid-item>8</kat-grid-item>
+      <kat-grid-item>9</kat-grid-item>
+      <kat-grid-item>10</kat-grid-item>
+      <kat-grid-item>11<br />11.1<br />11.2</kat-grid-item>
+      <kat-grid-item>12</kat-grid-item>
+    </kat-grid>
+
+    <h3>Vertical List</h3>
+    <kat-grid variant="card" vertical-list>
+      <kat-grid-item>1<br />1.1</kat-grid-item>
+      <kat-grid-item>2</kat-grid-item>
+      <kat-grid-item>3<br />3.1<br />3.2</kat-grid-item>
+    </kat-grid>
+
+    <style>
+      #current-width {
+        background: yellow;
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 4px;
+      }
+
+      #dynamic-controls {
+        background: #efefef;
+        display: flex;
+        list-style: none;
+        padding: 0;
+        gap: 4px;
+      }
+
+      #dynamic-controls input[type='number'] {
+        width: 40px;
+      }
+
+      #dynamic-controls label {
+        padding: 4px;
+      }
+
+      li.active {
+        background: rgb(249, 211, 249);
+      }
+    </style>
+
+    <script>
+      const indicators = document.querySelectorAll('#dynamic-controls li');
+      const maxes = Array.from(indicators).map(li => Number(li.dataset.max));
+      const currentWidthEl = document.querySelector('#current-width');
+
+      function setupDynamicGrid() {
+        const grid = document.querySelector('kat-grid#dynamic');
+        document.querySelectorAll('input[type="number"]').forEach(el => {
+          el.addEventListener(
+            'change',
+            e => (grid[`cols${el.dataset.cols}`] = e.target.value)
+          );
+        });
+      }
+
+      function handleResize() {
+        const width = window.innerWidth;
+        const activeIdx = maxes.findIndex(max => width > max);
+
+        currentWidthEl.innerText = width;
+        indicators.forEach((li, idx) =>
+          li.classList.toggle('active', activeIdx === idx)
+        );
+      }
+
+      window.addEventListener('resize', handleResize);
+      handleResize();
+      setupDynamicGrid();
+    </script>
+  </div></body>
+    </html>

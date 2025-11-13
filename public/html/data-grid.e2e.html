@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader-with-data-grid.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <button id="reset-focus">Reset focus</button>
+
+    <div>
+      <h1>Client Side</h1>
+      <kat-data-grid
+        id="simple-client-side-data-grid"
+        client-side-data="true"
+        page-size="10"
+        pagination="true"
+        bulk-edit="true"
+        auto-height="true"
+        search="true"
+        all-filter="true"
+        license-key="CompanyName=Foo (USA, TN, 37421),LicensedApplication=Foo,LicenseType=SingleApplication,LicensedConcurrentDeveloperCount=4,LicensedProductionInstancesCount=3,AssetReference=AG-031691,SupportServicesEnd=27_March_2050_[v2]_MTcxMTQ5NzYwMDAwMA==b6277b8ac2cf6a80f3d46b803d71418e"
+        additional-filter="true"
+        selection="multi"
+        show-search-drop-down="true"
+      >
+      </kat-data-grid>
+
+      <script>
+        window.addEventListener('load', async () => {
+          const clientSideGrid = document.getElementById(
+            'simple-client-side-data-grid'
+          );
+
+          clientSideGrid.columns = [
+            {
+              field: 'id',
+              headerName: 'Distribution ID',
+              sortable: true,
+              headerCheckboxSelection: true,
+              checkboxSelection: true,
+            },
+            {
+              field: 'state',
+              sortable: true,
+              cellEditor: 'agSelectCellEditor',
+              editable: true,
+              cellRenderer: 'agGroupCellRenderer',
+              cellEditorParams: {
+                values: ['Deactivated', 'Activated'],
+              },
+              getQuickFilterText: params => params.node.data['state'],
+            },
+            {
+              field: 'domainName',
+              sortable: true,
+              editable: true,
+              headerName: 'Domain Name',
+            },
+            {
+              field: 'deliveryMethod',
+              sortable: true,
+              editable: true,
+              cellEditor: 'agSelectCellEditor',
+              cellEditorParams: {
+                values: ['RTMP', 'Web'],
+              },
+            },
+            {
+              field: 'sslCertificate',
+              sortable: true,
+            },
+
+            {
+              field: 'status',
+              sortable: true,
+              editable: true,
+            },
+            {
+              field: 'logging',
+              sortable: true,
+              editable: true,
+            },
+          ];
+
+          clientSideGrid.actionColumnRenderer = () => {
+            const katButton = document.createElement('kat-button');
+            katButton.setAttribute('label', 'Action Button');
+            katButton.setAttribute('variant', 'secondary');
+            katButton.setAttribute('size', 'small');
+            return katButton;
+          };
+          clientSideGrid.rowEdit = true;
+          clientSideGrid.isRowEditable = row => {
+            if (!row) return false;
+            return row.state !== 'Deactivated';
+          };
+          clientSideGrid.saveOnExit = true;
+
+          clientSideGrid.setRowData([
+            {
+              id: 'CMRVMLFVHDVHU0',
+              deliveryMethod: 'RTMP',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'on',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'MHXUWVPLDTKTU1',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'CPRIASGPWCOVM2',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'on',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'MWKOWSQRXXMGX3',
+              deliveryMethod: 'RTMP',
+              domainName: '1234abcdefg567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Activated',
+              logging: 'on',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'LJAEHPNNRGJLY4',
+              deliveryMethod: 'RTMP',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'on',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'RQYBSSNNXGXHF5',
+              deliveryMethod: 'RTMP',
+              domainName: '1234abcdefg567890.cloudfront.net',
+              status: 'Deployed',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'UTHJBWBWHJMUF6',
+              deliveryMethod: 'RTMP',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'HSGLFUNAPKSLM7',
+              deliveryMethod: 'Web',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Deployed',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'NPTFVJXPQDCTU8',
+              deliveryMethod: 'RTMP',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'PGNMOCVBDDREE9',
+              deliveryMethod: 'RTMP',
+              domainName: '1234abcdefg567890.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'EWNAKIMOUMYB10',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'LVGMOPILXCTH11',
+              deliveryMethod: 'RTMP',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'JCBQGYNFCSPV12',
+              deliveryMethod: 'RTMP',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'FSTBJUTOSSTB13',
+              deliveryMethod: 'Web',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'URLRKIXBOESI14',
+              deliveryMethod: 'Web',
+              domainName: '1234abcdefg567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'OCYYWTLNYIFT15',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'VFFKUUKRPFQC16',
+              deliveryMethod: 'RTMP',
+              domainName: '1234abcdefg567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'TWKJMOGTGTEW17',
+              deliveryMethod: 'RTMP',
+              domainName: '1234abcdefg567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'RNBGOVICBVTG18',
+              deliveryMethod: 'RTMP',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'on',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'KAQLKJIJISRO19',
+              deliveryMethod: 'RTMP',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'WEPWTMXXEWNJ20',
+              deliveryMethod: 'RTMP',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'on',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'GFIAIRVXXIPQ21',
+              deliveryMethod: 'Web',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'on',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'GPJXMACNEUFQ22',
+              deliveryMethod: 'Web',
+              domainName: '1234abcdefg567890.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'on',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'FIQTTMAUIQJB23',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Deactivated',
+              logging: 'on',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'DGIOUGXEYKSV24',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Pending',
+              state: 'Activated',
+              logging: 'on',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'WJQLNHXTGOJU25',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'HXKSRSVBPAXU26',
+              deliveryMethod: 'RTMP',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Deactivated',
+              logging: 'off',
+              sslCertificate: 'Custom',
+            },
+            {
+              id: 'LGGLJXYRSJNF27',
+              deliveryMethod: 'Web',
+              domainName: '021345abcdef6789.cloudfront.net',
+              status: 'Deployed',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'QFCJEAFWVCUF28',
+              deliveryMethod: 'Web',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Pending',
+              state: 'Activated',
+              logging: 'off',
+              sslCertificate: 'Default',
+            },
+            {
+              id: 'LTMJGWHPNAVI29',
+              deliveryMethod: 'RTMP',
+              domainName: 'abcdef01234567890.cloudfront.net',
+              status: 'Deployed',
+              state: 'Deactivated',
+              logging: 'on',
+              sslCertificate: 'Custom',
+            },
+          ]);
+        });
+      </script>
+    </div>
+
+    <div>
+      <h1>Server Side</h1>
+      <kat-data-grid
+        id="server-side-data-grid"
+        auto-height="true"
+        primary-key-field="model"
+        license-key="CompanyName=Foo (USA, TN, 37421),LicensedApplication=Foo,LicenseType=SingleApplication,LicensedConcurrentDeveloperCount=4,LicensedProductionInstancesCount=3,AssetReference=AG-031691,SupportServicesEnd=27_March_2050_[v2]_MTcxMTQ5NzYwMDAwMA==b6277b8ac2cf6a80f3d46b803d71418e"
+      >
+      </kat-data-grid>
+
+      <script>
+        class dropdownComponent {
+          init(params) {
+            this.eGui = document.createElement('div');
+            const dropdown = document.createElement('kat-dropdown');
+            dropdown.setAttribute('value', 'testValue1');
+            dropdown.options = [
+              { name: 'Value1', value: 'testValue1' },
+              { name: 'Value2', value: 'testValue2' },
+              { name: 'Value3', value: 'testValue3' },
+            ];
+            this.eGui.appendChild(dropdown);
+          }
+
+          getGui() {
+            return this.eGui;
+          }
+        }
+        window.addEventListener('load', async () => {
+          const serverSideGrid = document.getElementById(
+            'server-side-data-grid'
+          );
+
+          serverSideGrid.columns = [
+            {
+              field: 'make',
+              cellRenderer: dropdownComponent,
+              cellClass: 'kat-overflow-visible',
+            },
+            { field: 'model' },
+            { field: 'price' },
+          ];
+          serverSideGrid.gridOptions = {
+            rowClass: 'kat-overflow-visible',
+          };
+          serverSideGrid.server = {
+            getRows: () =>
+              new Promise(resolve => {
+                resolve({
+                  results: [
+                    { make: 'Toyota', model: 'Celica', price: 35000 },
+                    { make: 'Ford', model: 'Mondeo', price: 32000 },
+                    { make: 'Porsche', model: 'Boxster', price: 72000 },
+                    { make: 'Bentley', model: 'GT', price: 150000 },
+                    { make: 'Ferrari', model: '250 GT', price: 90000 },
+                  ],
+                  pageSize: 5,
+                  page: 0,
+                  totalResultsSize: 5,
+                  lastRowIndex: 5,
+                });
+              }),
+            getRowId: () => 'model',
+          };
+        });
+      </script>
+    </div>
+
+    <div>
+      <h1>Testing</h1>
+      <kat-data-grid
+        id="test2"
+        client-side-data="true"
+        auto-height="true"
+      >
+      </kat-data-grid>
+      <script>
+        window.addEventListener('load', async () => {
+          const grid = document.getElementById(
+            'test2'
+          );
+
+          grid.columns = [
+            {
+              field: 'name',
+              headerName: 'Name',
+              sortable: true,
+            },
+            {
+              field: 'age',
+              headerName: 'Age',
+              sortable: true,
+            }
+          ];
+
+          grid.setRowData([
+            { name: 'John', age: 30 },
+            { name: 'Jane', age: 25 },
+            { name: 'Jim', age: 40 },
+            { name: 'Jill', age: 35 },
+          ]);
+        });
+
+      </script>
+    </div>
+
+    <style>
+      body {
+        padding: 16px;
+      }
+    </style>
+  </div></body>
+    </html>

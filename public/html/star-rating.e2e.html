@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <kat-star-rating
+        value="3.6"
+        review="236"
+        href="https://sellercentral.amazon.com"
+        id="starRatingClickable"
+      ></kat-star-rating>
+    </div>
+    <div>
+      <kat-star-rating
+        value="2.6"
+        review="236"
+        name="rating0"
+        id="starRatingNonClickable"
+      ></kat-star-rating>
+    </div>
+    <div>
+      <kat-star-rating
+        value="3.6"
+        href="https://sellercentral.amazon.com"
+        id="starRatingClickable"
+      ></kat-star-rating>
+    </div>
+    <div>
+      <kat-star-rating
+        href="https://sellercentral.amazon.com"
+        review="236"
+        variant="input"
+        name="rating"
+        id="starRatingInputWithHref"
+      ></kat-star-rating>
+    </div>
+    <div>
+      <kat-star-rating
+        value="1"
+        review="236"
+        variant="input"
+        name="rating1"
+        id="starRatingInput"
+      ></kat-star-rating>
+    </div>
+    <div>
+      <kat-star-rating
+        review="236"
+        error-label="Please choose a rating"
+        variant="input"
+        id="starRatingInputError"
+      ></kat-star-rating>
+    </div>
+    <div>
+      <kat-star-rating
+        value="2.6"
+        stars="4"
+        review="236"
+        label="Rate this product"
+        error-label="Please choose a rating"
+        href="https://www.amazon.com"
+        name="rating4"
+        variant="input"
+        id="starRatingWithEverything"
+      >
+      </kat-star-rating>
+    </div>
+
+    <div>
+      <kat-star-rating
+        value="2.6"
+        stars="4"
+        review="236"
+        label="How was your experience?"
+        error-label="Please choose a rating"
+        href="https://www.amazon.com"
+        name="rating4"
+        id="starRatingWithEverythingButInput"
+      >
+      </kat-star-rating>
+    </div>
+    <div>
+      <kat-star-rating
+        value="2.3"
+        review="236"
+        name="rating5"
+        id="starRatingRoundUp"
+      ></kat-star-rating>
+    </div>
+  </div></body>
+    </html>

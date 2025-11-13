@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal integration-test-container"><div class="integration-test-container">
+    <style>
+      .integration-test-container > div {
+        margin: 1rem 0;
+      }
+    </style>
+
+    <div>
+      <kat-selection-list id="selectionList" selected="2">
+        <span slot="title">With Slots</span>
+        <kat-selection-list-item id="item-1" value="1"
+          >Basic</kat-selection-list-item
+        >
+        <kat-selection-list-item id="item-2" value="2">
+          <span>Emoji 🔥😎</span>
+        </kat-selection-list-item>
+        <kat-selection-list-item id="item-3" value="3">
+          <p>List item with kat-badge</p>
+          <kat-badge
+            label="kat-badge"
+            type="default"
+            variant="angled"
+          ></kat-badge>
+        </kat-selection-list-item>
+      </kat-selection-list>
+    </div>
+
+    <div>
+      <kat-selection-list
+        title="With JSON"
+        id="selectionListJSON"
+        selected="3"
+      ></kat-selection-list>
+    </div>
+
+    <button id="buttonAddItem">Add selection list item</button>
+
+    <script>
+      var items = [
+        {
+          name: 'Item 1',
+          value: '1',
+        },
+        {
+          name: 'Item 2',
+          value: '2',
+        },
+        {
+          name: 'Item 3',
+          value: '3',
+        },
+        {
+          name: 'Item 4',
+          value: '4',
+        },
+      ];
+      var buttonAddItem = document.getElementById('buttonAddItem');
+      var selectionListJSON = document.getElementById('selectionListJSON');
+
+      selectionListJSON.items = items;
+
+      buttonAddItem.addEventListener('click', function (event) {
+        var newItemIndex = selectionListJSON.items.length + 1;
+        var newItem = { name: 'Item ' + newItemIndex, value: newItemIndex };
+        var existingItems = selectionListJSON.items;
+        // can't use destructuring for IE 11 + Edge...
+        var newItems = [];
+        for (var i = 0; i < existingItems.length; i++) {
+          newItems.push(existingItems[i]);
+        }
+        newItems.push(newItem);
+        selectionListJSON.items = newItems;
+      });
+    </script>
+  </div></body>
+    </html>

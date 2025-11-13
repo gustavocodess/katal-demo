@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div id="main-div">
+      <kat-button-group id="button-grp-1" kat-button-group-id="button-grp-1">
+        <kat-button id="button-1" label="Yes" value="yes"></kat-button>
+        <kat-button id="button-2" label="No" value="no"></kat-button>
+        <kat-button id="button-3" label="Unsure" value="maybe"></kat-button>
+      </kat-button-group>
+    </div>
+
+    <!-- So expanded overflow doesn't cover other button states -->
+    <div id="overflow-div" style="margin-bottom: 150px">
+      <kat-button-group>
+        <div slot="overflow">
+          <kat-button id="button-4" label="No2" value="no2"></kat-button>
+        </div>
+      </kat-button-group>
+      <kat-button-group
+        id="button-grp-overflow1"
+        kat-button-group-id="button-grp-overflow1"
+        value="no2"
+      >
+        <kat-button id="button-1" label="Yes" value="yes"></kat-button>
+        <kat-button id="button-2" label="No" value="no"></kat-button>
+        <kat-button id="button-3" label="Unsure" value="maybe"></kat-button>
+        <div slot="overflow">
+          <kat-button id="button-4" label="No2" value="no2"></kat-button>
+          <kat-button id="button-7" label="JKLM" value="jklm"></kat-button>
+        </div>
+      </kat-button-group>
+      <kat-button-group
+        id="button-grp-overflow2"
+        kat-button-group-id="button-grp-overflow2"
+      >
+        <kat-button id="button-3" label="Unsure" value="maybe"></kat-button>
+        <div id="custom-trigger" slot="trigger"></div>
+        <div slot="overflow">
+          <kat-button id="button-4" label="No2" value="no2"></kat-button>
+          <kat-button id="button-5" label="Unsure2" value="maybe2"></kat-button>
+          <kat-button
+            id="button-6"
+            label="ASDF Label"
+            value="asdf"
+          ></kat-button>
+          <kat-button id="button-7" label="JKLM" value="jklm"></kat-button>
+        </div>
+      </kat-button-group>
+      <kat-button-group
+        id="button-grp-overflow3"
+        kat-button-group-id="button-grp-overflow3"
+        value="asdf"
+        expanded
+      >
+        <div slot="overflow">
+          <kat-button id="button-4" label="No2" value="no2"></kat-button>
+          <kat-button id="button-5" label="Unsure2" value="maybe2"></kat-button>
+          <kat-button id="button-6" label="ASDF" value="asdf"></kat-button>
+          <kat-button id="button-7" label="JKLM" value="jklm"></kat-button>
+        </div>
+      </kat-button-group>
+    </div>
+
+    <div id="secondary-div">
+      <kat-button-group id="button-grp-2" kat-button-group-id="button-grp-2">
+      </kat-button-group>
+    </div>
+
+    <div>
+      <kat-button-group
+        id="button-grp-3"
+        kat-button-group-id="button-grp-3"
+        disabled
+        value="collectible"
+      >
+        <kat-button
+          id="disabled-button-target-1"
+          label="New"
+          value="new"
+        ></kat-button>
+        <kat-button
+          id="disabled-button-target-2"
+          label="Used"
+          value="used"
+          class="selected"
+        ></kat-button>
+        <kat-button
+          id="disabled-button-target-3"
+          label="Collectible"
+          value="collectible"
+        ></kat-button>
+        <kat-button
+          id="disabled-button-target-4"
+          label="Refurbished"
+          value="refurbished"
+        ></kat-button>
+      </kat-button-group>
+    </div>
+
+    <div>
+      <kat-button-group
+        id="buttonGroupUnDisabled"
+        kat-button-group-id="button-grp-3"
+        disabled
+        value="used"
+      >
+        <kat-button label="New" value="new"></kat-button>
+        <kat-button label="Used" value="used" selected></kat-button>
+        <kat-button label="Collectible" value="collectible"></kat-button>
+        <kat-button label="Refurbished" value="refurbished"></kat-button>
+      </kat-button-group>
+    </div>
+
+    <div>
+      <kat-button-group id="nightwatchInteraction">
+        <kat-button label="New" value="new"></kat-button>
+        <kat-button label="Used" value="used"></kat-button>
+        <kat-button label="Collectible" value="collectible"></kat-button>
+        <kat-button label="Refurbished" value="refurbished"></kat-button>
+      </kat-button-group>
+    </div>
+
+    <div>
+      <kat-button-group id="buttonGroupAlreadySelected" value="used">
+        <kat-button label="New" value="new"></kat-button>
+        <kat-button label="Used" value="used"></kat-button>
+        <kat-button label="Collectible" value="collectible"></kat-button>
+        <kat-button label="Refurbished" value="refurbished"></kat-button>
+      </kat-button-group>
+    </div>
+
+    <div>
+      <kat-button-group id="buttonGroupAlreadySelected">
+        <kat-button
+          label="Strongly agree with this statement"
+          value="1"
+        ></kat-button>
+        <kat-button label="Agree" value="2"></kat-button>
+        <kat-button label="Neutral about it" value="3"></kat-button>
+        <kat-button label="Disagree" value="4"></kat-button>
+        <kat-button
+          label="Strongly Disagree with it now"
+          value="5"
+        ></kat-button>
+      </kat-button-group>
+    </div>
+
+    <div>
+      <kat-button-group id="insertedContents" value="neutral">
+      </kat-button-group>
+    </div>
+
+    <div>
+      <kat-button-group id="buttonGroupLongStrings">
+        <kat-button
+          label="Strongly agree with this statement"
+          value="1"
+        ></kat-button>
+        <kat-button
+          id="idkButton"
+          label="MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+          value="2"
+        ></kat-button>
+        <kat-button label="<- has 200 Ms" value="3"></kat-button>
+        <kat-button label="Disagree" value="4"></kat-button>
+        <kat-button
+          label="Strongly Disagree with it now"
+          value="5"
+        ></kat-button>
+      </kat-button-group>
+    </div>
+
+    <div id="result-target"></div>
+
+    <div style="max-width: 800px">
+      <h3>Responsive</h3>
+      <p>800px maximum width</p>
+      <kat-button-group responsive>
+        <kat-button label="A" value="A"></kat-button>
+        <kat-button label="B" value="B"></kat-button>
+        <kat-button label="C" value="C"></kat-button>
+        <kat-button label="D" value="D"></kat-button>
+        <kat-button label="E" value="E"></kat-button>
+        <kat-button label="F" value="F"></kat-button>
+        <kat-button label="G" value="G"></kat-button>
+        <kat-button label="H" value="H"></kat-button>
+        <kat-button label="I" value="I"></kat-button>
+        <kat-button label="J" value="J"></kat-button>
+        <kat-button label="K" value="K"></kat-button>
+        <kat-button label="L" value="L"></kat-button>
+        <kat-button label="M" value="M"></kat-button>
+        <kat-button label="N" value="N"></kat-button>
+        <kat-button label="O" value="O"></kat-button>
+        <kat-button label="P" value="P"></kat-button>
+        <kat-button label="Q" value="Q"></kat-button>
+        <kat-button label="R" value="R"></kat-button>
+        <kat-button label="S" value="S"></kat-button>
+        <kat-button label="T" value="T"></kat-button>
+        <kat-button label="U" value="U"></kat-button>
+        <kat-button label="V" value="V"></kat-button>
+        <kat-button label="W" value="W"></kat-button>
+        <kat-button label="X" value="X"></kat-button>
+        <kat-button label="Y" value="Y"></kat-button>
+        <kat-button label="Z" value="Z"></kat-button>
+      </kat-button-group>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        document
+          .getElementById('main-div')
+          .addEventListener('change', function (event) {
+            console.log('change');
+            document.getElementById('result-target').innerHTML =
+              event.detail.value;
+          });
+
+        var customButtonGroup = document.getElementById('button-grp-overflow2');
+        customButtonGroup.addEventListener('expand', function () {
+          console.log('expand');
+        });
+        customButtonGroup.addEventListener('collapse', function () {
+          console.log('collapse');
+        });
+
+        var newButtonGroupOption = document.createElement('kat-button');
+        newButtonGroupOption.value = 'newButton';
+        newButtonGroupOption.label = 'Button created with JavaScript';
+        document
+          .getElementById('button-grp-2')
+          .appendChild(newButtonGroupOption);
+
+        document
+          .getElementById('secondary-div')
+          .addEventListener('change', function (event) {
+            document.getElementById('result-target').innerHTML =
+              event.detail.value;
+          });
+
+        document.querySelector('#buttonGroupUnDisabled').disabled = false;
+
+        setTimeout(function () {
+          var newSentimentButtonAgree = document.createElement('kat-button');
+          newSentimentButtonAgree.value = 'agree';
+          newSentimentButtonAgree.label = 'Agree';
+          var newSentimentButtonNeutral = document.createElement('kat-button');
+          newSentimentButtonNeutral.value = 'neutral';
+          newSentimentButtonNeutral.label = 'Neutral';
+          var newSentimentButtonDisagree = document.createElement('kat-button');
+          newSentimentButtonDisagree.value = 'disagree';
+          newSentimentButtonDisagree.label = 'Disagree';
+
+          var target = document.querySelector(
+            'kat-button-group#insertedContents'
+          );
+          target.appendChild(newSentimentButtonAgree);
+          target.appendChild(newSentimentButtonNeutral);
+          target.appendChild(newSentimentButtonDisagree);
+        }, 1000);
+      });
+    </script>
+  </div></body>
+    </html>

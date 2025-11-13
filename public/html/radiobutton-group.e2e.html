@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      /* Old margin so screenshots diffs aren't noisy */
+      kat-radiobutton-group {
+        margin-bottom: 36px;
+      }
+    </style>
+    <div>
+      <button id="changeValue">Change Value</button>
+      <button id="changeDisabled">Change Disabled</button>
+    </div>
+
+    <form>
+      <kat-radiobutton-group id="first" name="firstChoice" value="b">
+        <span slot="label">
+          Please choose a value loooooooong label timeeeeeeeeeeee and stuff
+        </span>
+      </kat-radiobutton-group>
+
+      <kat-radiobutton-group
+        id="second"
+        label="Date Range Selection"
+        constraint-label="Choose a date range from the list to set the filter for the control below."
+        error-label="Please choose a date range"
+        name="second"
+        value="day"
+      >
+        <kat-radiobutton name="second" value="d">Day</kat-radiobutton>
+        <kat-radiobutton name="second" value="w">Week</kat-radiobutton>
+        <kat-radiobutton name="second" value="m">Month</kat-radiobutton>
+      </kat-radiobutton-group>
+
+      <kat-radiobutton-group
+        id="third"
+        name="group3"
+        options='[{"label": "Choice Alpha", "value": "alpha"}, {"label": "Choice Beta", "value": "beta"}, {"label": "Choice Gamma", "value": "gamma", "constraintLabel": "another label"}]'
+      >
+      </kat-radiobutton-group>
+
+      <kat-radiobutton-group
+        id="fourth"
+        label="Fourth set of Choices"
+        constraint-label="If you need additional text to explain the purpose of the form, write it here."
+        error-label="Please choose something"
+        name="number"
+        value="2"
+        disabled="true"
+      >
+      </kat-radiobutton-group>
+    </form>
+
+    <button id="generate-form-data">Generate form data</button>
+    <h3>Form data</h3>
+    <div id="form-data"></div>
+
+    <script type="text/javascript">
+      document
+        .getElementById('changeValue')
+        .addEventListener('click', function (evt) {
+          var first = document.getElementById('first');
+          if (first.value !== 'b') {
+            first.value = 'b';
+          } else {
+            first.value = 'c';
+          }
+        });
+      document
+        .getElementById('changeDisabled')
+        .addEventListener('click', function (evt) {
+          var first = document.getElementById('first');
+          first.disabled = !first.disabled;
+        });
+
+      var first = document.getElementById('first');
+      first.options = [
+        {
+          value: 'a',
+          label: 'First Choice',
+        },
+        {
+          value: 'b',
+          label: 'Second Choice',
+          constraintLabel: 'Second choice is all about choices',
+        },
+        {
+          value: 'c',
+          label: 'Third Choice',
+          disabled: true,
+        },
+      ];
+
+      var fourth = document.getElementById('fourth');
+      fourth.options = [
+        {
+          value: '1',
+          label: 'First Choice',
+        },
+        {
+          value: '2',
+          label: 'Second Choice',
+          disabled: false,
+        },
+        {
+          value: '3',
+          label: 'Third Choice',
+        },
+      ];
+
+      var genFormData = document.getElementById('generate-form-data');
+      genFormData.addEventListener('click', function (evt) {
+        var form = document.querySelector('form');
+
+        var output = '';
+        Array.from(form.elements).forEach(function (ele) {
+          if (!ele.disabled && ele.checked)
+            output += ele.name + ':' + ele.value + ',';
+        });
+
+        var log = document.getElementById('form-data');
+        log.innerText = output;
+      });
+    </script>
+  </div></body>
+    </html>

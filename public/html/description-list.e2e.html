@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <style>
+      #custom {
+        --gap: 20px;
+        width: 80%;
+      }
+      #custom dd {
+        text-align: right;
+      }
+    </style>
+    <kat-description-list>
+      <dt>Default Term 1</dt>
+      <dd>Default Description 1</dd>
+      <dd>Default Description 2</dd>
+      <dd>Default Description 3</dd>
+      <dt>Default Term 2</dt>
+      <dt>Default Term 3</dt>
+      <dd>Default Description 4</dd>
+    </kat-description-list>
+    <hr />
+    <kat-description-list vertical>
+      <dt>Vertical Term 1</dt>
+      <dd>Vertical Description 1</dd>
+      <dd>Vertical Description 2</dd>
+      <dd>Vertical Description 3</dd>
+      <dt>Vertical Term 2</dt>
+      <dt>Vertical Term 3</dt>
+      <dd>Vertical Description 4</dd>
+    </kat-description-list>
+    <hr />
+    <kat-description-list id="custom">
+      <dt>Custom Term 1</dt>
+      <dd>Custom Description 1</dd>
+      <dd>Custom Description 2</dd>
+      <dd>Custom Description 3</dd>
+      <dt>Custom Term 2</dt>
+      <dt>Custom Term 3</dt>
+      <dd>Custom Description 4</dd>
+    </kat-description-list>
+  </div></body>
+    </html>

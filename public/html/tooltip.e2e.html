@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div>
+      <kat-tooltip id="tooltip-text-right"></kat-tooltip>
+      <script>
+        var tooltip = document.getElementById('tooltip-text-right');
+        tooltip.triggerText = 'right tooltip';
+        tooltip.label = 'This is right tool tip';
+        tooltip.position = 'right';
+      </script>
+    </div>
+
+    <div>
+      <kat-tooltip
+        trigger-text="left tooltip"
+        label="This is left tool tip"
+        position="left"
+      ></kat-tooltip>
+    </div>
+
+    <div>
+      <kat-tooltip
+        trigger-text="top tooltip"
+        label="This is my top tool tip"
+        position="top"
+      ></kat-tooltip>
+    </div>
+
+    <div>
+      <kat-tooltip
+        trigger-text="bottom tooltip"
+        label="This is my bottom tool tip"
+        position="bottom"
+      ></kat-tooltip>
+    </div>
+
+    <div>
+      <kat-tooltip
+        trigger-text="Long tooltip"
+        label="This is a tool top with longer text than the other tool tips to test how it looks when its really long"
+        position="bottom"
+      ></kat-tooltip>
+    </div>
+
+    <div>
+      <kat-tooltip
+        trigger-text="trigger"
+        label="Inside contents"
+        position="bottom"
+        kat-aria-trigger="aria trigger"
+        kat-aria-label="aria label"
+      >
+      </kat-tooltip>
+    </div>
+
+    <div id="focus-before-icon" tabindex="0">focus me</div>
+    <div>
+      <kat-tooltip
+        id="tooltip-with-icon"
+        trigger-icon="info-circle"
+        label="I was made from an icon"
+        position="right"
+      ></kat-tooltip>
+    </div>
+
+    <div>
+      <kat-tooltip
+        trigger-icon="info-circle"
+        label="I was made from an icon"
+        position="right"
+        size="small"
+      ></kat-tooltip>
+    </div>
+
+    <div>
+      <kat-tooltip
+        id="tooltip-no-target"
+        label="I was made from an icon"
+        position="right"
+        size="small"
+      ></kat-tooltip>
+    </div>
+  </div></body>
+    </html>

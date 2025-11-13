@@ -1,0 +1,1 @@
+{"version":3,"file":"components/app-layout/index.js","names":[],"sources":["components/app-layout/index.ts"],"sourcesContent":["import '../icon';\n\nexport * from './app-layout';\n"],"mappings":"AAAA,OAAO,SAAS;AAEhB,cAAc,cAAc"}

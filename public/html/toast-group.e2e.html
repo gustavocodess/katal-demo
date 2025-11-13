@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div class="dock"></div>
+    <kat-toast-group></kat-toast-group>
+
+    <div style="display: flex; flex-direction: row">
+      <div class="demo-buttons">
+        <button id="top-persist">Persistent Toast via array</button>
+        <button id="create-toast">Expiring Toast via array</button>
+        <button id="create-long-message">Long Toast Message</button>
+      </div>
+      <div class="demo-buttons">
+        <button id="api-show">Toast API - Show</button>
+        <button id="api-close">Toast API - HIDE TOP</button>
+        <button id="api-close-mid">Toast API - HIDE Second</button>
+      </div>
+    </div>
+    <script>
+      const allToasts = [
+        {
+          variant: 'success',
+          description: 'Success Example',
+          persistent: true,
+          actionText: 'Action Text',
+          id: 'toast-A',
+          ctaClicked: toast => {
+            console.log('toast clicked', toast);
+          },
+          toastClosed: toast => {
+            console.log('toast dismissed', toast);
+          },
+          toastOpened: toast => {
+            console.log('toast opened', toast);
+          },
+        },
+        {
+          variant: 'info',
+          persistent: true,
+          actionText: 'Action Text',
+          description: 'Info Example',
+          id: 'toast-B',
+        },
+        {
+          variant: 'danger',
+          persistent: true,
+          actionText: 'Action Text',
+          id: 'danger',
+          description: 'Danger Example',
+        },
+        {
+          variant: 'warning',
+          actionText: 'Action Text',
+          persistent: true,
+          id: 'warning123',
+          description: 'Warning Example',
+        },
+        {
+          variant: 'warning',
+          id: 'toast-D',
+          description: 'Toast D',
+          actionText: 'Action Text',
+          id: 'toast-D',
+        },
+        {
+          variant: 'warning',
+          id: 'toast-E',
+          description: 'Toast E',
+          actionText: 'Action Text',
+          id: 'toast-E',
+        },
+      ];
+      setTimeout(() => {
+        const toastGroup = document.querySelector('kat-toast-group');
+        toastGroup.addEventListener('ctaClicked', e => {
+          console.log('cta  clicked', e.detail, e);
+        });
+        toastGroup.addEventListener('toastClosed', e => {
+          console.log('toast dismissed event listener', e.detail, e);
+        });
+        toastGroup.addEventListener('toastOpened', e => {
+          console.log('toast opened event listener', e.detail, e);
+        });
+        toastGroup.toasts = allToasts.slice(0, 4);
+      });
+      const vs = ['success', 'warning', 'info', 'danger'];
+      let count = 0;
+      document.querySelector('#create-toast').addEventListener('click', () => {
+        const toastGroup = document.querySelector('kat-toast-group');
+        toastGroup.toasts = [
+          {
+            description: 'This is the toast message : ' + ' #' + count,
+            position: 'top',
+            variant: vs[count % 4],
+            id: count,
+          },
+        ];
+        count++;
+      });
+      document
+        .querySelector('#create-long-message')
+        .addEventListener('click', () => {
+          console.log('-------------- Long Messages');
+          const toastGroup = document.querySelector('kat-toast-group');
+          toastGroup.toasts = [
+            {
+              description:
+                count +
+                ': Lorem ipsum dolor sit amet, conse ctetur adipisc ing el it. Vestibulum consectetur ultricies diam nec ultrices. Ut diam velit, tempus ac ullamcorper sed, porta ac odio. Nullam luctus blandit lacus ut eleifend. Fusce nec finibus leo, vulputate ornare urna.',
+              position: 'top',
+              persistent: true,
+              variant: vs[count % 4],
+              actionText: 'Click Here',
+              id: 'long' + count,
+            },
+          ];
+          count++;
+        });
+      document.querySelector('#top-persist').addEventListener('click', () => {
+        const toastGroup = document.querySelector('kat-toast-group');
+        toastGroup.toasts = [
+          {
+            description: 'This is the toast message : ' + ' #' + count,
+            id: 'id-' + count,
+            actionText: 'Click Here',
+            variant: vs[count % 4],
+            persistent: true,
+          },
+        ];
+        count++;
+      });
+      document.querySelector('#api-show').addEventListener('click', () => {
+        const toastGroup = document.querySelector('kat-toast-group');
+        const toast = toastGroup.openToast({
+          description: ' api toast ' + count,
+          variant: vs[count % 4],
+          id: count,
+          actionText: 'Action',
+          toastClosed: t => console.log('toast closed cb', t.id),
+          toastOpened: t => console.log('toast opened cb', t.id),
+        });
+        count++;
+        setTimeout(() => {
+          toast.addEventListener('ctaClicked', e => {
+            console.log('Cta Clicked, ', e);
+            alert('Action clicked');
+          });
+        }, 2000);
+      });
+      document.querySelector('#api-close').addEventListener('click', () => {
+        const toastGroup = document.querySelector('kat-toast-group');
+        const toast = toastGroup.shadowRoot.querySelector('kat-toast');
+        toastGroup.closeToast(toast);
+      });
+      document.querySelector('#api-close-mid').addEventListener('click', () => {
+        const toastGroup = document.querySelector('kat-toast-group');
+        const toasts = toastGroup.shadowRoot.querySelectorAll('kat-toast');
+        toastGroup.closeToast(toasts && toasts.length > 1 ? toasts[1] : null);
+      });
+    </script>
+    <style>
+      .demo-buttons {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .demo-buttons button {
+        white-space: nowrap;
+      }
+      html {
+        height: 100%;
+      }
+      .katal {
+        display: flex;
+        height: calc(100% - 32px);
+        flex-direction: column-reverse;
+      }
+      .dock {
+        position: absolute;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+      }
+    </style>
+  </div></body>
+    </html>

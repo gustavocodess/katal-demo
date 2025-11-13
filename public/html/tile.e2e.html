@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+    <html lang="en-US">
+        <head>
+            <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <script type="text/javascript" src="../katal.assetloader.development.min.js"></script>
+            <style>
+                .integration-test-container{
+                  padding: 16px;
+                }
+                
+  :root {
+    --kat-spinner-animation: none;
+    caret-color: transparent;
+  }
+
+                /* Redeclare @font-face so that font-display is not optional */
+                /* If not, Firefox will not download font and screenshots are flaky */
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Lt.woff) format('woff');
+                  font-display: block;
+                  font-weight: 200;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_SBd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 500;
+                }
+
+                @font-face {
+                  font-family: 'Amazon Ember';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmber_W_Bd.woff) format('woff');
+                  font-display: block;
+                  font-weight: 700;
+                }
+                @font-face {
+                  font-family: 'Amazon Ember Mono';
+                  src: url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff2) format('woff2'),
+                    url(https://d1uznvntk80v7s.cloudfront.net/fonts/AmazonEmberMono_W_Rg.woff) format('woff');
+                  font-display: block;
+                  font-weight: 400;
+                }
+            </style>
+        </head>
+        <body class="katal"  class="katal"><div class="integration-test-container">
+    <div id="simpleKatalTile">
+      <button>tab distraction target</button>
+      <span id="pretabTarget" tabindex="0"></span>
+      <kat-tile
+        id="katTileIntegrationTest"
+        image="https://images-na.ssl-images-amazon.com/images/G/01/rainier/nav/sc-unified._CB341165134_.png"
+      >
+        <kat-tile-container>
+          <kat-tile-titles>
+            <li style="outline-color: rgb(0, 0, 255)">Hello</li>
+            <li style="outline-color: rgb(0, 0, 255)">World</li>
+          </kat-tile-titles>
+
+          <!-- Adding tabindex to enable testing Space and Enter event triggers -->
+          <kat-tile-primary-list tabindex="0">
+            <li style="outline-color: rgb(0, 0, 255)">March 1st, 2018</li>
+            <li style="outline-color: rgb(0, 0, 255)">Cool Dudes, Inc.</li>
+            <li style="outline-color: rgb(0, 0, 255)">$9.99</li>
+          </kat-tile-primary-list>
+          <kat-tile-secondary-list tabindex="0">
+            <li style="outline-color: rgb(0, 0, 255)">Inventory Management</li>
+            <li style="outline-color: rgb(0, 0, 255)">Shipping Solutions</li>
+            <li style="outline-color: rgb(0, 0, 255)">Advertising</li>
+            <li style="outline-color: rgb(0, 0, 255)">Product Research</li>
+            <li style="outline-color: rgb(0, 0, 255)">Buyer Seller Meetings</li>
+            <li style="outline-color: rgb(0, 0, 255)">
+              Reporting / Pie Charts
+            </li>
+          </kat-tile-secondary-list>
+        </kat-tile-container>
+      </kat-tile>
+    </div>
+    <div id="evented"></div>
+
+    <div>
+      <kat-tile
+        id="imageHeightModified"
+        image="https://images-na.ssl-images-amazon.com/images/G/01/rainier/nav/sc-unified._CB341165134_.png"
+      >
+        <kat-tile-container>
+          <kat-tile-titles>
+            <li>Hello</li>
+            <li>World</li>
+          </kat-tile-titles>
+          <kat-tile-primary-list>
+            <a href="https://www.amazon.com">
+              <li>March 1st, 2018</li>
+              <li>Cool Dudes, Inc.</li>
+              <li>$9.99</li>
+            </a>
+          </kat-tile-primary-list>
+          <kat-tile-secondary-list>
+            <li>Inventory Management</li>
+            <li>Shipping Solutions</li>
+            <li>Advertising</li>
+          </kat-tile-secondary-list>
+        </kat-tile-container>
+      </kat-tile>
+    </div>
+
+    <div id="insertHere"></div>
+
+    <div id="imageOnly">
+      <kat-tile
+        image="https://images-na.ssl-images-amazon.com/images/G/01/rainier/nav/sc-unified._CB341165134_.png"
+      >
+        <kat-tile-container> </kat-tile-container>
+      </kat-tile>
+    </div>
+
+    <div id="noPrimaryList">
+      <kat-tile
+        image="https://images-na.ssl-images-amazon.com/images/G/01/rainier/nav/sc-unified._CB341165134_.png"
+      >
+        <kat-tile-container>
+          <kat-tile-titles>
+            <li style="outline-color: rgb(0, 0, 255)">Hello</li>
+            <li style="outline-color: rgb(0, 0, 255)">World</li>
+          </kat-tile-titles>
+          <kat-tile-secondary-list>
+            <li style="outline-color: rgb(0, 0, 255)">Inventory Management</li>
+            <li style="outline-color: rgb(0, 0, 255)">Shipping Solutions</li>
+            <li style="outline-color: rgb(0, 0, 255)">Advertising</li>
+            <li style="outline-color: rgb(0, 0, 255)">Product Research</li>
+            <li style="outline-color: rgb(0, 0, 255)">Buyer Seller Meetings</li>
+            <li style="outline-color: rgb(0, 0, 255)">
+              Reporting / Pie Charts
+            </li>
+          </kat-tile-secondary-list>
+        </kat-tile-container>
+      </kat-tile>
+    </div>
+
+    <script>
+      document
+        .querySelector('kat-tile')
+        .addEventListener('click', function (event) {
+          var evented = document.querySelector('#evented');
+          if (event.target.closest('kat-tile-primary-list')) {
+            evented.innerText = 'Primary List Clicked';
+          }
+          if (event.target.closest('kat-tile-secondary-list')) {
+            evented.innerText = 'Secondary List Clicked';
+          }
+        });
+
+      var element = document.createElement('kat-tile');
+      element.id = 'inserted';
+      element.image = 'https://i.imgur.com/cWmTWuS.png';
+
+      document.querySelector('#insertHere').appendChild(element);
+
+      setTimeout(function () {
+        var element = document.querySelector('#insertHere kat-tile');
+        element.innerHTML =
+          '\n            <kat-tile-container>\n                <kat-tile-titles>\n                    <li>Hello</li>\n                    <li>World</li>\n                </kat-tile-titles>\n                <kat-tile-primary-list>\n                    <li>March 1st, 2018</li>\n                    <li>Cool Dudes, Inc.</li>\n                    <li>$9.99</li>\n                </kat-tile-primary-list>\n                \n            </kat-tile-container>';
+
+        var modifiedImageHeightElement = document.querySelector(
+          '#imageHeightModified'
+        );
+        modifiedImageHeightElement.setAttribute('image-height', '120px');
+      }, 250);
+
+      setTimeout(function () {
+        var element = document.createElement('kat-tile-secondary-list');
+        element.innerHTML =
+          '<li>Inventory Management</li> <li>Shipping Solutions</li> <li>Advertising</li>';
+        document
+          .querySelector('#inserted kat-tile-container')
+          .appendChild(element);
+      }, 500);
+    </script>
+  </div></body>
+    </html>
